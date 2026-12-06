@@ -17,6 +17,8 @@ pay.
 | Speaker | the Zeblaze's own, then "a new one" | **PUI Audio AS01508MS-SC11-WP-R** | 15 × 11 × 3 mm fits the 15 × 11 × 4.9 mm pocket. 600 Hz–20 kHz instead of a buzzer-grade 200 Hz–3.4 kHz part, and it's IP67 | ≈ $2.50 |
 | Acoustic membranes | none (the holes are open) | **waterproof acoustic vent patches** for the speaker and both mic holes | Keep dust, sweat and water out of the speaker and microphones | ≈ $5 for a sheet |
 | Board | 6-layer HDI with blind vias | **standard 6-layer, through vias, filled vias in pads** | JLCPCB fills and caps vias in pads for free on 6+ layers. Blind vias need their HDI process, which costs several times more | **saves a lot** (see Boards) |
+| NAND (U402) | XTX XT26G08D, 1 GB, ≈ $40 at LCSC | **Winbond W25N04KVZEIR**, 512 MB | Same WSON-8 8 × 6 package and SPI-NAND pins, in stock, and 512 MB is the size you asked for. The firmware's NAND driver needs the Winbond's page and block layout | **≈ −$25 a board** |
+| Load switch (U104) | TPS22916CYFPR | **TPS22916CYFPT** | the same chip on a small reel: LCSC has these | ≈ $0 |
 | Charging pins | no protection | **Nexperia PESD5V0S1BL** ESD diode (SOD-882) on VCHG | The two pins are bare metal on the back of the watch (2026-12-06 audit) | ≈ +$0.05 |
 | Board screws | M2, to buy | **the case's own two screws** (M1.2, flat head) | They're made for those bosses | −$1 |
 

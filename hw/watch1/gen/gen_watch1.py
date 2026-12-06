@@ -344,7 +344,8 @@ def memory(d):
     lay.ic(p.APS512, nets)
     lay.ic(p.XT26G08D, {"8": "3V3_SW", "4": "GND", "9": "GND", "6": "SPI2_SCLK",
                         "1": "NAND_CS_N", "5": "SPI2_MOSI", "2": "SPI2_MISO", "3": "NAND_IO2",
-                        "7": "NAND_IO3"})
+                        "7": "NAND_IO3"},
+           value="W25N04KVZEIR", notes="Winbond 4 Gbit (512 MB) SPI NAND, WSON-8 8 x 6: the XT26G08D's package and pins at $15 instead of $40 (LCSC, 2026-12-06)")
     lay.passives()
     C(lay, "1V8_SW", "1u", fp=FP_C0402)
     C(lay, "1V8_SW", "100n")
@@ -504,7 +505,7 @@ PARTS = {   # value: (maker, part number)
     "BQ25120AYFPR": ("Texas Instruments", "BQ25120AYFPR"),
     "MAX17048G+T10": ("Analog Devices", "MAX17048G+T10"),
     "TPS63900DSKR": ("Texas Instruments", "TPS63900DSKR"),
-    "TPS22916CYFPR": ("Texas Instruments", "TPS22916CYFPR"),
+    "TPS22916CYFPR": ("Texas Instruments", "TPS22916CYFPT"),   # the small reel: LCSC has these (2026-12-06)
     "TPS62841DLC": ("Texas Instruments", "TPS62841DLCR"),
     "TPS62840DLC": ("Texas Instruments", "TPS62840DLCR"),
     "TLV74112PDQNR": ("Texas Instruments", "TLV74112PDQNR"),
@@ -514,7 +515,7 @@ PARTS = {   # value: (maker, part number)
     "GW5A-LV25MG121NC1/I0": ("Gowin", "GW5A-LV25MG121NC1/I0"),
     "SiT1602 25MHz 3.3V 2016": ("SiTime", "SiT1602BI-13-33E-25.000000"),
     "APS512XXN-OBR-BG": ("AP Memory", "APS512XXN-OBR-BG"),
-    "XT26G08DWSIGA": ("XTX", "XT26G08DWSIGA"),
+    "W25N04KVZEIR": ("Winbond", "W25N04KVZEIR"),
     "SN74CBTLV3245ARGYR": ("Texas Instruments", "SN74CBTLV3245ARGYR"),
     "74LVC1G04": ("Texas Instruments", "SN74LVC1G04DCKR"),
     "TCA6416ARTWR": ("Texas Instruments", "TCA6416ARTWR"),

@@ -59,7 +59,7 @@ signal: 60 fps in a 390 × 390 window, with no measurable cost to the CPU.
 | Main PCB | Ø36.1 mm, 6-layer FR-4 (`0.8 mm`), ENIG, via-in-pad (POFV), 0.09 mm tracks/gaps, 0.15 / 0.25 mm vias ([hw/watch1/](hw/watch1/README.md)) |
 | Back flex PCB | 2-layer polyimide flex (`0.12 mm`), stiffened 12-pin F32Q tail ([hw/watch1/backflex/](hw/watch1/README.md)) |
 | Always-on MCU | ESP32-S3-PICO-1-N8R8 (Zephyr RTOS, BLE via Gadgetbridge, 4-wire SSPI FPGA loader) |
-| FPGA & memory | Gowin GW5A-LV25MG121 (6 × 6 mm 0.5 mm BGA), 64 MB OPI PSRAM (`APS512XXN-OBR-BG`), 1 GB SPI-NAND (`XT26G08DWSIGA`) |
+| FPGA & memory | Gowin GW5A-LV25MG121 (6 × 6 mm 0.5 mm BGA), 64 MB OPI PSRAM (`APS512XXN-OBR-BG`), 512 MB SPI-NAND (`W25N04KVZEIR`) |
 | Display | 1.43″ 466 × 466 AMOLED (`TOH143XRT-01CG2`), CO5300 QSPI driver, on-cell touch |
 | Sensors | ST `LSM6DSV16X` (6-axis IMU + sensor fusion), `TMAG5273` (magnetic crown scroll wheel), `MAXM86161` (HR/SpO2), `MAX30208` (skin temp) |
 | Audio & haptics | Dual `ICS-43434` I2S mics, `MAX98357A` I2S amp, `PUI Audio AS01508MS-SC11-WP-R` IP67 speaker, `DRV2605L` + LRA |
