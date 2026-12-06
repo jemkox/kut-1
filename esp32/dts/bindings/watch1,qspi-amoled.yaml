@@ -1,0 +1,30 @@
+# The 1.43" 466 x 466 QSPI AMOLED driven by the ESP32-S3 in Lite mode
+# (esp32/src/amoled_disp.c over esp32/w1esp/w1_amoled.c). The SPI bus needs
+# half-duplex and its D2 / D3 pins routed (quad data).
+description: Watch 1 QSPI AMOLED (CO5300 / SH8601) on the ESP32-S3
+compatible: "watch1,qspi-amoled"
+include: [spi-device.yaml, display-controller.yaml]
+properties:
+  reset-gpios:
+    type: phandle-array
+  power-gpios:
+    type: phandle-array
+    description: the panel's supply enable (the Waveshare board's AMOLED_EN)
+  column-offset:
+    type: int
+    default: 6
+    description: the module's first visible driver column
+  sh8601:
+    type: boolean
+    description: an SH8601 controller (the Waveshare board) rather than the CO5300
+  probe-id:
+    type: boolean
+    description: read register 0xDA at start-up (esp32/src/amoled_probe.c) to tell
+      the SH8601 from the CO5300; the Waveshare board ships with either
+  single-line:
+    type: boolean
+    description: send commands and pixels on D0 only (0x02 writes), not quad
+  split:
+    type: boolean
+    description: commands and the pixel header on D0 (0x02 / 0x32 on one line),
+      the pixels on four lines; the panel's own framing

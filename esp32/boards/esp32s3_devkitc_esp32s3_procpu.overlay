@@ -1,0 +1,139 @@
+/*
+ * Watch 1 pins on the ESP32-S3-PICO-1-N8R8 (contract §7.1, rev 1.19; the
+ * full map in docs/watch1/PCB_PLAN.md). GPIO 26 and 33-37 are the in-package
+ * PSRAM's, 15 / 16 the 32 kHz crystal's, 19 / 20 USB and 43 / 44 UART0 (test
+ * pads). The strapping pins carry signals at the right level at reset:
+ * GPIO0 LCD_CS_N (high), GPIO45 FPGA_PWR_EN (low: 3.3 V VDD_SPI), GPIO46
+ * I2S_DOUT (low), GPIO3 IMU_INT1. SPI2 sits on its IO_MUX pins (10-13).
+ * The SPI2 bus and UART1 start uninitialised (zephyr,deferred-init): they
+ * are switched-domain pins, which the ESP32 must not drive until
+ * FPGA_PWR_EN is high (§7.3).
+ */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/* ESP32-S3-PICO-1-N8R8 (and the DevKitC-1 N8R8): 8 MB octal PSRAM */
+&psram0 {
+	size = <DT_SIZE_M(8)>;
+};
+
+&pinctrl {
+	w1_spim2: w1_spim2 {
+		group1 {
+			pinmux = <SPIM2_MISO_GPIO13>, <SPIM2_SCLK_GPIO12>;
+		};
+		group2 {
+			pinmux = <SPIM2_MOSI_GPIO11>;
+			output-low;
+		};
+	};
+	w1_uart1: w1_uart1 {
+		group1 {
+			pinmux = <UART1_TX_GPIO8>;
+			output-high;
+		};
+		group2 {
+			pinmux = <UART1_RX_GPIO9>;
+		};
+	};
+	/* the microphones (contract §7.5, PCB_PLAN: BCLK 17, WS 18, DIN 21):
+	 * the ESP32 drives both clocks */
+	w1_i2s0: w1_i2s0 {
+		group1 {
+			pinmux = <I2S0_I_BCK_GPIO17>, <I2S0_I_WS_GPIO18>;
+			output-enable;
+		};
+		group2 {
+			pinmux = <I2S0_I_SD_GPIO21>;
+			input-enable;
+		};
+	};
+	w1_i2c0: w1_i2c0 {
+		group1 {
+			pinmux = <I2C0_SDA_GPIO1>, <I2C0_SCL_GPIO2>;
+			bias-pull-up;
+			drive-open-drain;
+			output-high;
+		};
+	};
+};
+
+&spi2 {
+	status = "okay";
+	zephyr,deferred-init;
+	pinctrl-0 = <&w1_spim2>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>, <&gpio0 14 GPIO_ACTIVE_LOW>;
+
+	w1_nand: nand@0 {
+		compatible = "watch1,spi-raw";
+		reg = <0>;
+		spi-max-frequency = <20000000>;
+	};
+	w1_sspi: sspi@1 {
+		compatible = "watch1,spi-raw";
+		reg = <1>;
+		spi-max-frequency = <20000000>;
+	};
+};
+
+/* the devkit board's SPI3 sits on GPIO 36-38: on parts with octal PSRAM
+ * (the PICO-1-N8R8, the Waveshare board's S3R8) GPIO 33-37 are the PSRAM's.
+ * Lite mode's display will use SPI3 on the watch's own pins. */
+&spi3 {
+	status = "disabled";
+};
+
+&uart1 {
+	status = "okay";
+	zephyr,deferred-init;
+	current-speed = <937500>;      /* contract §5.2: sys_clk / 80 */
+	pinctrl-0 = <&w1_uart1>;
+	pinctrl-names = "default";
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&w1_i2c0>;
+	pinctrl-names = "default";
+
+	w1_touch: touch@15 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x15>;
+	};
+
+	w1_haptic: haptic@5a {
+		compatible = "watch1,i2c-raw";
+		reg = <0x5a>;
+	};
+};
+
+/ {
+	w1_fpga: w1-fpga {
+		compatible = "watch1,esp-fpga";
+		pwr-en-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;	/* GPIO 45 */
+		reconfig-gpios = <&gpio0 6 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+		done-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+		touch-int-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
+		/* SCLK, MOSI, MISO, NAND_CS_N, SSPI_CS_N, LINK_TX, LINK_RX,
+		 * RECONFIG_N, DONE */
+		switched-gpios = <&gpio0 12 0>, <&gpio0 11 0>, <&gpio0 13 0>, <&gpio0 10 0>,
+				 <&gpio0 14 0>, <&gpio0 8 0>, <&gpio0 9 0>, <&gpio0 6 0>,
+				 <&gpio0 7 0>;
+		link-uart = <&uart1>;
+		nand = <&w1_nand>;
+		sspi = <&w1_sspi>;
+		touch = <&w1_touch>;
+		haptic = <&w1_haptic>;
+	};
+};
+
+&i2s0 {
+	status = "okay";
+	pinctrl-0 = <&w1_i2s0>;
+	pinctrl-names = "default";
+};
+
+&dma {
+	status = "okay";
+};

@@ -1,0 +1,13 @@
+KWS host: 4019 of 4888 test clips right (82.22 %)
+  class  0:  402 of  407
+  class  1:  275 of  407
+  class  2:  386 of  419
+  class  3:  310 of  405
+  class  4:  349 of  425
+  class  5:  318 of  406
+  class  6:  357 of  412
+  class  7:  344 of  396
+  class  8:  330 of  396
+  class  9:  332 of  402
+  class 10:  346 of  411
+  class 11:  270 of  402

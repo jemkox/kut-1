@@ -1,0 +1,105 @@
+# Runs the CPU and SoC verification on a clean GitHub machine (Ubuntu 24.04): the original 5-stage
+# core with its iCE40 build, and Watch 1's 7-stage core, SoC and GFX engine. Doom is not run here
+# because the WAD is not redistributed in this repo; Zephyr and the GW5A timing runs need tools
+# that are not packaged for Ubuntu.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cpu:
+    name: CPU tests, CoreMark, FPGA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q verilator yosys nextpnr-ice40 fpga-icestorm \
+            gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf libsdl2-dev python3 make
+          verilator --version; yosys -V; riscv64-unknown-elf-gcc --version | head -n 1
+
+      - name: Fetch riscv-tests, CoreMark and FreeRTOS (make deps)
+        run: make deps
+
+      - name: Directed + official + random tests (memory latency 1)
+        run: make test
+
+      - name: Same with memory latency 5
+        run: make test CACHE_LAT=5
+
+      - name: Official riscv-tests rv32ui / rv32um / rv32mi
+        run: make ui um mi
+
+      - name: 500 random programs vs the Python reference model
+        run: make regress N=500
+
+      - name: C programs over the UART
+        run: make m7
+
+      - name: CoreMark
+        run: make coremark
+
+      - name: FreeRTOS (tasks, queue, mutex, preemption, software timer)
+        run: make freertos
+
+      - name: ESP32 link and FPGA logic on the PC
+        run: make esp_host_test
+
+      - name: The save partition's record store (power cut at every step)
+        run: make save_host_test
+
+      - name: FPGA build for iCE40 UP5K (must meet 13 MHz)
+        run: |
+          make fpga_full FPGA_FREQ=13 FPGA_SEED=4
+          grep -q "PASS at 13.00 MHz" build/cpu_full_route.log
+
+  watch1:
+    name: Watch 1 (v2 core, SoC, GFX)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q verilator gcc gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf python3 make
+
+      - name: Fetch riscv-tests and CoreMark (make deps)
+        run: make deps
+
+      - name: v2 core, directed and official tests
+        run: make CPU=v2 v2_test
+
+      - name: v2 core, 200 random programs vs the ISS
+        run: make CPU=v2 regress
+
+      - name: Xw1game and TCM checks
+        run: make CPU=v2 xg_test tcm_test
+
+      - name: CoreMark on the v2 core
+        run: make CPU=v2 coremark
+
+      - name: SoC self-test (v1 and v2)
+        run: make soc_test && make SOC_CPU=v2 soc_test
+
+      - name: GFX engine golden images
+        run: make gfx_test && make gfx_skip_test
+
+      - name: Serial boot loader (SDRAM test and CoreMark sent over UART0)
+        run: make loader_test
+
+      - name: PSRAM controller (unit test, SoC self-test and CoreMark from PSRAM)
+        run: make psram_test
+
+      - name: NAND controller (unit test and SoC test)
+        run: make nand_test
+
+      - name: DDR loopback bring-up test (simulation)
+        run: make ddr_loop_test

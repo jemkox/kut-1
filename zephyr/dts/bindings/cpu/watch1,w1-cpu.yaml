@@ -1,0 +1,5 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+description: Watch 1 RV32IM core (machine mode only)
+compatible: "watch1,w1-cpu"
+include: riscv,cpus.yaml

@@ -1,0 +1,10 @@
+# Zephyr module for the Watch 1 FPGA SoC: build with
+#   west build -b w1_sim <app> -- -DZEPHYR_EXTRA_MODULES=<this repo>
+name: watch1
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig
+  settings:
+    board_root: zephyr
+    soc_root: zephyr
+    dts_root: zephyr

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+mainmenu "Orbit"
+
+config ORBIT_CHECK_FRAMES
+	int "Frames before the PASS line"
+	default 4
+	help
+	  After this many frames the demo prints "W1 GFX PASS", pauses for a
+	  second (the simulation stops there and checks the last frame) and
+	  then keeps animating.
+
+source "Kconfig.zephyr"

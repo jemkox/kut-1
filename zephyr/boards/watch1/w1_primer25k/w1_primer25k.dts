@@ -1,0 +1,36 @@
+/*
+ * Watch 1 SoC on the Tang Primer 25K (contract §15): 75 MHz, 32 MB SDRAM,
+ * console on UART0 (the USB bridge, 115 200 baud). Images go into RAM
+ * through the serial loader ROM (BRINGUP.md step 6: make load ELF=...).
+ * No NAND or ESP32 on this board. The display (1.43" AMOLED on the PMOD
+ * pins, docs/watch1/BRINGUP.md) is GFX in the GAME bitstream and the
+ * framebuffer streamer in HOME; apps enable the one they use.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/dts-v1/;
+#include <watch1/w1.dtsi>
+
+/ {
+	model = "Watch 1 on Tang Primer 25K";
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,sram = &ram0;
+	};
+};
+
+&uart0 {
+	status = "okay";
+	clock-frequency = <75000000>;
+	current-speed = <115200>;
+};
+
+&gfx {
+	panel-offset = <6 0>;
+};
+
+&fbq {
+	panel-offset = <6 0>;
+	te-sync;
+};

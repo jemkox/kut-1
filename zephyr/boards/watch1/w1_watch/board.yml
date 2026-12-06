@@ -1,0 +1,6 @@
+board:
+  name: w1_watch
+  full_name: Watch 1 (the watch board, HOME image)
+  vendor: watch1
+  socs:
+    - name: w1

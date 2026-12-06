@@ -1,0 +1,132 @@
+/*
+ * Watch 1 FPGA SoC (docs/watch1/SYSTEM_CONTRACT.md §4, §6).
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "watch1,w1";
+	model = "Watch 1 SoC";
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <1000000>;		/* mtime ticks at 1 MHz */
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "watch1,w1-cpu", "riscv";
+			reg = <0>;
+			riscv,isa = "rv32im_zicsr_zifencei";
+			status = "okay";
+
+			hlic: interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+				interrupt-controller;
+			};
+		};
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		ranges;
+
+		bootrom: memory@10000 {
+			device_type = "memory";
+			reg = <0x00010000 0x4000>;
+		};
+
+		/* v2 core TCMs, 8 KB populated each (contract §4). Code and data
+		 * go there only with the zephyr,itcm / zephyr,dtcm chosen nodes
+		 * (w1_sim_tcm.overlay: the v1 core has no TCMs). */
+		itcm: memory@20000 {
+			compatible = "zephyr,memory-region";
+			reg = <0x00020000 0x2000>;
+			zephyr,memory-region = "ITCM";
+		};
+
+		dtcm: memory@30000 {
+			compatible = "zephyr,memory-region";
+			reg = <0x00030000 0x2000>;
+			zephyr,memory-region = "DTCM";
+		};
+
+		ram0: memory@80000000 {
+			device_type = "memory";
+			reg = <0x80000000 0x2000000>;	/* sandbox: 32 MB SDRAM */
+		};
+
+		mtimer: timer@200bff8 {
+			compatible = "riscv,machine-timer";
+			interrupts-extended = <&hlic 7>;
+			reg = <0x0200bff8 0x8 0x02004000 0x8>;
+			reg-names = "mtime", "mtimecmp";
+		};
+
+		plic: interrupt-controller@c000000 {
+			compatible = "sifive,plic-1.0.0";
+			#address-cells = <0>;
+			#interrupt-cells = <2>;
+			interrupt-controller;
+			interrupts-extended = <&hlic 11>;
+			reg = <0x0c000000 0x04000000>;
+			riscv,max-priority = <7>;
+			riscv,ndev = <7>;
+		};
+
+		uart0: serial@10000000 {
+			compatible = "ns16550";
+			reg = <0x10000000 0x1000>;
+			reg-shift = <2>;
+			interrupts = <1 1>;
+			interrupt-parent = <&plic>;
+			current-speed = <115200>;
+			status = "disabled";
+		};
+
+		uart1: serial@10001000 {
+			compatible = "ns16550";
+			reg = <0x10001000 0x1000>;
+			reg-shift = <2>;
+			interrupts = <2 1>;
+			interrupt-parent = <&plic>;
+			status = "disabled";
+		};
+
+		/* registers, then the page buffer (NAND_BUF) */
+		nand: flash-controller@10003000 {
+			compatible = "watch1,spinand-ctrl";
+			reg = <0x10003000 0x1000 0x10008000 0x1000>;
+			reg-names = "regs", "buf";
+			interrupts = <4 1>;
+			interrupt-parent = <&plic>;
+			status = "disabled";
+		};
+
+		/* registers, then GFX_VRAM (8 KB populated) */
+		gfx: gfx@10006000 {
+			compatible = "watch1,w1-gfx";
+			reg = <0x10006000 0x1000 0x11000000 0x2000>;
+			interrupts = <5 1>;
+			interrupt-parent = <&plic>;
+			status = "disabled";
+		};
+
+		/* HOME image (contract §13.1): the display streamer instead of GFX */
+		fbq: display@10007000 {
+			compatible = "watch1,w1-fbq";
+			reg = <0x10007000 0x1000>;
+			interrupts = <6 1>;
+			interrupt-parent = <&plic>;
+			width = <466>;
+			height = <466>;
+			status = "disabled";
+		};
+	};
+};

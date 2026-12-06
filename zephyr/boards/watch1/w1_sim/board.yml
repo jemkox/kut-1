@@ -1,0 +1,6 @@
+board:
+  name: w1_sim
+  full_name: Watch 1 SoC (Verilator simulation)
+  vendor: watch1
+  socs:
+    - name: w1

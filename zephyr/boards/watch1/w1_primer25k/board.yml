@@ -1,0 +1,6 @@
+board:
+  name: w1_primer25k
+  full_name: Watch 1 SoC on the Sipeed Tang Primer 25K (sandbox)
+  vendor: watch1
+  socs:
+    - name: w1

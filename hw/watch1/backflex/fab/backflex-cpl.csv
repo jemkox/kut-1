@@ -1,0 +1,11 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C701,95.300mm,-102.600mm,Bottom,0.0
+C702,97.500mm,-102.600mm,Bottom,0.0
+C703,99.700mm,-102.600mm,Bottom,0.0
+C704,104.900mm,-102.600mm,Bottom,0.0
+U701,97.600mm,-99.400mm,Bottom,0.0
+U702,104.900mm,-99.400mm,Bottom,0.0
+C705,90.200mm,-88.200mm,Top,90.0
+C706,112.600mm,-105.600mm,Top,90.0
+U703,86.800mm,-88.200mm,Top,0.0
+U704,115.600mm,-106.000mm,Top,0.0

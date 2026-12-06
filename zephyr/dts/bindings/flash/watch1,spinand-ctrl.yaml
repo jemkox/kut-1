@@ -1,0 +1,22 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Watch 1 NAND_CTRL (SYSTEM_CONTRACT.md section 5.4): the SPI NAND
+  controller and its 4 KB page buffer (NAND_BUF). The driver gives raw
+  page access (<watch1/nand.h>) and the save partition's record store
+  (<watch1/save.h>).
+
+compatible: "watch1,spinand-ctrl"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+  interrupts:
+    required: true
+  sck-div:
+    type: int
+    default: 0
+    description: CTRL.DIV, SCK = sys_clk / (2 (DIV + 1)); 0 = 37.5 MHz at 75 MHz

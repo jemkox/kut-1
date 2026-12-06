@@ -1,0 +1,25 @@
+/* the HOME image (contract §13.1): the display streamer, no GFX engine;
+ * the 1.43" TOH143XRT-01CG2 module starts at driver column 6 */
+&gfx {
+	status = "disabled";
+};
+
+&fbq {
+	status = "okay";
+	panel-offset = <6 0>;
+	te-sync;
+};
+
+/* the ESP32 link (contract §5.2: 937 500 baud at 75 MHz, divisor 5) */
+&uart1 {
+	status = "okay";
+	clock-frequency = <75000000>;
+	current-speed = <937500>;
+};
+
+/ {
+	chosen {
+		zephyr,display = &fbq;
+		watch1,link = &uart1;
+	};
+};

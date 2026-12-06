@@ -1,0 +1,23 @@
+/* doom/itcm_board.ld -- Doom's hot renderer functions in the board's 8 KB
+   ITCM (doom/ram_tcm.ld; the build uses -ffunction-sections). Sizes from
+   the board build; the linker checks the total. */
+*(.text.R_DrawColumn)
+*(.text.R_DrawSpan)
+*(.text.R_RenderSegLoop)
+*(.text.R_MapPlane)
+*(.text.R_MakeSpans)
+*(.text.R_DrawPlanes)
+*(.text.R_RenderBSPNode)
+*(.text.R_CheckBBox)
+*(.text.R_AddLine)
+*(.text.R_Subsector)
+*(.text.R_ClipSolidWallSegment)
+*(.text.R_ClipPassWallSegment)
+*(.text.R_PointToAngle)
+*(.text.R_ScaleFromGlobalAngle)
+*(.text.R_PointOnSide)
+*(.text.R_GetColumn)
+*(.text.R_DrawMaskedColumn)
+*(.text.R_DrawVisSprite)
+*(.text.FixedMul)
+*(.text.FixedDiv)

@@ -1,0 +1,76 @@
+// watch.cst — the watch board's FPGA pins, GW5A-LV25MG121 (BGA-121, 0.5 mm).
+// Banks (docs/watch1/PCB_PLAN.md, checked against UG985 1.9.5E): the MG121
+// shares VCCIO in pairs. VCCIO6_7 = 1.8 V: the PSRAM alone (7; 6 spare);
+// VCCIO0_1 = 3.3 V: the AMOLED (1; 0 spare), at 3.3 V
+// because the ESP32 drives the same panel in Lite mode and its I/O is 3.3 V
+// only; VCCIO2_3 = 3.3 V: NAND, the UARTs and the 25 MHz clock (2; 3 spare); VCCIO4 and
+// VCCIO5_10 = 3.3 V: configuration (DONE, SSPI / JTAG, RECONFIG_N).
+
+// 25 MHz oscillator (3.3 V) on a global clock pin
+IO_LOC "clk_25" L4;    // GCLKT_4, bank 2 (3.3 V), an edge ball; was F7 (2026-12-06)
+IO_PORT "clk_25" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+
+// PSRAM, bank 7 (top edge). DQ, DQS and CK use the I/O cells' DDR logic,
+// which the corner pair IOT1 (J10 / J11) lacks: they sit on IOT7-IOT23;
+// CE# is a plain output on IOT3
+IO_LOC "ps_dq[0]" G11;
+IO_LOC "ps_dq[1]" G10;
+IO_LOC "ps_dq[2]" K11;
+IO_LOC "ps_dq[3]" L11;
+IO_LOC "ps_dq[4]" L10;
+IO_LOC "ps_dq[5]" K10;
+IO_LOC "ps_dq[6]" L7;
+IO_LOC "ps_dq[7]" L8;
+IO_LOC "ps_dqs" K7;
+IO_LOC "ps_ck" J7;
+IO_LOC "ps_ce_n" H11;
+IO_PORT "ps_dq[0]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[1]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[2]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[3]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[4]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[5]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[6]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dq[7]" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_dqs" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_ck" IO_TYPE=LVCMOS18 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.8;
+IO_PORT "ps_ce_n" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8 BANK_VCCIO=1.8;
+
+// AMOLED QSPI and TE, bank 1 (3.3 V, beside the oscillator), through the
+// bus switch; SCLK on a clock-capable pin (H5)
+IO_LOC "disp_sclk" H5;
+IO_LOC "disp_cs_n" J5;
+IO_LOC "disp_d[0]" G7;
+IO_LOC "disp_d[1]" L5;   // was G8: boxed in by the board's via field (hw/watch1, 2026-12-05)
+IO_LOC "disp_d[2]" H7;
+IO_LOC "disp_d[3]" H8;
+IO_LOC "disp_te" F5;
+IO_PORT "disp_sclk" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_d[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_d[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_d[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_d[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "disp_te" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+
+// NAND and the UARTs, bank 2 (right edge), 3.3 V
+IO_LOC "nand_sck" L2;
+IO_LOC "nand_cs_n" L1;
+IO_LOC "nand_io[0]" K1;
+IO_LOC "nand_io[1]" K2;
+IO_LOC "nand_io[2]" J4;
+IO_LOC "nand_io[3]" K4;
+IO_LOC "uart1_txd" G1;
+IO_LOC "uart1_rxd" G2;
+IO_LOC "uart0_txd" J1;
+IO_LOC "uart0_rxd" J2;
+IO_PORT "nand_sck" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "nand_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "nand_io[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "nand_io[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "nand_io[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "nand_io[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "uart1_txd" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "uart1_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_PORT "uart0_txd" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "uart0_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;

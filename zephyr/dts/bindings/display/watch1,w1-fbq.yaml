@@ -1,0 +1,39 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Watch 1 DISP_QSPI framebuffer streamer (SYSTEM_CONTRACT.md section 5.6,
+  the HOME image's display output): sends a window of an RGB565 buffer in
+  RAM to the AMOLED over QSPI. A Zephyr display driver (display_write()).
+
+compatible: "watch1,w1-fbq"
+
+include: [base.yaml, display-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  sclk-div:
+    type: int
+    default: 0
+    description: |
+      DCLK.DIV: the QSPI clock is sys_clk / (2 * (sclk-div + 1)), at most
+      50 MHz (CO5300).
+
+  panel-offset:
+    type: array
+    default: [0, 0]
+    description: |
+      Column and row of the panel's first pixel in the display driver's
+      memory (PANEL_OFS). The 1.43" TOH143XRT-01CG2 module starts at
+      column 6: <6 0>.
+
+  te-sync:
+    type: boolean
+    description: |
+      Start each frame on the panel's TE (V-blank) output, so a frame is
+      never shown half old and half new.

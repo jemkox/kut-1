@@ -1,0 +1,4 @@
+# A device on I2C that the application reads itself (the CST820 touch controller).
+description: Watch 1 raw I2C device
+compatible: "watch1,i2c-raw"
+include: i2c-device.yaml

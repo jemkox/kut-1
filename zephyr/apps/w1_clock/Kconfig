@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+config W1_CLOCK_ART_AT_START
+	bool "Show the long-press art from the start"
+	help
+	  For taking its picture in the simulation.
+
+source "Kconfig.zephyr"

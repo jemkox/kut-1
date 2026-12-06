@@ -1,0 +1,4 @@
+# Extra tests the v2 core is expected to differ on (on top of
+# tools/watch_expected_fail.txt): v2 implements mhpmcounter3..10 as real
+# event counters, where the ISS (Spike) reads them as 0.
+t46_sys_hints

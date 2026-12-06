@@ -1,0 +1,12 @@
+# Tests the watch CPU (CPU=watch: M-mode only, no A extension, no MMU) is not
+# expected to pass. Anything else that fails in `make watch_test` is a bug.
+t19_amo
+t25_priv_mret_umode
+t39_irq_gate
+t41_mprv_satp
+t42_sv32_amo
+t43_sv32_mprv_umxr
+t44_sip
+t45_sv32_sfence_remap
+t47_sys_hints_priv
+t48_vendor_csr

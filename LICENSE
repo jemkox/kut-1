@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 jemko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+This license covers the files written for this project. Third-party code
+keeps its own license:
+
+- doom/src/   Doom source via doomgeneric (https://github.com/ozkl/doomgeneric),
+              GNU GPL v2, see doom/src/LICENSE. One file (w_file_stdc.c) is
+              modified to use this project's file layer.
+- bench/coremark/  CoreMark port files from EEMBC's barebones template,
+              Apache 2.0, see bench/coremark/LICENSE.md.
+- Linux kernel image used by the Linux milestones: `linux/vmlinux.bin` and `linux/linux.dtb` are
+  committed in this checkout as the pinned reproducible inputs; generated initramfs/rootfs and
+  `linux/gate.txt` remain build outputs. The same pinned image can also be regenerated from the
+  committed Buildroot 2025.02.19 recipe/config (`make linux_rebuild_kernel`) and updated by its
+  SHA-256 (`KERNEL_SHA256`) if a future checkout avoids committing the binary. The kernel is GPLv2 Linux 6.12.27; BusyBox (GPL) and
+  uClibc-ng (LGPL) may also be included in the initramfs. Upstream source locations: kernel
+  https://www.kernel.org/, BusyBox https://git.busybox.net/busybox, uClibc-ng https://github.com/frc00d1/uclibc-ng,
+  Buildroot https://git.busybox.net/buildroot.
+- FreeRTOS kernel (MIT) is not in this repo; `make deps` fetches it. The port
+              in os/freertos/ is this project's own code.
+- env/        Test harness headers following the riscv-tests conventions,
+              see env/LICENSE.riscv-tests (BSD).
+
+The Doom shareware WAD (doom1.wad, (c) id Software) is NOT included.

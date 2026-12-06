@@ -1,0 +1,11 @@
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+*.lck
+__pycache__/
+watch1-schematic.pdf
+*.kicad_pcb.bak
+watch1.net
+watch1-board.svg
+watch1-board.pdf

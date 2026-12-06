@@ -1,0 +1,36 @@
+# The ESP32-S3's FPGA control lines (SYSTEM_CONTRACT.md §7.1). The switched
+# lines are the switched-domain pins that must be high-Z (inputs) while
+# FPGA_PWR_EN is low (§7.3).
+description: Watch 1 FPGA control from the ESP32-S3
+compatible: "watch1,esp-fpga"
+properties:
+  pwr-en-gpios:
+    type: phandle-array
+    required: true
+  reconfig-gpios:
+    type: phandle-array
+    required: true
+  done-gpios:
+    type: phandle-array
+    required: true
+  touch-int-gpios:
+    type: phandle-array
+    description: the touch chip's INT; without it the chip is polled
+  switched-gpios:
+    type: phandle-array
+    required: true
+  link-uart:
+    type: phandle
+    required: true
+  nand:
+    type: phandle
+    required: true
+  sspi:
+    type: phandle
+    required: true
+  touch:
+    type: phandle
+    required: true
+  haptic:
+    type: phandle
+    required: true

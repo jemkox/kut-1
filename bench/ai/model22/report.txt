@@ -1,0 +1,5 @@
+test clips: 8999 (per class: [409, 409, 419, 405, 425, 406, 412, 396, 396, 402, 411, 402, 418, 399, 424, 405, 400, 445, 394, 406, 408, 408])
+float accuracy: 81.84 %
+int8 accuracy:  81.33 %
+input scale 0.96301, shifts [5, 8, 0]
+per class (int8): _silence_ 99 %, _unknown_ 47 %, yes 88 %, no 79 %, up 82 %, down 78 %, left 84 %, right 81 %, on 76 %, off 82 %, stop 83 %, go 63 %, zero 86 %, one 87 %, two 81 %, three 87 %, four 80 %, five 80 %, six 86 %, seven 88 %, eight 87 %, nine 86 %

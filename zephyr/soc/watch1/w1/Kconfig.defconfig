@@ -1,0 +1,32 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_W1
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default 1000000
+
+config RISCV_SOC_INTERRUPT_INIT
+	default y
+
+# PLIC as the second interrupt level (contract §6: sources 1..7)
+config 2ND_LVL_ISR_TBL_OFFSET
+	default 12
+
+config 2ND_LVL_INTR_00_OFFSET
+	default 11
+
+config 2ND_LEVEL_INTERRUPT_BITS
+	default 11
+
+config MAX_IRQ_PER_AGGREGATOR
+	default 8
+
+config NUM_IRQS
+	default 20
+
+# contract §3.2: peripheral registers are 32-bit accesses
+config UART_NS16550_ACCESS_WORD_ONLY
+	default y if UART_NS16550
+
+endif

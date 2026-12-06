@@ -1,0 +1,10 @@
+/*
+ * w1_sim with the v2 core (SOC_CPU=v2): place .itcm / .dtcm_* in the TCMs.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/ {
+	chosen {
+		zephyr,itcm = &itcm;
+		zephyr,dtcm = &dtcm;
+	};
+};

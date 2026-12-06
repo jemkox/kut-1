@@ -1,0 +1,5 @@
+# A device on SPI that the application drives itself (the NAND while the
+# ESP32 owns it, the FPGA's SSPI configuration port).
+description: Watch 1 raw SPI device
+compatible: "watch1,spi-raw"
+include: spi-device.yaml

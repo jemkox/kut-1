@@ -1,0 +1,50 @@
+/*
+ * The Waveshare ESP32-S3-Touch-AMOLED-1.43's headers to the Dock's J7 (the
+ * GW5A's SSPI, which on the MG121N shares the JTAG balls), spread out so
+ * no two jumper housings sit side by side:
+ *   left header:  IO1 (right column, 1st) -> J7 TCK (SSPI_CLK)
+ *                 IO6 (right column, 5th) <- J7 TDO (SSPI_SO)
+ *   right header: IO39 (left column, 5th) -> J7 TDI (SSPI_SI)
+ *                 IO18 (left column, 7th, last) -> J7 TMS (SSPI_CSN)
+ *   J7 EN to J7 GND: the Dock's USB debugger held in reset so it lets go of
+ *   those lines. Ground through the UART link's GND wire.
+ * Not IO45 / IO46 (strapping: IO45 sets the flash voltage at reset, and
+ * TMS has a pull-up) nor IO47 / IO48 (the touch I2C).
+ * The shell is on the board's USB-C port.
+ */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-gpio-sigmap.h>
+
+/ {
+	chosen {
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+	};
+	zephyr,user {
+		cs-gpios = <&gpio0 18 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&usb_serial {
+	status = "okay";
+};
+
+&pinctrl {
+	sspi_spim2: sspi_spim2 {
+		group1 {
+			pinmux = <SPIM2_MISO_GPIO6>, <SPIM2_SCLK_GPIO1>;
+		};
+		group2 {
+			pinmux = <SPIM2_MOSI_GPIO39>;
+			output-low;
+		};
+	};
+};
+
+&spi2 {
+	status = "okay";
+	pinctrl-0 = <&sspi_spim2>;
+	pinctrl-names = "default";
+	#address-cells = <1>;
+	#size-cells = <0>;
+};

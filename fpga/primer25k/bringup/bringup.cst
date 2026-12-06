@@ -1,0 +1,28 @@
+// Tang Primer 25K + Dock: pins for the bring-up designs (blink, uart_hello,
+// pll_check, ddr_loop). Checked against Sipeed's examples and LiteX's Dock definition:
+// LEDs on the READY (E8) and DONE (D7) pins, buttons S1 (H11) and S2 (H10),
+// USB-UART through the BL616 (FPGA TX C3, RX B3). Measured on the board
+// 2026-11-19: the buttons are high while pressed and have no resistor on the
+// Dock, so they need pull-downs; DONE stays lit (the open toolchain cannot free
+// the GW5A's DONE pin, even with every *_as_gpio option).
+IO_LOC "clk_50" E2;
+IO_PORT "clk_50" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "btn" H11;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN BANK_VCCIO=3.3;
+IO_LOC "uart_txd" C3;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "uart_rxd" B3;
+IO_PORT "uart_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "led_ready" E8;
+IO_PORT "led_ready" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "led_done" D7;
+IO_PORT "led_done" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// Step 7 (ddr_loop): PMOD header J4. Jumper pin 1 -> pin 2 and pin 3 -> pin 4.
+IO_LOC "lp_dq_out" G11;
+IO_PORT "lp_dq_out" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "lp_dq_in" D11;
+IO_PORT "lp_dq_in" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC "lp_ck_out" B11;
+IO_PORT "lp_ck_out" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "lp_ck_in" C11;
+IO_PORT "lp_ck_in" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;

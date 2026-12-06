@@ -1,0 +1,80 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+# Watch 1 drivers (module.yml: kconfig: zephyr/Kconfig)
+
+menu "Watch 1"
+
+config W1_GFX
+	bool "Watch 1 GFX tile and sprite engine"
+	default y
+	depends on DT_HAS_WATCH1_W1_GFX_ENABLED
+	help
+	  Driver for the GFX engine of SYSTEM_CONTRACT.md section 5.7, with
+	  the API in <watch1/gfx.h>.
+
+config W1_FBQ
+	bool "Watch 1 DISP_QSPI framebuffer streamer"
+	default y
+	depends on DT_HAS_WATCH1_W1_FBQ_ENABLED && DISPLAY
+	help
+	  Zephyr display driver for the HOME image's display output
+	  (SYSTEM_CONTRACT.md section 5.6). Windows must start on even
+	  columns and rows and have even sizes; with LVGL, set
+	  LV_Z_AREA_X_ALIGNMENT_WIDTH and LV_Z_AREA_Y_ALIGNMENT_WIDTH to 2.
+
+DT_CHOSEN_W1_LINK := watch1,link
+
+config W1_LINK
+	bool "Watch 1 ESP32 link (UART1)"
+	default y
+	depends on $(dt_chosen_enabled,$(DT_CHOSEN_W1_LINK))
+	select SERIAL
+	select UART_INTERRUPT_DRIVEN
+	help
+	  The FPGA's end of the ESP32 link (SYSTEM_CONTRACT.md section 10),
+	  with the API in <watch1/link.h>: HELLO, the wall clock from
+	  TIME_SYNC, HEARTBEAT, and handlers for the other messages.
+
+if W1_LINK
+
+config W1_LINK_IMAGE_ID
+	string "HELLO's image_id"
+	default "HOME"
+
+config W1_LINK_THREAD_PRIORITY
+	int "Link thread priority"
+	default 2
+
+config W1_LINK_INIT_PRIORITY
+	int "Init priority (APPLICATION level)"
+	default 50
+
+endif
+
+config W1_SPINAND
+	bool "Watch 1 SPI NAND controller"
+	default y
+	depends on DT_HAS_WATCH1_SPINAND_CTRL_ENABLED
+	help
+	  Raw page access to the watch's SPI NAND through NAND_CTRL
+	  (SYSTEM_CONTRACT.md section 5.4), API in <watch1/nand.h>.
+
+if W1_SPINAND
+
+config W1_SPINAND_TAKE_BUS
+	bool "Set CTRL.BUS_EN if the boot ROM has not"
+	help
+	  On the watch the NAND boot ROM sets BUS_EN after the ESP32's
+	  HELLO_RSP (contract section 8). Images started another way (the
+	  simulation's RAM boot) need the driver to do it.
+
+config W1_SAVE
+	bool "Records in the save partition"
+	default y
+	help
+	  Settings and game saves as copy-on-write records in the save
+	  partition (common/w1save), API in <watch1/save.h>.
+
+endif
+
+endmenu

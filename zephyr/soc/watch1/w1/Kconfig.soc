@@ -1,0 +1,8 @@
+# Copyright (c) 2026 jemko
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_W1
+	bool
+
+config SOC
+	default "w1" if SOC_W1

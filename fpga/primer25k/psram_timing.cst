@@ -1,0 +1,20 @@
+// Pins for psram_timing_top (timing check only): clock, S2, the READY LED,
+// and the PSRAM signals on the Dock's PMOD headers J4 / J5. The watch's
+// PSRAM is a 1.8 V part on its own bank; nothing is meant to be wired here.
+IO_LOC "clk_50" E2;
+IO_PORT "clk_50" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC "rst_btn" H10;
+IO_PORT "rst_btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN BANK_VCCIO=3.3;
+IO_LOC "led" E8;
+IO_PORT "led" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_LOC "ps_dq[0]" G11;
+IO_LOC "ps_dq[1]" D11;
+IO_LOC "ps_dq[2]" B11;
+IO_LOC "ps_dq[3]" C11;
+IO_LOC "ps_dq[4]" G10;
+IO_LOC "ps_dq[5]" D10;
+IO_LOC "ps_dq[6]" B10;
+IO_LOC "ps_dq[7]" C10;
+IO_LOC "ps_ce_n" A11;
+IO_LOC "ps_ck" E11;
+IO_LOC "ps_dqs" K11;

@@ -1,0 +1,9 @@
+// Tang Primer 25K (GW5A-LV25MG121): timing-study pins only.
+// E2 is the board oscillator input; the reset and LED pins are placeholders
+// until they are checked against the Primer 25K / Dock schematic.
+IO_LOC "clk" E2;
+IO_PORT "clk" IO_TYPE=LVCMOS33;
+IO_LOC "reset" H11;
+IO_PORT "reset" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;   // S1: high while pressed, no resistor on the Dock
+IO_LOC "led" E8;
+IO_PORT "led" IO_TYPE=LVCMOS33;

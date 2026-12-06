@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+config W1_ESP
+	bool
+	default y
+	# hal.c re-applies the SPI2 and UART1 pins after a power cycle
+	select PINCTRL_NON_STATIC
+
+config W1_FPGA
+	bool "The FPGA is attached"
+	default y
+	help
+	  Power, configure and boot the FPGA (contract section 8). Off on
+	  boards without one, such as the Waveshare AMOLED board: the phone
+	  link, touch and haptics still work, and messages for the FPGA wait.
+
+config W1_LITE
+	bool "Lite mode: the ESP32 draws the face"
+	default y
+	depends on DT_HAS_WATCH1_QSPI_AMOLED_ENABLED && LVGL
+	help
+	  The watch face drawn by the ESP32 while the FPGA is off (contract
+	  section 11), on the QSPI AMOLED (src/amoled_disp.c, src/lite.c).
+
+config W1_HOME_FPGA
+	bool "HOME runs on the FPGA (the old Mode 1)"
+	depends on W1_FPGA
+	help
+	  Boot the HOME image (w1_cpu + Zephyr) at power-on and after each
+	  game, as before contract rev 1.25. Off (the default): HOME is the
+	  ESP32's Lite face with its game list, and the FPGA is powered only
+	  while a game runs on a console image, which saves the FPGA's power
+	  the rest of the time.
+
+config W1_DEVKIT_GAME
+	bool "The sandbox's game: the Dock's FPGA over JTAG"
+	depends on !W1_FPGA && W1_LITE
+	select FLASH
+	select UART_INTERRUPT_DRIVEN
+	help
+	  The Waveshare AMOLED board wired to the Tang Primer 25K Dock
+	  (docs/watch1/BRINGUP.md step 10, docs/watch1/ESP32.md): HOME's game
+	  list offers the game kept in this chip's flash at 0x400000 (make
+	  esp32_devkit_game); a tap loads its FPGA design over JTAG, sends the
+	  game over the UART link and shows its picture; holding the ST corner
+	  leaves and erases the FPGA.
+
+source "Kconfig.zephyr"
