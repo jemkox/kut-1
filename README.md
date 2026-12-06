@@ -1,4 +1,4 @@
-# KUT-1 (Watch 1)
+# KUT-1
 
 An open-source smartwatch built around my own RISC-V CPU. An ESP32-S3 handles
 the always-on side (Bluetooth LE, notifications, sensors, power management).
@@ -10,7 +10,10 @@ AMOLED. A second FPGA image turns the watch into a Game Boy Color.
 boards and start-up screen carry Göktürk runes and Turkic art
 ([hw/watch1/README.md](hw/watch1/README.md)).*
 
-| Main board — display side (6-layer, Ø36 mm) | Main board — battery side | Back sensor flex (2-layer) | Start-up screen |
+![KUT-1 concept render with its 6-layer ENIG PCB](hw/watch1/kut1_watch_showcase.jpg)
+*Concept render of the assembled KUT-1 smartwatch alongside its Ø36 mm 6-layer matte-black ENIG main board.*
+
+| Main board — display side (KiCad) | Main board — battery side (KiCad) | Back sensor flex (2-layer) | Start-up screen |
 | :---: | :---: | :---: | :---: |
 | ![Main board display side](hw/watch1/kut1_render.png) | ![Main board battery side](hw/watch1/kut1_render_battery_side.png) | ![Back flex](hw/watch1/backflex/kut1_flex_render.png) | ![KUT-1 boot screen](hw/watch1/kut1_logo_screen.png) |
 
@@ -138,7 +141,7 @@ bitstream loading and the Game Boy Color core: [BRINGUP.md](docs/watch1/BRINGUP.
 
 ## How it was built
 
-Watch 1 started from [rv32cpu](docs/rv32cpu/README.md), a 5-stage RISC-V CPU
+KUT-1 started from [rv32cpu](docs/rv32cpu/README.md), a 5-stage RISC-V CPU
 that runs DOOM, which a local AI coding agent built under rules I set up (also
 published as [agent-riscv](https://github.com/jemkox/agent-riscv)).
 
