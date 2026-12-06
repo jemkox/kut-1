@@ -1,5 +1,5 @@
 # Runs the CPU and SoC verification on a clean GitHub machine (Ubuntu 24.04): the original 5-stage
-# core with its iCE40 build, and Watch 1's 7-stage core, SoC and GFX engine. Doom is not run here
+# core with its iCE40 build, and KUT-1's 7-stage core, SoC and GFX engine. Doom is not run here
 # because the WAD is not redistributed in this repo; Zephyr and the GW5A timing runs need tools
 # that are not packaged for Ubuntu.
 name: CI
@@ -59,8 +59,8 @@ jobs:
           make fpga_full FPGA_FREQ=13 FPGA_SEED=4
           grep -q "PASS at 13.00 MHz" build/cpu_full_route.log
 
-  watch1:
-    name: Watch 1 (v2 core, SoC, GFX)
+  kut1:
+    name: KUT-1 (v2 core, SoC, GFX)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
