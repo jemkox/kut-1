@@ -4,11 +4,11 @@ An open-source smartwatch built around my own 7-stage RISC-V CPU. An ESP32-S3 ha
 
 *Named **KUT-1** — "kut" is the blessing Tengri grants in Old Turkic belief; the boards, case, strap, and start-up screen carry Göktürk runes and Turkic art ([hw/watch1/README.md](hw/watch1/README.md)).*
 
-![KUT-1 smartwatch 3D render — Titanium Gr5 case, natural PEEK exhibition back, and leather strap](hw/watch1/render/out/hero.png)
+![KUT-1 smartwatch 4K Cycles render — Titanium Gr5 case, natural PEEK exhibition back, and leather strap](hw/watch1/render/out/kut1_hero_full_4k.png)
 
-| Front dial & titanium bezel | Exhibition PEEK back (Ø18 sapphire) | Exploded internal stack | P127 8-layer ENIG PCB |
-| :---: | :---: | :---: | :---: |
-| ![Front view](hw/watch1/render/out/front.png) | ![Rear view](hw/watch1/render/out/back.png) | ![Exploded stack](hw/watch1/render/out/exploded.png) | ![P127 main board](hw/watch1/render/out/pcb.png) |
+| Close-up dial & anodized Ti Gr5 bezel | Exhibition PEEK back (Ø18 sapphire) | P127 8-layer PCB & internal stack |
+| :---: | :---: | :---: |
+| ![Close-up hero](hw/watch1/render/out/kut1_hero_4k.png) | ![Exhibition back](hw/watch1/render/out/kut1_back_4k.png) | ![PCB and internals](hw/watch1/render/out/kut1_internals_4k.png) |
 
 ## Status (December 2026)
 
@@ -94,7 +94,7 @@ cd hw/watch1/cnc/a10 && python3 a10.py && python3 verify.py
 | `esp32/` | Zephyr ESP32-S3 firmware (BLE, Lite watch face, crown, charger, haptics, FPGA loader, OTA) |
 | `hw/watch1/kut1/` | Frozen 8-layer `P127` main PCB, Gerbers, BOM/CPL, schematics, and rear sensor flex |
 | `hw/watch1/cnc/a10/` | Frozen `A10` Titanium Gr5 + PEEK CNC case (CadQuery scripts, STEP models, verification) |
-| `hw/watch1/render/out/` | Cycles 3D showcase renders (`hero.png`, `front.png`, `back.png`, `exploded.png`, `pcb.png`) |
+| `hw/watch1/render/out/` | 4K Cycles OptiX showcase renders (`kut1_hero_full_4k.png`, `kut1_hero_4k.png`, `kut1_back_4k.png`, `kut1_internals_4k.png`) & 360° turntable viewer |
 | `iss/`, `tests/`, `tb/`, `tools/` | Python reference ISS, testbenches, verification suites, and KUT-1 design checkers |
 | `zephyr/`, `doom/`, `bench/` | Zephyr SoC/board/GFX module, DOOM port, and CoreMark/physics/AI benchmarks |
 | `docs/kut1/`, `docs/watch1/` | Generated datasheets, pin checks, and architecture specifications |

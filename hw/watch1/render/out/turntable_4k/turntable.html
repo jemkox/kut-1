@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>KUT-1 360° Studio Turntable</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d0e11;color:#e8dfd1;font-family:system-ui,-apple-system,sans-serif;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;
+       height:100dvh;overflow:hidden;user-select:none;touch-action:none;padding:12px}
+  .bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+  button,a.btn{background:#1b1d22;color:#e8dfd1;border:1px solid #353842;border-radius:999px;
+         padding:8px 14px;font-size:13px;cursor:pointer;letter-spacing:.02em;transition:.15s;
+         text-decoration:none;display:inline-flex;align-items:center}
+  button.active{background:#b9884f;color:#0d0e11;border-color:#d8a96e;font-weight:600}
+  .stage{position:relative;display:flex;align-items:center;justify-content:center}
+  img{max-width:96vw;max-height:72dvh;border-radius:12px;cursor:grab;
+      box-shadow:0 24px 60px rgba(0,0,0,.65);background:#111216;display:block}
+  img:active{cursor:grabbing}
+  .hint{margin-top:10px;font-size:12px;opacity:.7;letter-spacing:.03em;text-align:center}
+  .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+       background:rgba(13,14,17,.82);border-radius:12px;padding:24px;text-align:center;
+       font-size:14px;line-height:1.5;color:#e8dfd1}
+</style></head><body>
+<div class="bar">
+  <button id="btnExt" class="active" onclick="setMode('ext')">Exterior (360°)</button>
+  <button id="btnInt" onclick="setMode('int')">Internals (360°)</button>
+  <button id="btnBack" onclick="setMode('back')">Caseback (4K)</button>
+  <button id="btnSpin" onclick="toggleSpin()">Auto-Spin</button>
+  <a id="btn4k" class="btn" href="frame_00.png" target="_blank">Open 4K PNG</a>
+</div>
+<div class="stage">
+  <img id="v" src="web/frame_00.jpg" draggable="false" alt="KUT-1 Turntable">
+  <div class="msg" id="msg">4K PCB &amp; Internals frames are still rendering on Poko (~30 min).<br>Check back when complete!</div>
+</div>
+<div class="hint" id="hint">Drag horizontally to orbit · 0° · Frame 1 / 36</div>
+<script>
+const N = 36;
+const pad = i => String(i).padStart(2, '0');
+const fastSets = {
+  ext: Array.from({length: N}, (_, i) => `web/frame_${pad(i)}.jpg`),
+  int: Array.from({length: N}, (_, i) => `../turntable_internals_4k/web/frame_${pad(i)}.jpg`),
+  back: ['web/back.jpg']
+};
+const fullSets = {
+  ext: Array.from({length: N}, (_, i) => `frame_${pad(i)}.png`),
+  int: Array.from({length: N}, (_, i) => `../turntable_internals_4k/frame_${pad(i)}.png`),
+  back: ['../kut1_back_4k.png']
+};
+let mode = 'ext', idx = 0, drag = false, sx = 0, spinTimer = null;
+const img = document.getElementById('v');
+const hint = document.getElementById('hint');
+const msg = document.getElementById('msg');
+const btn4k = document.getElementById('btn4k');
+const cache = { ext: [], int: [], back: [] };
+
+function preload(m) {
+  if (cache[m].length) return;
+  fastSets[m].forEach((src, i) => {
+    const im = new Image();
+    im.src = src;
+    cache[m][i] = im;
+  });
+}
+
+function show() {
+  msg.style.display = 'none';
+  if (mode === 'back') {
+    img.src = fastSets.back[0];
+    btn4k.href = fullSets.back[0];
+    hint.textContent = 'Exhibition Caseback (PEEK + Ø18 sapphire) · Tap Open 4K PNG to zoom';
+    return;
+  }
+  img.src = fastSets[mode][idx];
+  btn4k.href = fullSets[mode][idx];
+  hint.textContent = `Drag horizontally to orbit · ${mode === 'ext' ? 'Exterior' : 'PCB & Internals'} · ${idx * 10}° · Frame ${idx + 1} / ${N}`;
+}
+
+img.addEventListener('error', () => {
+  if (mode === 'int') msg.style.display = 'flex';
+});
+
+function setMode(m) {
+  mode = m;
+  if (m === 'back' && spinTimer) toggleSpin();
+  document.getElementById('btnExt').classList.toggle('active', m === 'ext');
+  document.getElementById('btnInt').classList.toggle('active', m === 'int');
+  document.getElementById('btnBack').classList.toggle('active', m === 'back');
+  preload(m);
+  show();
+}
+
+function toggleSpin() {
+  const b = document.getElementById('btnSpin');
+  if (mode === 'back') return;
+  if (spinTimer) { clearInterval(spinTimer); spinTimer = null; b.classList.remove('active'); }
+  else {
+    b.classList.add('active');
+    spinTimer = setInterval(() => { idx = (idx + 1) % N; show(); }, 85);
+  }
+}
+
+preload('ext');
+img.addEventListener('pointerdown', e => { if (mode === 'back') return; drag = true; sx = e.clientX; img.setPointerCapture(e.pointerId); });
+img.addEventListener('pointerup', () => drag = false);
+img.addEventListener('pointercancel', () => drag = false);
+img.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - sx;
+  if (Math.abs(dx) >= 8) {
+    idx = (idx + (dx > 0 ? 1 : -1) + N) % N;
+    show();
+    sx = e.clientX;
+  }
+});
+</script></body></html>

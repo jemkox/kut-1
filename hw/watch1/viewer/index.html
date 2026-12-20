@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KUT-1 3D viewer</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0c0e;color:#e8e6e1;font:13px system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#bar>*{pointer-events:auto}
+button,select{background:#1d1f23e0;color:#e8e6e1;border:1px solid #3a3d44;border-radius:8px;padding:7px 10px;font:inherit}
+button.on{background:#7a5a2a;border-color:#c89a4a}
+#panel{position:fixed;right:8px;top:52px;bottom:70px;width:210px;overflow:auto;background:#101216e8;border:1px solid #2c2f36;border-radius:10px;padding:8px;display:none}
+#panel label{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid #1d2026}
+#panel h4{margin:8px 0 4px;color:#c89a4a;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#foot{position:fixed;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(#0000,#000b);display:flex;gap:12px;align-items:center}
+#foot input[type=range]{flex:1}
+#tip{position:fixed;left:50%;transform:translateX(-50%);bottom:56px;background:#000c;border:1px solid #3a3d44;border-radius:8px;padding:6px 10px;display:none;max-width:90%;text-align:center}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0c0e;font-size:15px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="load">Loading KUT-1 …</div>
+<div id="bar">
+ <button id="bExt" class="on">Exterior</button><button id="bInt">Internals</button>
+ <button id="bParts">Parts</button>
+ <select id="selMat"><option value="ti_bronze" selected>Case: bronze-gold Ti Gr5</option><option value="ti">Case: raw Ti Gr5</option><option value="bronze">Case: bronze CuSn8</option><option value="ss">Case: 316L steel</option></select>
+ <button id="bFront">Front</button><button id="bBack">Back</button><button id="bSide">Side</button><button id="bIso">3/4</button>
+ <button id="bSpin">Spin</button>
+</div>
+<div id="panel"></div>
+<div id="tip"></div>
+<div id="foot"><span>Explode</span><input id="ex" type="range" min="0" max="100" value="0"><span id="hint">drag = rotate, pinch = zoom, two fingers = pan, tap = part name</span></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './vendor/OrbitControls.js';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.98;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x111216);
+const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const key=new THREE.DirectionalLight(0xfff1dc,2.1); key.position.set(70,110,75); scene.add(key);
+const rim=new THREE.DirectionalLight(0xa2c0ff,1.25); rim.position.set(-90,45,-75); scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffead2,0.55); fill.position.set(40,-60,90); scene.add(fill);
+const cam=new THREE.PerspectiveCamera(30,1,1,4000); cam.position.set(0,90,160);
+scene.add(cam); const head=new THREE.DirectionalLight(0xffffff,0.65); head.position.set(0.3,0.5,1); cam.add(head); head.target.position.set(0,0,-1); cam.add(head.target);
+const ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true; ctl.dampingFactor=.08; ctl.target.set(0,0,0); ctl.minDistance=15; ctl.maxDistance=900;
+
+// --- units: everything is brought to millimetres, Y up. The CAD frame (Z up, Y twelve) is turned by -90 degrees about X.
+const world=new THREE.Group(); scene.add(world);
+const cad=new THREE.Group(); cad.rotation.x=-Math.PI/2; world.add(cad);   // CAD (x,y,z) -> view (x,z,-y)
+
+const M=(o)=>new THREE.MeshPhysicalMaterial(o);
+const caseMats={
+ ti_bronze:M({color:0xc99658,metalness:1,roughness:.31,envMapIntensity:1.75}),
+ bronze:M({color:0xc27f3a,metalness:1,roughness:.34,envMapIntensity:1.85}),
+ ti:M({color:0xb9bcc1,metalness:1,roughness:.3,envMapIntensity:1.85}),
+ ss:M({color:0xd0d3d8,metalness:1,roughness:.26,envMapIntensity:1.85}),
+};
+const mat={
+ peek:M({color:0x9e7d52,metalness:0,roughness:.46}),
+ glass:M({color:0xb9ccf2,metalness:0,roughness:0,ior:1.77,transparent:true,opacity:.14,clearcoat:1,clearcoatRoughness:0,envMapIntensity:1.1,depthWrite:false}),
+ sapphire:M({color:0xb9ccf2,metalness:0,roughness:0,ior:1.77,transparent:true,opacity:.22,clearcoat:1,depthWrite:false}),
+ steel:M({color:0xc8cbd0,metalness:1,roughness:.25,envMapIntensity:1.7}),
+ rubber:M({color:0x141417,metalness:0,roughness:.85}),
+ flex:M({color:0x4a2e14,metalness:.1,roughness:.42,side:THREE.DoubleSide}),
+ copper:M({color:0xc4682b,metalness:.96,roughness:.24,envMapIntensity:1.6}),
+ cell:M({color:0xc5c8cd,metalness:.92,roughness:.28,envMapIntensity:1.55}),
+ dark:M({color:0x18191d,metalness:.15,roughness:.46}),
+ silver:M({color:0xbfc2c6,metalness:1,roughness:.3}),
+ magnet:M({color:0x777b80,metalness:1,roughness:.35}),
+ screen:M({color:0x050506,metalness:0,roughness:.2}),
+ leather:M({color:0x6b3e22,metalness:0,roughness:.58,clearcoat:.08,clearcoatRoughness:.5}),
+ thread:M({color:0xd9c9a0,metalness:0,roughness:.8}),
+ green:M({color:0x1c6a3a,metalness:0,roughness:.6}),
+};
+// which CAD node gets which material, and which group it belongs to (panel checkbox)
+const role=(n)=>{
+ if(/^(midcase|crown|axle|badge)$/.test(n))return['case','body'];
+ if(n==='washer')return['steel','Case (midcase, crown, axle, badge)'];
+ if(n==='back')return['peek','Caseback'];
+ if(/^screw/.test(n))return['steel','Screws'];
+ if(n==='crystal')return['glass','Crystal & window'];
+ if(n==='window')return['sapphire','Crystal & window'];
+ if(n==='screen')return['screen','Display'];
+ if(n==='board')return['hide','Board'];
+ if(n==='cell')return['cell','Battery'];
+ if(n==='RX_coil')return['copper','Wireless coil'];
+ if(/^(flex|crown_flex|flex_support|tail_|socket)/.test(n))return['flex','Flex & socket'];
+ if(/^(carrier|pad)/.test(n))return['dark','Carrier & pads'];
+ if(/^(gasket|vent|sound_cover|speaker_vent|seal_proxy|front_bond|rear_bond|badge_bond|optical_mask)/.test(n))return['rubber','Seals & bonds'];
+ if(/^(mic|mic_flex)/.test(n))return['silver','Microphones'];
+ if(n==='magnet')return['magnet','Crown magnet'];
+ return['dark','Sensors & spaces'];
+};
+const groups={}; const parts=[]; // groups[name]={objs:[],visible:true}
+function reg(g,obj){(groups[g]??=({objs:[],on:true})).objs.push(obj);}
+const tip=document.getElementById('tip');
+
+function loadGLB(url){return new Promise((res,rej)=>new GLTFLoader().load(url,g=>res(g.scene),undefined,rej));}
+const mm=1000;
+
+// ---------- helpers: bake and merge meshes so the phone draws a few hundred calls, not thousands
+import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
+function mergeScene(root,unitOf,matOf,parent,regGroup){
+  root.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const buckets=new Map(); // key -> {mat, geos:[], names:[], unit}
+  root.traverse(o=>{ if(!o.isMesh||o.visible===false)return;
+    const nm=o.userData.__name||o.name; const unit=unitOf(o); const mat=matOf(o,unit); if(!mat)return;
+    let g=o.geometry.clone(); if(g.index)g=g.toNonIndexed();
+    const keepUV=!!(o.material&&o.material.map); for(const k of Object.keys(g.attributes)) if(k!=='position'&&k!=='normal'&&!(keepUV&&k==='uv'))g.deleteAttribute(k);
+    if(!g.attributes.normal)g.computeVertexNormals();
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
+    const key=unit+'|'+mat.uuid; if(!buckets.has(key))buckets.set(key,{mat,geos:[],names:[],unit,isCase:mat.userData&&mat.userData.isCase});
+    const B=buckets.get(key); B.geos.push(g); B.names.push({n:g.attributes.position.count/3,name:nm});
+  });
+  const out=[];
+  buckets.forEach(B=>{ const geo=mergeGeometries(B.geos,false); const m=new THREE.Mesh(geo,B.mat);
+    let t=0; m.userData.ranges=B.names.map(x=>{const r={a:t,b:t+x.n,name:x.name};t+=x.n;return r;});
+    m.userData.unit=B.unit; m.userData.part=B.unit; parent.add(m); out.push(m); regGroup(m,B); });
+  return out;
+}
+const unitMeshes=[];
+
+// ---------- case (CAD frame, metres in file -> mm)
+const caseScene=await loadGLB('./assets/case.glb?v=8');
+const casePivot=new THREE.Group(); casePivot.scale.setScalar(mm); world.add(casePivot); casePivot.add(caseScene);   // case.glb already carries its own Z-up -> Y-up rotation
+const nodeName=(o)=>{ const base=(o.name||'').replace(/_\d+$/,''); if(base&&base!=='KUT1'&&!/^(Scene|root|Sketchfab|mat_|=>)/i.test(base))return base; for(let p=o.parent;p;p=p.parent){ const n=p.name; if(n&&n!=='KUT1'&&!/^(Scene|root|Sketchfab|mat_|=>)/i.test(n))return n.replace(/_\d+$/,''); } return 'part'; };
+caseScene.traverse(o=>{ if(o.isMesh)o.userData.__name=nodeName(o); });
+const caseMeshes=mergeScene(caseScene,o=>o.userData.__name,(o,unit)=>{
+  const [m]=role(unit); if(m==='hide')return null; return m==='case'?caseMats.ti_bronze:mat[m]; },casePivot,(m,B)=>{
+  const [r,g]=role(B.unit); if(r==='case')m.userData.isCase=true; reg(r==='case'?'Case (midcase, crown, axle, badge)':g,m); parts.push(m); unitMeshes.push(m); });
+caseScene.visible=false;
+// a textured disc for the dial on the display
+const bbS=new THREE.Box3(); caseMeshes.forEach(m=>{ if(m.userData.unit==='screen')bbS.expandByObject(m); });
+const dialTex=await new Promise(r=>new THREE.TextureLoader().load('./assets/dial.png',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;r(t);}));
+if(!bbS.isEmpty()){
+ const bl=new THREE.Box3(); caseMeshes.forEach(m=>{ if(m.userData.unit==='screen'){m.geometry.computeBoundingBox(); bl.union(m.geometry.boundingBox);} });
+ const sz=new THREE.Vector3(); bl.getSize(sz); const c=new THREE.Vector3(); bl.getCenter(c); const r=Math.min(sz.x,sz.z)/2*0.94;
+ const d=new THREE.Mesh(new THREE.CircleGeometry(r,128),new THREE.MeshBasicMaterial({map:dialTex,toneMapped:false}));
+ d.rotation.x=-Math.PI/2; d.position.set(c.x,bl.max.y+0.0004,c.z); casePivot.add(d); d.userData.part='display (AMOLED face)'; d.userData.unit='screen'; reg('Display',d); parts.push(d); unitMeshes.push(d);
+}
+
+// ---------- PCB (KiCad frame: metres, y up, x=x_k, z=y_k) -> CAD frame (x-100, 100-z, y+5.25) mm
+const pcbWrap=new THREE.Group(); pcbWrap.rotation.x=Math.PI/2; pcbWrap.scale.setScalar(mm); pcbWrap.position.set(-100,100,5.25); cad.add(pcbWrap);
+const pcb=await loadGLB('./assets/pcb.glb?v=8'); const bodies=await loadGLB('./assets/bodies.glb?v=8');
+const holder=new THREE.Group(); holder.add(pcb); holder.add(bodies);
+pcb.traverse(o=>{ if(o.isMesh){ let nm=o.parent&&/^[A-Z]{1,3}\d+$/.test(o.parent.name)?o.parent.name:(o.name||'board'); o.userData.__name=nm; } });
+bodies.traverse(o=>{ if(o.isMesh)o.userData.__name='part body'; });
+const fixPcbMat=(m)=>{ if(m.userData.fixed)return m; m.userData.fixed=1; const c=m.color; m.envMapIntensity=.7;
+  if(Math.abs(c.r-.5)<.01&&Math.abs(c.g-.5)<.01&&m.metalness>.9){ c.setRGB(.016,.017,.02); m.metalness=0; m.roughness=.5; }
+  else if(Math.abs(c.r-.645)<.01&&Math.abs(c.b-.572)<.01){ c.setRGB(.83,.62,.25); m.roughness=.3; m.metalness=1; }
+  else if(Math.abs(c.r-.3)<.01&&Math.abs(c.g-.3)<.01&&m.metalness<.1){ c.setRGB(.014,.015,.018); m.roughness=.55; }
+  else if(m.transparent&&m.opacity<1&&c.r<.08){ m.opacity=1; m.transparent=false; m.roughness=.5; }
+  return m; };
+mergeScene(holder,()=>'PCB',(o)=>fixPcbMat(o.material),pcbWrap,(m)=>{reg('Board P127 + parts',m);parts.push(m);unitMeshes.push(m);});
+holder.visible=false;
+
+// ---------- strap (CAD frame, mm)
+const strap=await loadGLB('./assets/strap.glb?v=8'); const sh=new THREE.Group(); sh.add(strap);
+strap.traverse(o=>{ if(o.isMesh){ const t=(o.name||'')+(o.parent?o.parent.name:''); o.userData.__name=/buckle/i.test(t)?'buckle':'leather strap'; if(o.material&&o.material.map){ const m=o.material; m.transparent=false; m.alphaTest=.5; m.side=THREE.DoubleSide; m.roughness=.62; m.metalness=0; m.color.setRGB(.82,.8,.78); m.map.anisotropy=8; m.map.colorSpace=THREE.SRGBColorSpace; m.envMapIntensity=.5; } else if(!/buckle/i.test(t)&&o.material){ o.material.roughness=.5; o.material.metalness=0; } } });
+const strapMeshes=mergeScene(sh,(o)=>o.userData.__name,(o,u)=>u==='buckle'?mat.steel:o.material,cad,(m,B)=>{ reg('Strap & buckle',m); parts.push(m); unitMeshes.push(m); });
+sh.visible=false;
+
+// ---------- case material switch
+const sel=document.getElementById('selMat');
+function setCase(k){ parts.forEach(o=>{ if(o.userData.isCase)o.material=caseMats[k]; }); }
+sel.onchange=()=>setCase(sel.value); setCase(sel.value);
+
+// ---------- explode: every unit moves along CAD Z by (its centre z - 5.6 mm) * k
+const exInfo=new Map();
+unitMeshes.forEach(o=>{ const b=new THREE.Box3().setFromObject(o); if(b.isEmpty())return; const c=new THREE.Vector3(); b.getCenter(c); exInfo.set(o,{home:o.position.clone(),cy:c.y}); });
+function explode(f){ exInfo.forEach((i,o)=>{ const off=(i.cy-5.6)*f*1.7; const p=o.parent; const m3=new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(p.matrixWorld).invert());
+  o.position.copy(i.home).add(new THREE.Vector3(0,off,0).applyMatrix3(m3)); }); }
+const exs=document.getElementById('ex'); exs.oninput=()=>explode(exs.value/100);
+
+// ---------- panel
+function setMode(intMode){
+  const hideExt=/^(Case \(|Caseback|Crystal|Display|Strap|Screws|Seals)/.test;
+  Object.keys(groups).forEach(g=>{
+    const vis = intMode ? !/^(Case \(|Caseback|Crystal|Display|Strap|Screws|Seals)/.test(g) : true;
+    groups[g].objs.forEach(o=>o.visible=vis);
+    const cb=panel.querySelector(`input[data-g="${g}"]`); if(cb)cb.checked=vis;
+  });
+  document.getElementById('bExt').classList.toggle('on',!intMode);
+  document.getElementById('bInt').classList.toggle('on',intMode);
+  view(new THREE.Vector3(.65,.85,1), intMode?95:145);
+}
+document.getElementById('bExt').onclick=()=>setMode(false);
+document.getElementById('bInt').onclick=()=>setMode(true);
+const panel=document.getElementById('panel');
+function buildPanel(){ panel.innerHTML='<h4>Show / hide</h4>'; Object.keys(groups).sort().forEach(g=>{ const l=document.createElement('label'); const c=document.createElement('input'); c.type='checkbox'; c.checked=true; c.dataset.g=g; c.onchange=()=>groups[g].objs.forEach(o=>o.visible=c.checked); l.append(c,document.createTextNode(g+' ('+groups[g].objs.length+')')); panel.append(l);}); }
+buildPanel();
+document.getElementById('bParts').onclick=e=>{panel.style.display=panel.style.display==='block'?'none':'block';e.target.classList.toggle('on');};
+
+// ---------- views
+function frame(){ const b=new THREE.Box3().setFromObject(world); const s=new THREE.Vector3(); b.getSize(s); const c=new THREE.Vector3(); b.getCenter(c); return {c,s}; }
+function view(dir,dist=135){ world.updateMatrixWorld(true); const caseBox=new THREE.Box3(); caseMeshes.forEach(o=>{if(o.visible)caseBox.expandByObject(o);}); const c=new THREE.Vector3(); caseBox.getCenter(c); ctl.target.copy(c); cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(dist)); ctl.update(); }
+document.getElementById('bFront').onclick=()=>view(new THREE.Vector3(0,1,.001));
+document.getElementById('bBack').onclick=()=>view(new THREE.Vector3(0,-1,.001));
+document.getElementById('bSide').onclick=()=>view(new THREE.Vector3(0,.0,1));
+document.getElementById('bIso').onclick=()=>view(new THREE.Vector3(.7,.8,1));
+const spin=document.getElementById('bSpin'); spin.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;ctl.autoRotateSpeed=1.6;spin.classList.toggle('on',ctl.autoRotate);};
+view(new THREE.Vector3(.7,.8,1));
+
+// ---------- tap a part: show its name
+const ray=new THREE.Raycaster(); const ptr=new THREE.Vector2(); let down=null; let sel2=null;
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+canvas.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); ray.setFromCamera(ptr,cam);
+ const hit=ray.intersectObjects(parts.filter(o=>o.visible),false)[0];
+ if(sel2&&sel2.material&&sel2.userData.em!==undefined){sel2.material.emissive?.setHex(sel2.userData.em);}
+ if(hit){ sel2=hit.object; let name=sel2.userData.part||'part'; const r=sel2.userData.ranges; if(r&&hit.faceIndex!=null){ const f=r.find(x=>hit.faceIndex>=x.a&&hit.faceIndex<x.b); if(f)name=f.name; }
+   tip.textContent=name; tip.style.display='block'; }
+ else{tip.style.display='none';sel2=null;} });
+
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+document.getElementById('load').remove();
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam);});
+window.__kut1={view,THREE,scene,cam,ctl,parts,groups,world,cad,pcbWrap,caseScene,explode,renderer,caseMeshes};
+// URL options for screenshots/links: ?only=Board&dir=x,y,z&dist=80&ex=0.5&hide=Strap,Seals
+{ const q=new URLSearchParams(location.search);
+  const match=(list,n)=>list.split(',').some(t=>n.toLowerCase().includes(t.toLowerCase()));
+  if(q.get('only')) for(const n of Object.keys(groups)) groups[n].objs.forEach(o=>o.visible=match(q.get('only'),n));
+  if(q.get('hide')) for(const n of Object.keys(groups)) if(match(q.get('hide'),n)) groups[n].objs.forEach(o=>o.visible=false);
+  if(q.get('ex')) explode(parseFloat(q.get('ex')));
+  if(q.get('dir')){ const d=q.get('dir').split(',').map(Number); view(new THREE.Vector3(d[0],d[1],d[2]),parseFloat(q.get('dist')||'140')); }
+  window.__ready=true; }
+</script></body></html>
