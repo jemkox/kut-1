@@ -17,7 +17,7 @@
 |---|---|---|---|
 | 1 | The cell may come without a thermistor wire (R106 is not on P127) | The watch never charges | Ask the supplier for the NTC wire, or build with `CONFIG_W1_CHG_NO_NTC=y` (bench only), or solder 10 kΩ from J101.3 to GND |
 | 2 | Cell voltage 3.7 V (page) vs 3.8 V / 4.35 V (test report) | Less capacity only; 4.20 V is safe for both | Confirm with the supplier before raising the charge voltage |
-| 3 | BOM has no LCSC part numbers | JLCPCB assembly cannot match parts | Add them before assembly (see STATUS) |
+| 3 | BOM LCSC part numbers (`P127` & `backflex`) | Added & live-verified 2026-12-20 (55/55 `P127`, 6/6 `backflex`) | Check `U106` (`C2071139`, 1 in stock) and `U701` (`C3178309`, 4 in stock) before PCBA checkout; consign `U401` and `J501` |
 | 4 | PSRAM APS512XXN is not stocked at LCSC | Assembly order stalls | Buy elsewhere, send to the assembler, mark DNP |
 | 5 | `3V3_SW` stub near (94.95, 83.35) and a silkscreen circle on J603 | Cosmetic | Leave unless there is a respin |
 | 6 | Crown magnet field about 2 to 4 mT at the sensor | Crown sensing may be marginal | Measure on the first unit (see 12) |

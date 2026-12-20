@@ -54,7 +54,7 @@ body=body.cut(box(0,19.30,pcb+.78,7.6,1.50,.38))
 # Offset toward twelve and the crown to clear the offset coil and speaker.
 cx,cy=.70,1.60
 lid=lid.cut(d(7.6,-3-drop-bd,4+bd,cx,cy)).cut(d(9.10,-3-drop-bd,1.68,cx,cy)).cut(d(8.3,-drop-bd,bd+.2,cx,cy))
-lid=lid.cut(d(3.35,-1.55-drop-bd,3+bd,14))
+lid=lid.cut(d(3.35,-1.85-drop-bd,3.3+bd,14))
 # Open vertical channels in carrier for flex and cell wiring
 carrier=ring(19.8,18.9,0,pcb-.2)
 pad=ring(19.7,18.96,pcb-.2,.2)
@@ -85,9 +85,9 @@ parts=dict(midcase=body,back=lid,crown=crown,
            seal_proxy=ring(21.065+pi/(8*.77),21.065-pi/(8*.77),0,.77),
            board=d(19.5,pcb,.8),screen=d(19.615,seat-.82,.82),
            socket=box(0,-11.75,seat-2.02,11,2.3,1.2),
-           cell=d(17.5 if drop else 18.5,.25,4.3+drop),VG0415001W_proxy=d(2,-1.50-bd,1.50,14),
+           cell=d(17.5 if drop else 18.5,.25,4.3+drop),VG0625002U_proxy=d(3.0,-1.80-bd,2.60,14),
            sensor=box(cx,cy,-1.37-bd,2.9,4.3,1.4),flex=d(8.1,.03-bd,.12,cx,cy))
-for key in ['window','rear_bond','cell','VG0415001W_proxy','sensor','flex']:
+for key in ['window','rear_bond','cell','VG0625002U_proxy','sensor','flex']:
     parts[key]=parts[key].translate((0,0,-drop))
 for name,obj in [('carrier',carrier),('pad',pad)]:
     for i,p in enumerate(obj.solids().vals()):parts[name+str(i)]=W(obj=p)

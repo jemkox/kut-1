@@ -1,6 +1,7 @@
 // nand_tb.sv — nand_ctrl against spinand_model through Wishbone: pins high-Z
-// until BUS_EN, reset, ID, block unlock, QE, factory bad-block mark, erase,
-// whole-page program and read back on one line and on four, ECC status,
+// until BUS_EN, reset, ID, unprotect, ECC and buffer mode, factory bad-block
+// mark (in the pair's second chip block), erase, whole logical page (two
+// chip pages) program and read back on one line and on four, ECC status,
 // program into a locked block (FAIL), the interrupt, SCK dividers and late
 // sampling. Prints "NAND PASS ..." or "NAND FAIL ...".
 `default_nettype none
@@ -91,32 +92,36 @@ module nand_tb;
     // 2. bus on, SCK = sys / 2; reset, ID
     wr(R, 32'h0000_0001);
     op(7, st); check(!st[2], "reset");
-    op(4, st); rd(R + 32'h14, d); check(d[15:0] == 16'h370B, $sformatf("ID %h", d[15:0]));
-    // 3. blocks start locked; unlock; QE on
-    feat_get(8'hA0, v); check(v == 8'h38, $sformatf("lock after power-up %h", v));
-    feat_set(8'hA0, 8'h00); feat_get(8'hA0, v); check(v == 8'h00, "unlock");
-    feat_set(8'hB0, 8'h11); feat_get(8'hB0, v); check(v == 8'h11, "QE");
-    // 4. factory bad-block mark (+bad=5): spare byte 0 of page 0
+    op(4, st); rd(R + 32'h14, d); check(d[15:0] == 16'hAAEF, $sformatf("ID %h", d[15:0]));
+    // 3. the array starts protected; unprotect; ECC on, buffer read mode
+    feat_get(8'hA0, v); check(v == 8'h7C, $sformatf("protection after power-up %h", v));
+    feat_set(8'hA0, 8'h00); feat_get(8'hA0, v); check(v == 8'h00, "unprotect");
+    feat_set(8'hB0, 8'h18); feat_get(8'hB0, v); check(v == 8'h18, "ECC-E and BUF");
+    // 4. factory bad-block mark (+bad=5: chip block 11, the second half of
+    // logical block 5): spare byte 128 of logical page 0; byte 0 is block 10's
     wr(R + 32'h0C, 5 * 64); op(1, st); rd(R + 32'h100, d);
-    check(d[7:0] == 8'h00, "bad-block mark of block 5");
-    wr(R + 32'h0C, 6 * 64); op(1, st); rd(R + 32'h100, d);
-    check(d[7:0] == 8'hFF, "block 6 good");
+    check(d[7:0] == 8'hFF, "chip block 10 good");
+    rd(R + 32'h180, d);
+    check(d[7:0] == 8'h00, "bad-block mark of chip block 11");
+    wr(R + 32'h0C, 6 * 64); op(1, st); rd(R + 32'h100, d); rd(R + 32'h180, v);
+    check(d[7:0] == 8'hFF && v == 8'hFF, "logical block 6 good");
     // 5. erase, program on one line, read back on four
     wr(R + 32'h0C, 7 * 64 + 3); op(3, st); check(!st[2], "erase");
     fill(7 * 64 + 3); op(2, st); check(!st[2], "program x1");
     for (int w = 0; w < 1024; w++) wr(BUF + 4 * w, 32'h0);      // clear the buffer
     wr(R, 32'h0000_0003); op(1, st); verify(7 * 64 + 3, "x1 program, x4 read");
-    check(st[7:4] == 4'd1, $sformatf("ECCS %h on the page marked +ecc_row", st[7:4]));
+    check(st[7:4] == 4'd1, $sformatf("ECCS %h on the page whose second half is +ecc_row", st[7:4]));
     // 6. program on four lines, read back on one, with SCK = sys / 4
     wr(R + 32'h0C, 7 * 64 + 4); fill(7 * 64 + 4); op(2, st); check(!st[2], "program x4");
     wr(R, 32'h0000_0101); op(1, st); verify(7 * 64 + 4, "x4 program, x1 read, DIV 1");
     check(st[7:4] == 4'd0, $sformatf("ECCS %h on an unmarked page", st[7:4]));
-    // 7. late sampling, SCK = sys / 8, four lines (page 451 is +ecc_row: ECCS 1)
+    // 7. late sampling, SCK = sys / 8, four lines (logical page 451's second
+    // half, chip page 963, is +ecc_row: ECCS 1)
     wr(R, 32'h0000_030B); wr(R + 32'h0C, 7 * 64 + 3); op(1, st);
     verify(7 * 64 + 3, "late sampling, DIV 3");
-    // 9. locked again: program fails, P_FAIL in the status byte
+    // 9. protected again: program fails, P-FAIL in the status byte
     wr(R, 32'h0000_0003);
-    feat_set(8'hA0, 8'h38);
+    feat_set(8'hA0, 8'h7C);
     wr(R + 32'h0C, 7 * 64 + 9); op(2, st);
     check(st[2] && st[11], "program into a locked block fails");
     // 10. the interrupt

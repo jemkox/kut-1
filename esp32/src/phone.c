@@ -22,6 +22,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/ring_buffer.h>
 
+#include "audio.h"
 #include "hal.h"
 #include "haptics.h"
 #include "lite.h"
@@ -210,6 +211,7 @@ static void from_phone(void *ctx, const struct w1_gb_msg *m)
 		lite_find_watch(m->on);
 		if (m->on) {
 			haptics_play(W1_FX_PULSING_STRONG, W1_HAPTIC_FOREVER);
+			audio_chime(W1_CHIME_FIND);
 		} else {
 			haptics_stop();
 		}
@@ -245,8 +247,10 @@ static void from_phone(void *ctx, const struct w1_gb_msg *m)
 			 * clicks twice */
 			if (w1_get32(p) == W1_CALL_ID) {
 				haptics_play(W1_FX_PULSING_STRONG, W1_HAPTIC_FOREVER);
+				audio_chime(W1_CHIME_CALL);
 			} else {
 				haptics_play(W1_FX_DOUBLE_CLICK, 0);
+				audio_chime(W1_CHIME_NOTIFY);
 			}
 		} else if (type == W1_NOTIFY_DELETE && w1_get32(p) == W1_CALL_ID) {
 			haptics_stop();

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# battery.py — Watch 1 battery life from a day's use, with every current
-# labelled by where it comes from: D = datasheet or maker, M = measured here
-# (the simulated panel picture), A = assumption to replace with a
-# measurement on the board. docs/watch1/BATTERY.md explains the numbers.
-#   battery.py [FACE.png]     (default docs/watch1/img/w1_clock.png)
+# battery.py — Watch 1 (KUT-1 / P127 / A10) battery life from a day's use,
+# with every current labelled by where it comes from:
+#   D = datasheet or maker, M = measured here, A = assumption to replace
+#   with a measurement on the first KUT-1 board.
+# docs/watch1/BATTERY.md explains the numbers and the measurement checklist.
+#   python3 tools/battery.py [FACE.png]  (default docs/watch1/img/w1_clock.png)
 import sys
 from PIL import Image
 
@@ -15,9 +16,13 @@ face = sys.argv[1] if len(sys.argv) > 1 else 'docs/watch1/img/w1_clock.png'
 img = Image.open(face).convert('RGB')
 w, h = img.size
 px = img.load()
+
+
 def lin(c):
     c /= 255
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
 tot = n = lit = 0
 r2 = (w / 2) ** 2
 for y in range(h):
@@ -30,68 +35,85 @@ for y in range(h):
         n += 1
 apl = tot / n
 
-BATT_MAH = 240 * 0.9          # D: PL471822GH 240 mAh (rev 1.31; the label, 2026-12-07); 90 % usable (A)
-CELL_V = 3.8                  # nominal Li-Po
-BUCK = 0.88                   # A: the FPGA rails' converters at these loads (TPS62841 /
-                              #    TPS62840 bucks, TPS63900 buck-boost); the BQ25180
-                              #    only charges
+# ---- A10 / P127 cell & conversion ----
+BATT_NOM_MAH = 530            # D: round Ø35 x 4.8 mm Li-Po (PowerStream GMT483533-PCB / LPR483535 class)
+BATT_USABLE = 0.90            # A: 90 % usable capacity (cutoff margin + aging)
+BATT_MAH = BATT_NOM_MAH * BATT_USABLE
+CELL_V = 3.7                  # D: nominal 3.7 V Li-Po (charged to 4.20 V by BQ25180 at 100 mA)
+BUCK = 0.88                   # A: TPS62841 / TPS62840 bucks & TPS63900 buck-boost efficiency
 
-# currents from the cell, mA
-# display: 8 mA with a black screen (A: driver IC and 60 Hz refresh),
-# rising linearly with the average picture level to 8 + 30 mA at full
-# white, times the brightness setting. M (2026-12-07): the Waveshare
-# board's CO5300 panel (the same controller) through a USB meter at its
-# 5 V input, against the panel off: the W1 Clock face +15 mW (≈4 mA at
-# 3.8 V), full white at 100 % +100-125 mW (≈26-33 mA). Was the maker's
-# "65 mA typical" read as 40 % APL (D, A), which put white at 150 mA.
-def display(apl, bright=1.0):
-    return 8 + 30 * min(apl, 1.0) * bright
-DISP_IDLE = 3.0               # A: CO5300 idle mode (8 colours, low refresh) for always-on
-DISP_OFF = 0.05               # A: panel in sleep-in
-ESP_SLEEP = 1.5               # A: ESP32-S3 light sleep keeping a BLE connection
-                              #    (380 µA datasheet light sleep, D, plus BLE events).
-                              #    The firmware light-sleeps since 2026-12-08
-                              #    (esp32/src/sleep.c): the Waveshare board, panel
-                              #    off, phone connected, 0.197 W asleep against
-                              #    0.260 W awake (M, the whole board on USB); the
-                              #    ESP32's own share is to measure on KUT-1
-ESP_IDLE_NOW = 30.0           # A: the ESP32 awake and idle with BLE, as the
-                              #    firmware left it before light sleep (datasheet
-                              #    modem-idle range)
+# ---- currents from the cell (mA) ----
+# Display (TOH143XRT-01C, CO5300): 8 mA black screen (A: driver IC + 60 Hz),
+# rising linearly with APL to 8 + 30 mA at full white. M (2026-12-07) on the
+# Waveshare CO5300 board at 5 V USB input: W1 Clock +15 mW (~4 mA), full white
+# +100-125 mW (~26-33 mA).
+def display(apl_val, bright=1.0):
+    return 8.0 + 30.0 * min(apl_val, 1.0) * bright
+
+
+DISP_IDLE = 3.0               # A: CO5300 idle mode (8 colours, low refresh) for AOD
+DISP_OFF = 0.05               # A: panel in sleep-in / LCD_VCI_EN off
+
+# ESP32-S3-PICO-1-N8R8 on 3V3_AO (TPS63900):
+ESP_SLEEP = 1.9               # A: realistic BLE-connected light-sleep floor on VBAT
+                              #    (380 uA core light sleep + BLE radio events +
+                              #    TPS63900 overhead; bench reports 1.5-2.5 mA)
+ESP_IDLE_NOW = 30.0           # A: ESP32 awake & idle with BLE (without light sleep)
 ESP_ACTIVE = 40.0             # A: ESP32-S3 at 160 MHz drawing Lite mode over SPI3
-ESP_LINK = 15.0               # A: ESP32-S3 awake beside the FPGA (UART link, BLE)
-FPGA = (80, 150)              # M: GW5A-25 at 75 MHz, mW at the rails, from a USB
-                              #    meter on the Tang Primer 25K's 5 V input
-                              #    (2026-12-07): the SoC (HOME, loader idle, CoreMark
-                              #    or the W1 Clock in WFI) 0.596-0.608 W against
-                              #    0.506 W with a blink design, ≈80 mW at the rails;
-                              #    the devkit game's design 0.595 W against 0.422 W
-                              #    erased, ≈150 mW. WFI saves nothing measurable yet
-SENSORS = 0.03 + 0.10 + 0.01 + 0.02 + 0.005   # IMU pedometer (D, LSM6DSO low
-                              # power), heart rate every 10 min (A), touch standby
-                              # (D, CST820 10 µA), fuel gauge (D), expander (D)
+ESP_LINK = 15.0               # A: ESP32-S3 awake beside the FPGA (UART link + BLE)
+
+# FPGA + PSRAM + NAND (Full mode only; power-gated off by TPS22916 outside apps/games):
+# M (2026-12-07) on Tang Primer 25K: HOME SoC ~80 mW, devkit game ~150 mW at rails.
+FPGA_MW = (80, 150)
+
+# Always-on sensors & quiescent floor while sleeping (mA at VBAT):
+IMU_LP = 0.065                # D: LSM6DSV16X 30 Hz LP1 (pedometer + double-tap + wrist-tilt)
+CROWN_WS = 0.030              # D: TMAG5273A1 wake-up & sleep @ 100 ms interval (~18-30 uA)
+CROWN_ACTIVE = 2.30           # D: TMAG5273A1 continuous 16x low-noise while screen is awake
+PPG_PERIODIC = 0.100          # A: MAXM86161 15 s HR sample every 10 min (~2.5% duty @ ~4 mA)
+TEMP_STANDBY = 0.001          # D: MAX30208 single-shot every 10 min (~0.5 uA standby)
+MAG_SUSPEND = 0.001           # D: BMM150 suspended outside compass app (~1 uA)
+TOUCH_STBY = 0.010            # D: CST820 standby
+GAUGE_Q = 0.023               # D: MAX17048 active (drops to 0.003 mA in hibernate)
+PMIC_EXP_Q = 0.020            # D: TCA6416A + BQ25180 + TPS63900 quiescent + 3V3_SW leakage
+SENSORS_SLEEP = (IMU_LP + CROWN_WS + PPG_PERIODIC + TEMP_STANDBY +
+                 MAG_SUSPEND + TOUCH_STBY + GAUGE_Q + PMIC_EXP_Q)
+SENSORS_AWAKE = SENSORS_SLEEP - CROWN_WS + CROWN_ACTIVE
+
 
 def fpga_ma(mw):
     return mw / CELL_V / BUCK
 
-def day(screen_min, full_min, aod=False, fpga_mw=FPGA[0]):
-    """mAh used in one day: screen_min minutes of Lite mode face, full_min
-    minutes of Full mode (FPGA on, apps or games), the rest asleep."""
-    face = display(apl)
-    rest = 24 * 60 - screen_min - full_min
-    lite = screen_min * (face + ESP_ACTIVE)
-    full = full_min * (display(0.25) + ESP_LINK + fpga_ma(fpga_mw))
-    idle = rest * ((DISP_IDLE if aod else DISP_OFF) + ESP_SLEEP)
-    return (lite + full + idle) / 60 + 24 * SENSORS
 
+def day(screen_min, full_min, aod=False, fpga_mw=FPGA_MW[0], esp_sleep=ESP_SLEEP):
+    """mAh used in one day: screen_min minutes of Lite mode face, full_min
+    minutes of Full mode (FPGA + PSRAM on), the rest asleep (FPGA power-gated off)."""
+    face_ma = display(apl)
+    rest = 24 * 60 - screen_min - full_min
+    lite = screen_min * (face_ma + ESP_ACTIVE + SENSORS_AWAKE)
+    full = full_min * (display(0.25) + ESP_LINK + fpga_ma(fpga_mw) + SENSORS_AWAKE)
+    idle = rest * ((DISP_IDLE if aod else DISP_OFF) + esp_sleep + SENSORS_SLEEP)
+    return (lite + full + idle) / 60.0
+
+
+def rng(a, b, fmt):
+    a, b = sorted((a, b))
+    return fmt.format(a) if fmt.format(a) == fmt.format(b) else fmt.format(a) + '-' + fmt.format(b)
+
+
+print(f'cell: {BATT_NOM_MAH} mAh nominal ({BATT_MAH:.0f} mAh usable at {BATT_USABLE * 100:.0f} %), {CELL_V:.1f} V')
 print(f'face: {face}, {w}x{h}: {lit / n * 100:.1f} % of the pixels lit, '
       f'average picture level {apl * 100:.2f} %')
 print(f'display with this face: {display(apl):.1f} mA; at 25 % picture level: '
       f'{display(0.25):.1f} mA')
-print(f'FPGA in Full mode: {fpga_ma(FPGA[0]):.0f}-{fpga_ma(FPGA[1]):.0f} mA from the cell '
-      f'({FPGA[0]}-{FPGA[1]} mW, measured on the devkit)')
+print(f'sleep floor (BLE light sleep + sensors/PMIC + panel off): '
+      f'{ESP_SLEEP + SENSORS_SLEEP + DISP_OFF:.2f} mA '
+      f'(ESP {ESP_SLEEP:.2f} + sensors/PMIC {SENSORS_SLEEP:.2f} + panel {DISP_OFF:.2f})')
+print(f'FPGA + PSRAM in Full mode (power-gated off otherwise): '
+      f'{fpga_ma(FPGA_MW[0]):.0f}-{fpga_ma(FPGA_MW[1]):.0f} mA from the cell '
+      f'({FPGA_MW[0]}-{FPGA_MW[1]} mW at rails, devkit measurement)')
 print()
-print('| Day | Screen (Lite) | Full mode | Always-on | mAh a day | Battery life |')
+print('| Day | Screen (Lite) | Full mode | Always-on | mAh / day | Battery life |')
 print('|---|---|---|---|---|---|')
 cases = [
     ('Light: checks the time', 30, 0, False),
@@ -99,21 +121,27 @@ cases = [
     ('Typical with always-on face', 45, 20, True),
     ('Heavy: an hour of games', 60, 60, False),
 ]
-def rng(a, b, fmt):
-    a, b = sorted((a, b))
-    return fmt.format(a) if fmt.format(a) == fmt.format(b) else fmt.format(a) + '-' + fmt.format(b)
 
 for name, s, f, aod in cases:
-    used = (day(s, f, aod, FPGA[0]), day(s, f, aod, FPGA[1]))
+    used = (day(s, f, aod, FPGA_MW[0]), day(s, f, aod, FPGA_MW[1]))
     life = [BATT_MAH / u for u in used]
     span = (rng(life[0] * 24, life[1] * 24, '{:.0f}') + ' h' if max(life) < 2
             else rng(life[0], life[1], '{:.1f}') + ' days')
     print(f'| {name} | {s} min | {f} min | {"yes" if aod else "no"} | '
           f'{rng(used[0], used[1], "{:.0f}")} | {span} |')
-cont = BATT_MAH / (display(0.25) + ESP_LINK + fpga_ma(FPGA[0]))
-cont2 = BATT_MAH / (display(0.25) + ESP_LINK + fpga_ma(FPGA[1]))
+
+# Sensitivity check on BLE light-sleep floor (1.5 mA optimistic vs 2.5 mA pessimistic)
+typ_opt = BATT_MAH / day(45, 20, False, FPGA_MW[0], esp_sleep=1.5)
+typ_pes = BATT_MAH / day(45, 20, False, FPGA_MW[1], esp_sleep=2.5)
+cont_lo = BATT_MAH / (display(0.25) + ESP_LINK + fpga_ma(FPGA_MW[1]) + SENSORS_AWAKE)
+cont_hi = BATT_MAH / (display(0.25) + ESP_LINK + fpga_ma(FPGA_MW[0]) + SENSORS_AWAKE)
+lite_cont = BATT_MAH / (display(apl) + ESP_ACTIVE + SENSORS_AWAKE)
+no_sleep = BATT_MAH / day(45, 20, False, FPGA_MW[1], esp_sleep=ESP_IDLE_NOW) * 24
+
 print()
-print(f'Full mode without a break (a game): {cont2:.1f}-{cont:.1f} h')
-print(f'Lite face on without a break: {BATT_MAH / (display(apl) + ESP_ACTIVE):.1f} h')
-print(f'Without light sleep, a typical day: '
-      f'{BATT_MAH / (day(45, 20, False, FPGA[1]) + 24 * 60 * (ESP_IDLE_NOW - ESP_SLEEP) / 60 * (24 * 60 - 65) / (24 * 60)) * 24:.0f} h')
+print(f'Typical day sensitivity (BLE sleep 1.5-2.5 mA): {typ_pes:.1f}-{typ_opt:.1f} days')
+print(f'Full mode without a break (a game): {cont_lo:.1f}-{cont_hi:.1f} h')
+print(f'Lite face on without a break: {lite_cont:.1f} h')
+print(f'Without light sleep, a typical day: {no_sleep:.0f} h')
+print(f'Charge time at 100 mA (BQ25180 ICHG, 0->90 %): ~{BATT_NOM_MAH * 0.9 / 100:.1f} h '
+      f'(within the 6 h safety timer; top-off CV adds ~1 h)')

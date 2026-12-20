@@ -144,15 +144,20 @@ int main(void)
 	struct w1_haptic h;
 	int plays;
 
-	/* start-up: calibrated with the LRA's numbers, library 6, standby */
+	/* start-up: A10 VG0415001W calibrated with its numbers, library 6, standby */
 	fresh(true, true);
-	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == 0);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_vg0415) == 0);
 	CHECK(M.cal_runs == 1 && M.misuse == 0);
-	CHECK(M.r[0x16] == 27 && M.r[0x17] == 39 && M.r[0x1B] == (0x80 | 14));
+	CHECK(M.r[0x16] == 16 && M.r[0x17] == 22 && M.r[0x1B] == (0x80 | 16));
 	CHECK((M.r[0x1A] & 0x80) && M.r[0x03] == 6 && (M.r[0x01] & 0x40));
 	CHECK(h.cal_comp == 0x0D && h.cal_bemf == 0x93 && h.bemf_gain == 2);
 	CHECK(M.now >= 600 && M.now < 700);
-	printf("haptic: calibrated in %u ms\n", M.now);
+	printf("haptic: VG0415001W calibrated in %u ms\n", M.now);
+
+	/* legacy donor 0625 table still valid */
+	fresh(true, true);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == 0);
+	CHECK(M.r[0x16] == 27 && M.r[0x17] == 39 && M.r[0x1B] == (0x80 | 14));
 
 	/* no chip, another chip, no motor */
 	fresh(false, true);

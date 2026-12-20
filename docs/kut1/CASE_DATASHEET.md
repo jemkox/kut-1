@@ -7,7 +7,7 @@ Generated from the STL files in `hw/watch1/cnc/a10/` by `tools/kut1_docs/case_da
 | Part | Size X x Y x Z (mm) | Volume (mm3) | Area (mm2) |
 |---|---|---|---|
 | midcase | 44.80 x 49.90 x 9.52 | 3475.2 | 4154.5 |
-| back | 44.44 x 45.30 x 3.62 | 3168.4 | 4126.4 |
+| back | 44.44 x 45.30 x 3.62 | 3152.5 | 4136.4 |
 | crown | 2.74 x 6.18 x 6.18 | 56.3 | 151.8 |
 | axle | 4.28 x 2.52 x 2.52 | 8.2 | 30.9 |
 | badge | 0.17 x 2.42 x 2.42 | 0.8 | 10.3 |
@@ -18,12 +18,12 @@ Mass in grams if the part were made of the material. The caseback is shown in PE
 
 | Material (g/cm3) | midcase | back | crown | axle | badge | metal set (back in metal) |
 |---|---|---|---|---|---|---|
-| titanium Gr5 (4.43) | 15.40 | 14.04 | 0.25 | 0.04 | 0.00 | 29.72 |
-| titanium Gr2 (4.51) | 15.67 | 14.29 | 0.25 | 0.04 | 0.00 | 30.26 |
-| bronze CuSn8 (8.8) | 30.58 | 27.88 | 0.50 | 0.07 | 0.01 | 59.04 |
-| 316L steel (7.99) | 27.77 | 25.32 | 0.45 | 0.07 | 0.01 | 53.60 |
-| PEEK (1.3) | 4.52 | 4.12 | 0.07 | 0.01 | 0.00 | 8.72 |
-| aluminium 6061 (2.7) | 9.38 | 8.55 | 0.15 | 0.02 | 0.00 | 18.11 |
+| titanium Gr5 (4.43) | 15.40 | 13.97 | 0.25 | 0.04 | 0.00 | 29.65 |
+| titanium Gr2 (4.51) | 15.67 | 14.22 | 0.25 | 0.04 | 0.00 | 30.19 |
+| bronze CuSn8 (8.8) | 30.58 | 27.74 | 0.50 | 0.07 | 0.01 | 58.90 |
+| 316L steel (7.99) | 27.77 | 25.19 | 0.45 | 0.07 | 0.01 | 53.48 |
+| PEEK (1.3) | 4.52 | 4.10 | 0.07 | 0.01 | 0.00 | 8.70 |
+| aluminium 6061 (2.7) | 9.38 | 8.51 | 0.15 | 0.02 | 0.00 | 18.07 |
 
 ## 3. Other solids in the assembly
 

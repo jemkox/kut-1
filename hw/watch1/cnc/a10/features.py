@@ -74,8 +74,8 @@ def features(lid,d,box,bd=0.0):
                    [((r_in-0.25)*math.cos(a1+0.02-(a1-a0+0.04)*k/20), (r_in-0.25)*math.sin(a1+0.02-(a1-a0+0.04)*k/20)) for k in range(21)])
     lid = lid.cut(W('XY', origin=(0,0,-0.85)).polyline(arc_cut_pts).close().extrude(1.0))
     extra['antenna_arc'] = W('XY', origin=(0,0,-0.85)).polyline(pts_arc).close().extrude(0.15)
-    # 2) Drop-in backup: Taoglas FXP75 ("Atom", 5.9 x 4.1 x 0.24 mm) at (+14.8, -6.2), ang=-15 deg (only 8.8 mm from AE201!)
-    fx_cx, fx_cy, fx_ang = 14.8, -6.2, -15.0
+    # 2) Drop-in backup: Taoglas FXP75 ("Atom", 5.9 x 4.1 x 0.24 mm) at (+16.0, -7.4), ang=-25 deg (clears Ø6.7 LRA pocket & south mic)
+    fx_cx, fx_cy, fx_ang = 16.0, -7.4, -25.0
     lid = lid.cut(box(0, 0, -0.85, 4.5, 6.3, 1.0).edges('|Z').fillet(.3).rotate((0,0,0),(0,0,1),fx_ang).translate((fx_cx, fx_cy, 0)))
     extra['antenna_fxp75'] = box(0, 0, -0.85, 4.1, 5.9, 0.24).rotate((0,0,0),(0,0,1),fx_ang).translate((fx_cx, fx_cy, 0))
     return lid,extra

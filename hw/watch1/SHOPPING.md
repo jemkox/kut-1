@@ -14,7 +14,7 @@ pay.
 | Part | Before | Now | Why | Cost difference |
 |---|---|---|---|---|
 | Motion sensor (U602) | ST LSM6DSO | **ST LSM6DSV16X** | Same package and the same pins used here. On-chip sensor fusion means the ESP32 sleeps more, and its machine-learning core is finer, for gestures and steps | ≈ +$1 |
-| Speaker | PUI Audio AS01508MS-SC11-WP-R (15 × 11 × 3 mm — too long for 12.7 mm box) | **PUI Audio AS01008MR-2-R** (`Ø10.0 × 2.90 mm`, `8 Ω`) — or reuse donor speaker | Fits inside the re-measured `11.0 × 12.7 × 3.7 mm` speaker box (`fit/measure_2026-12-07.md`); 8 Ω matches MAX98357A | ≈ $2–3 (or $0 donor). *Donor-case choice; A10's speaker is still open, see "Bought separately"* |
+| Speaker | PUI Audio AS01508MS-SC11-WP-R (15 × 11 × 3 mm) | **Soberton SP-1308** (`13.0 × 8.0 × 2.50 mm`, `6 Ω`, `800 mW`, `90 dB SPL`, `400 Hz–20 kHz`) | Modelled in A10 `back.step` (+0.80 mm deeper PEEK back) with Poron front gasket, ~250 mm³ sealed back chambers, 3×Ø0.85 mm side ports, and 380 Hz HPF + soft limiter (`w1_audio.c`) | ≈ $3.55 |
 | Acoustic membranes | none (the holes are open) | **waterproof acoustic vent patches** for the speaker and both mic holes | Keep dust, sweat and water out of the speaker and microphones | ≈ $5 for a sheet |
 | Board | 6-layer HDI with blind vias | **standard 6-layer, through vias, filled vias in pads** (then **8 layers** for P127, 2026-12-17: 6 layers did not route) | JLCPCB fills and caps vias in pads for free on 6+ layers. Blind vias need their HDI process, which costs several times more | **saves a lot** (see Boards) |
 | NAND (U402) | XTX XT26G08D, 1 GB, ≈ $40 at LCSC | **Winbond W25N04KVZEIR**, 512 MB | Same WSON-8 8 × 6 package and SPI-NAND pins, in stock, and 512 MB is the size you asked for. Both NAND drivers pair its 128 KB blocks into the old 256 KB ones, so the formats are unchanged (`docs/watch1/NAND.md`, tested in simulation) | **≈ −$25 a board** |
@@ -45,10 +45,12 @@ pay.
 
 Main board P127: Gerbers `hw/watch1/kut1/dfm/P127/KUT1_P127_JLCPCB.zip`,
 BOM and placement `kut1/dfm/P127/order/` (`kut1/dfm/p127_order.py` rewrites
-them). The A10 back flex (`kut1/flex/`) has no order files yet (STATUS A4).
-`hw/watch1/fab/` and `backflex/fab/` are the **old donor-shell boards: do
-not order them.** The settings and the checks before paying are in
-"Ordering the boards", below.
+them; 55/55 LCSC codes live-verified). The A10 back flex order package is in
+`hw/watch1/kut1/flex/order/` (`flex_order.py`: DRC clean, 6/6 LCSC codes;
+hold ordering until Tailor Pixels displays arrive after 10 Jan to panelize
+the display jumper + curved IFA antenna). `hw/watch1/fab/` and
+`backflex/fab/` are the **old donor-shell boards: do not order them.** The
+settings and the checks before paying are in "Ordering the boards", below.
 
 | Item | Settings | Estimate |
 |---|---|---|
@@ -62,7 +64,7 @@ not order them.** The settings and the checks before paying are in
 
 **State (2026-12-19):** P127 is frozen (8 layers; a 6-layer route failed
 twice) and the current zip (with the 0.12 mm antenna feed) is in the
-JLCPCB cart as **cart-draft, unpaid**. The display jumper is on the flex
+JLCPCB cart as **Y3-14333003A, unpaid**. The display jumper is on the flex
 order, so the panels' arrival no longer holds the main board. The one risk:
 JLCPCB's 0.20 mm via-hole rule is not met (about 200 spots, 0.02–0.07 mm
 short) and their review comes after payment; Sunkey accepts 0.13 mm.
@@ -73,8 +75,8 @@ on 2026-12-19 (silkscreen art moved off the parts; nothing else changed).
 Quotes, 5 boards, 8 layers, 39 x 39 mm, 0.8 mm, matt black, ENIG, 0.15 mm filled vias:
 | Fab | Price | Notes |
 |---|---|---|
-| JLCPCB (cart cart-draft, unpaid) | **191.05 USD**, about **153** with the 30 + 8 USD coupons; 7-8 days | 0.20 mm rule: risk that their engineers bounce it after payment |
-| Sunkey (quote) | **528.92 USD** incl. DHL; 18 working days | accepts 0.13 mm hole to line; 100% prepayment; quote valid 7 days from 17 Dec |
+| JLCPCB (cart Y3-14333003A, unpaid) | **191.05 USD**, about **153** with the 30 + 8 USD coupons; 7-8 days | 0.20 mm rule: risk that their engineers bounce it after payment |
+| Sunkey (QUO-04301-SK1753) | **528.92 USD** incl. DHL; 18 working days | accepts 0.13 mm hole to line; 100% prepayment; quote valid 7 days from 17 Dec |
 | PCBWay | 591 USD (+27 shipping) | student programme: 50% off up to 200 USD credit (not worth it here) |
 At 6 layers JLCPCB would be 135.35 USD (about 97 with coupons), but this placement does not route on 6 layers.
 
@@ -88,7 +90,7 @@ parts, all on top); it stops if the two list different parts. C801/C802
 
 Main board settings at JLCPCB:
 - **8 layers, 0.8 mm**, 39 × 39 mm, FR4 TG155, 4/4 mil (as quoted:
-  JLCPCB cart-draft, Sunkey quote);
+  JLCPCB Y3-14333003A, Sunkey QUO-04301-SK1753);
 - **via-in-pad, epoxy filled and capped (POFV)**, minimum via 0.15 /
   0.25 mm;
 - ENIG, black mask, white silkscreen;
@@ -136,15 +138,15 @@ Check before paying:
 
 | Item | Part | Where | Estimate |
 |---|---|---|---|
-| Display | **Tailor Pixels `1 × TOH143XRT-01CG2` (with cover glass, bench testing) + `3 × TOH143XRT-01C` (bare, for final sapphire build + spares)** — 4 free `OK-F302-31115` board connectors and 6 `26.65 mm` FPC cables (one with each display, 2 extra); ships 2027-01-05, arrives after 2027-01-10 | Tailor Pixels (`tailor@tailorpixels.com`) | $12 each; US$83 in all with E-pack shipping ($35, duties included) |
+| Display | **Tailor Pixels `1 × TOH143XRT-01CG2` (with cover glass, bench testing) + `3 × TOH143XRT-01C` (bare, for final sapphire build + spares)** — 4 free `OK-F302-31115` board connectors and 6 `26.65 mm` FPC cables (one with each display, 2 extra); PI 20261208898, **PAID 2026-12-14**, ships 2027-01-05, arrives in Turin after 2027-01-10 | Tailor Pixels (`tailor@tailorpixels.com`) | $12 each; US$83 in all with E-pack shipping ($35, duties included) |
 | Sapphire crystals | **Front: flat sapphire Ø42.5 × 1.0 mm** (A10 seat Ø42.70, bonded with a 0.10 mm adhesive layer, not a gasket) + thin matte-black masking ring (ID 36.4 / OD 42.3 mm) over the bare `-01C` panel. **Back: flat sapphire Ø18.0 × 0.75 mm** (seat Ø18.20, bonded, 0.15 mm layer) for the caseback window | AliExpress / Cousins UK (`cousinsuk.com`) / Esslinger | ≈ €5–15 (AliExpress) or £20–38 (Cousins UK) |
 | Battery | **Round protected Li-ion pack, Ø35.0 × 4.8 mm envelope (with protection, wrap and tabs), ≥ 500 mAh**, e.g. LPR483535, with leads for +, GND and a separate NTC. The A10 case is built around that envelope. **No supplier drawing yet:** the quote request `kut1/PACK_REQUEST.md` (dimensioned drawing, max thickness at full charge and end of life, PCM position, lead exit) was sent on 2026-12-18 to PowerStream (`2friends@powerstream.com`) for their **GMT483533-PCB** (Ø35 × 4.8 mm, protected; $12 for 1–19 pieces). The request asks for 1/3/5 pieces to Italy plus the drawing, leads and NTC, PCM thresholds, UN38.3 and MSDS. Their page says 3.7 V / 490 mAh, but the UN38.3 report says GMBT483533 is 3.8 V / 550 mAh with a 4.35 V charge limit (LiHV); set the BQ25180 VBATREG to match the answer. Enix has no Ø35 pack (MOQ 500+), and GMB's pages return 404. The EVE PL471822GH listed here before (23.4 × 17.5 × 4.6 mm) was the donor case's cell and does not fit A10. | PowerStream (quote asked), else another round-cell maker | ≈ €10–20 |
 | Speaker | **Soberton `SP-1308`** (`13.0 × 8.0 × 2.50 mm`, `6 Ω`, `800 mW`, `90 dB SPL`, `400 Hz–20 kHz`) wired to `J602` (`MAX98357A`), seated in A10 `back.step` (updated 2026-12-20) with a **`0.5 mm` Poron front gasket** (compressed to `0.25 mm`), `~250 mm³` sealed PEEK back chambers, and **3 × `Ø0.85 mm` side ports** | DigiKey (`433-1143-ND` / `SP-1308`) | ≈ $3.55 |
-| Antenna and its coax feed | **Primary:** custom curved-arc 2.45 GHz IFA FPC (`r = 16.7..19.7`, `+108°..+156°`, `0.15 mm`) panelized onto the back-flex order (`hw/watch1/kut1/flex/`), seated in A10's PEEK rim pocket (outside battery, below Ti wall). **Drop-in backup:** **Taoglas `FXP75`** ("Atom", `5.9 × 4.1 × 0.24 mm`, 36% eff.) seated in its `back.step` recess at `(+14.8, -6.2)`. Strip the U.FL plug off the Ø0.81 mm 50 Ω micro-coax and solder center → `AE201`, shield → adjacent `GND`; tune `C210/L201/C211` on the wrist with a NanoVNA | DigiKey / Mouser (`Taoglas FXP75`) + back-flex order | ≈ $5 |
+| Antenna and its coax feed | **Primary:** custom curved-arc 2.45 GHz IFA FPC (`r = 16.7..19.7`, `+108°..+156°`, `0.15 mm`) panelized onto the back-flex order (`hw/watch1/kut1/flex/`), seated in A10's PEEK rim pocket (outside battery, below Ti wall). **Drop-in backup:** **Taoglas `FXP75`** ("Atom", `5.9 × 4.1 × 0.24 mm`, 36% eff.) seated in its `back.step` recess at `(+16.0, -7.4)`, rotated `-25°`. Strip the U.FL plug off the Ø0.81 mm 50 Ω micro-coax and solder center → `AE201`, shield → adjacent `GND`; tune `C210/L201/C211` on the wrist with a NanoVNA | DigiKey / Mouser (`Taoglas FXP75`) + back-flex order | ≈ $5 |
 | Qi receive coil and its thermistor | **Würth 760308101208A** (Ø10.3, 18 µH; the A10 caseback pocket is drawn for it) wired to J801, and a **10 kΩ NTC** (or a plain 10 kΩ) across J802 for the BQ51003's TS-CTRL, which must not be left open | Würth / DigiKey / Mouser | ≈ $3–5 |
 | NanoVNA | for the antenna match (C210 / L201 / C211) and to check the coil tuning | AliExpress / official resellers | ≈ $50–70 |
 | Side button switch | **Not needed for A10** (no push button: the crown turns, touch does the rest). J103 can take a bench switch for testing; the B3U-3000P listed before was for the donor case | — | — |
-| Vibration motor | **A10 reserves the Vybronics VG0415001W** (its pocket, `VG0415001W_proxy`): buy that one and set the DRV2605L for its rated voltage and frequency in `esp32/w1esp/w1_haptic.c`, which is still set for the VG0625001U below (STATUS A9). Older entry: **Vybronics VG0625001U** (`Ø6.0 × 2.6 mm` coin LRA, `0.55 Grms`, `260 Hz`, `0.7 Vrms`), glued to the floor below the button at (15, −5), wired to J601. The board's room (`fit/measure_2026-12-07.md`: an Ø8 finds no place, 5.7 mm of room for an Ø6) and the firmware's DRV2605L settings (`w1_haptic.c`: 0.7 V rms rated, 260 Hz) are for this one. The Ø8 VG0832013D (1.8 V rms, 235 Hz) listed here until 2026-12-09 fits nowhere in the measured case and would need new driver settings | DigiKey (`VG0625001U` ≈ $3.41) | ≈ $3.50 |
+| Vibration motor | **Vybronics `VG0625002U`** (wire-lead version of `VG0625001U`: `Ø6.0 × 2.6 mm` coin LRA, **`0.55+ Grms`**, `260 Hz`, `0.7 Vrms`, **4.6× stronger** than the earlier 0.12 Grms `VG0415001W`), seated in A10's deepened `Ø6.7 × 2.9 mm` PEEK pocket at `(14, 0)` (`VG0625002U_proxy`, `0.47 mm` PEEK floor, `0.25 mm` clear of the cell) and wired to `J601`. Firmware (`esp32/src/haptics.c`) uses `w1_haptic_lra0625` (`0.7 Vrms`, `260 Hz`) | DigiKey (`VG0625002U` / `VG0625001U`) | ≈ $3.50 |
 | Acoustic vent patches & thin mic gaskets | adhesive waterproof acoustic membrane, ePTFE (a small sheet to cut) + thin `0.15–0.25 mm` double-sided adhesive rings for sealing the two mic ports (keep 4 o'clock mic `U704` gasket ≤ `0.25 mm` for `0.50 mm` PCB clearance) | AliExpress or Amazon | ≈ $5 |
 | Case screws (A10) | **4 × M1.6 × 5 mm low-head screws, A2 or A4 stainless** (head Ø2.76 × 0.65 mm, tap-core Ø1.22 mm, 4.67 mm long in the CAD); buy 8 (spares for stripped heads). The board is held by the case's lip and the carrier pad, with no screws or spacers through it. The donor case's M1.2 screws and nylon spacers no longer apply. Plus one **FKM O-ring, 1.0 mm cross-section, about 41.1 mm ID, precision grade (±0.05)** per watch for the 1.40 × 0.77 mm gland (see the A10 README); buy several. | AliExpress / Amazon (M1.6 stainless screw assortment), O-ring from an O-ring shop | ≈ $3–6 |
 | Carrier ring pads & crown washer (A10) | **2 × compliant carrier pads (`pad0/1`)** per watch: `0.20 mm` thin silicone or PORON sheet, cut to `cnc/a10/pad0.step` (two identical 14.2 × 37.8 mm arc strips, 0.74 mm radial width), seated on top of the CNC-machined PEEK/POM split carrier ring (`carrier0.step` × 2, included in `cnc/a10/QUOTE_REQUEST.md`). Plus **1 × crown thrust washer** (`washer.step`: OD 2.56 × ID 1.68 × 0.20 mm, PTFE/nylon) between the crown and mid-case | AliExpress / Amazon (0.2 mm silicone/PORON sheet, M1.6 PTFE/nylon washers) | ≈ $3–5 |

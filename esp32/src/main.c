@@ -39,6 +39,8 @@
 #include "haptics.h"
 #include "charger.h"
 #include "crown.h"
+#include "sensors.h"
+#include "audio.h"
 #include "sleep.h"
 #include "w1_esp.h"
 #include "w1_touch.h"
@@ -454,11 +456,19 @@ static inline void wdt_kick(void) {}
 int main(void)
 {
 	struct w1_slot_state slots = {0};
+	bool bt_ok = false;
+	bool img_confirmed = false;
+
+	/* Arm the 10 s hardware watchdog FIRST, before any hardware or BLE init,
+	 * so a broken OTA that hangs during boot still resets and triggers
+	 * MCUboot rollback even without a physical reset button. */
+	wdt_start();
 
 	if (hal_init() != 0) {
 		LOG_ERR("FPGA pins not ready");
 		return 0;
 	}
+	wdt_kick();
 	if (touch_int.port) {
 		gpio_pin_configure_dt(&touch_int, GPIO_INPUT);
 	}
@@ -485,22 +495,15 @@ int main(void)
 	charger_init();
 	crown_init();
 	haptics_init();
+	sensors_init();
+	audio_init();
+	wdt_kick();
 	lite_start(play_from_face);
-	if (phone_init(&esp) != 0) {
+	bt_ok = (phone_init(&esp) == 0);
+	if (!bt_ok) {
 		LOG_ERR("no Bluetooth: the phone cannot reach the watch");
 	}
-#ifdef CONFIG_BOOTLOADER_MCUBOOT
-	/* B18 (esp32/ota.conf): a new image stays a test image until Bluetooth is
-	 * up; one that cannot reach the phone is never confirmed, and MCUboot
-	 * puts the old one back at the next reset */
-	else if (!boot_is_img_confirmed()) {
-		if (boot_write_img_confirmed() == 0) {
-			LOG_INF("new firmware confirmed (Bluetooth is up)");
-		} else {
-			LOG_ERR("could not confirm the new firmware");
-		}
-	}
-#endif
+	wdt_kick();
 	if (!IS_ENABLED(CONFIG_W1_FPGA)) {
 #ifdef CONFIG_W1_DEVKIT_GAME
 		static struct w1_asset dk[DEVKIT_SLOTS];
@@ -518,7 +521,6 @@ int main(void)
 	} else if (!w1_esp_power_on(&esp, W1_PWR_USER)) {
 		LOG_ERR("no image would configure; the FPGA stays off");
 	}
-	wdt_start();
 	for (;;) {
 		uint8_t b[128];
 		/* with the screen and the FPGA off: wake on the touch and expander
@@ -535,8 +537,26 @@ int main(void)
 		phone_poll();
 		haptics_poll();
 		charger_poll();
+		sensors_poll(w1_sleep_idle());
 		/* the crown: its turns go to the face while the FPGA is off */
 		crown_poll(w1_sleep_idle(), esp.st == W1_OFF);
+#ifdef CONFIG_BOOTLOADER_MCUBOOT
+		/* B18 (esp32/ota.conf): confirm a test OTA only once Bluetooth is
+		 * up AND the main loop has survived a full pass of sensors/crown/link. */
+		if (bt_ok && !img_confirmed) {
+			if (!boot_is_img_confirmed()) {
+				if (boot_write_img_confirmed() == 0) {
+					LOG_INF("new firmware confirmed (BT + main loop healthy)");
+				} else {
+					LOG_ERR("could not confirm the new firmware");
+				}
+			}
+			img_confirmed = true;
+		}
+#else
+		ARG_UNUSED(bt_ok);
+		ARG_UNUSED(img_confirmed);
+#endif
 		if (atomic_cas(&art_req, 1, 0)) {
 			art_on_face();
 		}

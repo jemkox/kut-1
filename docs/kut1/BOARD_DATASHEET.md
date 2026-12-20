@@ -37,10 +37,10 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | C113 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C114 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C115 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
-| C116 | 47u | C_0603_1608Metric | top |  | Samsung | CL10A476MQ8NRNC |
-| C117 | 47u | C_0603_1608Metric | top |  | Samsung | CL10A476MQ8NRNC |
-| C118 | 47u | C_0603_1608Metric | top |  | Samsung | CL10A476MQ8NRNC |
-| C119 | 47u | C_0603_1608Metric | top |  | Samsung | CL10A476MQ8NRNC |
+| C116 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
+| C117 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
+| C118 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
+| C119 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
 | C201 | 22u | C_0603_1608Metric | top |  | Murata | GRM188R60J226MEA0D |
 | C202 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C203 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
@@ -95,11 +95,11 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | C801 | CS_TUNE | C_0603_1608Metric | top |  |  |  |
 | C802 | CD_TUNE | C_0402_1005Metric | top |  |  |  |
 | C803 | 10n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E103KA01D |
-| C804 | 470n 25V | C_0603_1608Metric | top |  | Murata | GRM188R61E474KA12D |
-| C805 | 22n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E223KA61D |
+| C804 | 470n 25V | C_0603_1608Metric | top |  | Samsung | CL10B474KA8NNNC |
+| C805 | 22n 25V | C_0402_1005Metric | top |  | Yageo | CC0402KRX7R8BB223 |
 | C806 | 10n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E103KA01D |
-| C807 | 470n 25V | C_0603_1608Metric | top |  | Murata | GRM188R61E474KA12D |
-| C808 | 22n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E223KA61D |
+| C807 | 470n 25V | C_0603_1608Metric | top |  | Samsung | CL10B474KA8NNNC |
+| C808 | 22n 25V | C_0402_1005Metric | top |  | Yageo | CC0402KRX7R8BB223 |
 | C809 | 10u 16V | C_0603_1608Metric | top |  | Murata | GRM188R61C106MA73D |
 | C810 | 10u 16V | C_0603_1608Metric | top |  | Murata | GRM188R61C106MA73D |
 | C811 | 100n 16V | C_0402_1005Metric | top |  | Murata | GRM155R71C104KA88D |
@@ -118,9 +118,9 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | L102 | 2.2u | L_Cenker_CKCS201610 | top |  | Murata | DFE201610E-2R2M=P2 |
 | L103 | 2.2u | L_Cenker_CKCS201610 | top |  | Murata | DFE201610E-2R2M=P2 |
 | L201 | 0R | L_0201_0603Metric | top |  | Yageo | RC0201JR-070RL |
-| R101 | 36.5k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0736K5L |
+| R101 | 36.5k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3652TEE |
 | R102 | 0 | R_0201_0603Metric | top |  | Yageo | RC0201JR-070RL |
-| R103 | 16.2k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0716K2L |
+| R103 | 16.2k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF1622TEE |
 | R104 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
 | R105 | 2.87k | R_0201_0603Metric | top |  | Yageo | RC0201FR-072K87L |
 | R201 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
@@ -190,10 +190,10 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | U101 | BQ25180YBGR | TI_DSBGA-8_1.1x1.6mm_Layout2x4_P0.4mm | top |  | Texas Instruments | BQ25180YBGR |
 | U102 | MAX17048G+T10 | TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm | top |  | Analog Devices | MAX17048G+T10 |
 | U103 | TPS63900DSKR | WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm | top |  | Texas Instruments | TPS63900DSKR |
-| U104 | TPS22916CYFPR | TI_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm | top |  | Texas Instruments | TPS22916CYFPT |
+| U104 | TPS22916CYFPR | TI_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm | top |  | Texas Instruments | TPS22916CYFPR |
 | U105 | TPS62841DLC | VSON-8_1.5x2mm_P0.5mm | top |  | Texas Instruments | TPS62841DLCR |
 | U106 | TPS62840YBGR | TI_DSBGA-6_0.97x1.47mm_Layout2x3_P0.4mm | top |  | Texas Instruments | TPS62840YBGR |
-| U107 | TLV74112PDQNR | Texas_X2SON-4_1x1mm_P0.65mm | top |  | Texas Instruments | TLV74112PDQNR |
+| U107 | TLV74112PDQNR | Texas_X2SON-4_1x1mm_P0.65mm | top |  | Texas Instruments | TLV75512PDQNR |
 | U201 | ESP32-S3-PICO-1-N8R8 | ESP32-S3-PICO-1_LGA56_7x7mm_P0.4mm | top |  | Espressif | ESP32-S3-PICO-1-N8R8 |
 | U301 | GW5A-LV25MG121NC1/I0 | Gowin_MBGA-121_6x6mm_Layout11x11_P0.5mm | top |  | Gowin | GW5A-LV25MG121NC1/I0 |
 | U401 | APS512XXN-OBR-BG | APMemory_BGA-24_6x8mm_Layout5x5_P1.0mm | top |  | AP Memory | APS512XXN-OBR-BG |

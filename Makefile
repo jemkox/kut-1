@@ -1928,6 +1928,30 @@ esp_host_test:
 	./$(B)/esp32/test_crown | tee $(B)/esp32/test_crown.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_crown.log
 	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_imu tests/esp32/test_imu.c esp32/w1esp/w1_imu.c
+	./$(B)/esp32/test_imu | tee $(B)/esp32/test_imu.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_imu.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_compass tests/esp32/test_compass.c esp32/w1esp/w1_compass.c -lm
+	./$(B)/esp32/test_compass | tee $(B)/esp32/test_compass.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_compass.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_gauge tests/esp32/test_gauge.c esp32/w1esp/w1_gauge.c
+	./$(B)/esp32/test_gauge | tee $(B)/esp32/test_gauge.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_gauge.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_ppg tests/esp32/test_ppg.c esp32/w1esp/w1_ppg.c
+	./$(B)/esp32/test_ppg | tee $(B)/esp32/test_ppg.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_ppg.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_temp tests/esp32/test_temp.c esp32/w1esp/w1_temp.c
+	./$(B)/esp32/test_temp | tee $(B)/esp32/test_temp.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_temp.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_audio tests/esp32/test_audio.c esp32/w1esp/w1_audio.c -lm
+	./$(B)/esp32/test_audio | tee $(B)/esp32/test_audio.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_audio.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
 	  -o $(B)/esp32/test_imgw tests/esp32/test_imgw.c esp32/w1esp/w1_imgw.c $(W1LINK_SRC) $(W1ESP_SRC)
 	./$(B)/esp32/test_imgw | tee $(B)/esp32/test_imgw.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_imgw.log

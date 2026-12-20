@@ -31,7 +31,8 @@ struct w1_haptic_lra {
 	uint8_t od_clamp;           /* 0x17 */
 	uint8_t drive_time;         /* CONTROL1[4:0] */
 };
-extern const struct w1_haptic_lra w1_haptic_lra0625;
+extern const struct w1_haptic_lra w1_haptic_lra0625;   /* donor 6x2.5 mm, 0.7 Vrms, 260 Hz */
+extern const struct w1_haptic_lra w1_haptic_vg0415;    /* A10 Vybronics VG0415001W: 4x1.5 mm, 0.40 Vrms, 240 Hz */
 
 struct w1_haptic_ops {
 	void *ctx;

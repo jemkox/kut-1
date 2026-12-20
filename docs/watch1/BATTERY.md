@@ -1,119 +1,122 @@
-# Battery life (estimate)
+# KUT-1 Battery Life Estimate (P127 / A10, 530 mAh round cell)
 
-> **Historical (written 2026-11/12 for the earlier design: EVE PL471822GH 240 mAh cell, BQ25120A charger, 6 layers, Zeblaze donor case).** The current design is board P127 (8 layers) in the CNC case A10, BQ25180 charger, round Ø35 cell: see `docs/watch1/STATUS.md` ("The design") and `hw/watch1/SHOPPING.md`.
+Status (2026-12-20): estimate for the frozen **P127** main board and **A10**
+case with the round **Ø35 × 4.8 mm ≈530 mAh** Li-Po cell (PowerStream
+`GMT483533-PCB` / `LPR483535` class), computed by `python3 tools/battery.py`.
+Every input is tagged **D** (datasheet / manufacturer), **M** (measured on
+devkit / Waveshare panel), or **A** (assumption to replace with a measurement
+on the first KUT-1 board).
 
-Status (2026-12-07): an estimate from datasheets and assumptions, not a
-measurement. `python3 tools/battery.py` computes it; every input there is
-marked D (datasheet or maker), M (measured here) or A (assumed, to be
-measured on the board).
+> *Historical note:* the earlier 240 mAh donor-case estimate (`EVE PL471822GH`,
+> 3.3 days light / 2.1–2.3 days typical) is superseded by this page.
 
 ## Result
 
-The 240 mAh cell (D-19, rev 1.31: EVE PL471822GH, the Amazfit GTS 2 cell,
-23.4 × 17.5 × 4.6 mm, 3.85 V LiHV), 90 % of it usable, charged to 4.35 V:
+Assumes **530 mAh nominal, 90 % usable (477 mAh)** at 3.7 V nominal (charged to
+4.20 V by `BQ25180`), a realistic **1.9 mA ESP32-S3 BLE light-sleep floor**
+(total sleep floor **2.20 mA** including sensors, crown W&S, PMIC quiescent,
+and panel sleep), and **FPGA + PSRAM power-gated off** (`TPS22916` / `FPGA_PWR_EN`
+low) outside Full mode (apps and games):
 
-| Day | Screen (Lite) | Full mode | Always-on | mAh a day | Battery life |
+| Day | Screen (Lite) | Full mode | Always-on | mAh / day | Battery life |
 |---|---|---|---|---|---|
-| Light: checks the time | 30 min | 0 min | no | 65 | 3.3 days |
-| Typical: notifications, a few apps | 45 min | 20 min | no | 94–101 | 2.1–2.3 days |
-| Typical with always-on face | 45 min | 20 min | yes | 162–169 | 31–32 h |
-| Heavy: an hour of games | 60 min | 60 min | no | 141–162 | 32–37 h |
+| Light: checks the time | 30 min | 0 min | no | 77 | **6.2 days** |
+| Typical: notifications, a few apps | 45 min | 20 min | no | 108–115 | **4.1–4.4 days** |
+| Typical with always-on face (AOD) | 45 min | 20 min | yes | 176–183 | **2.6–2.7 days** |
+| Heavy: an hour of games | 60 min | 60 min | no | 157–179 | **2.7–3.0 days** |
 
-- A game without a break (Full mode) runs **2.9–4.0 h**.
-- The Lite-mode face on without a break runs **4.4 h**.
-- **Without light sleep, a typical day lasts about 7 h**: the ESP32 idles
-  at tens of mA instead of ≈1.5 mA. The firmware light-sleeps since
-  2026-12-08 (`esp32/src/sleep.c`, measurement 2 below); what the ESP32
-  itself draws asleep is still to be measured on KUT-1's VBAT, since the
-  Waveshare board's own parts hide it.
+- **BLE light-sleep sensitivity (typical day):** spanning 1.5 mA (optimistic)
+  to 2.5 mA (pessimistic) gives **3.7–4.8 days**.
+- **Continuous Full mode (a game without a break):** **6.0–8.3 h**.
+- **Continuous Lite-mode watch face:** **9.3 h**.
+- **Without light sleep (ESP32 awake/idle at ~30 mA):** a typical day drops to
+  **~15 h** — proving BLE light sleep (`esp32/src/sleep.c`) is mandatory.
+- **Charging (`BQ25180` + `BQ51003`):** `w1_charger.c` currently sets `ICHG = 100 mA`
+  (carried over from the 240 mAh cell) with a 6 h safety timer. On a 530 mAh
+  cell, 0→90 % takes ~4.8 h (top-off CV adds ~1 h, right near the 6 h timer).
+  Once the PowerStream pack datasheet and Qi thermal bench test confirm ≥0.4 C
+  rating and coil temperature rise, raise `ICHG_CTRL` to **150–200 mA** (~0.3–0.4 C)
+  for a ~3 h full charge.
 
-Why 240 mAh and not the 305 mAh round cell: the case, re-measured on
-2026-12-07, has 7.5–8.2 mm under the display's ledge, not 9.3, and the
-largest flat space beside the speaker box, the button and the charging
-pins takes a 17.5 × 23.4 mm cell (`hw/watch1/fit/measure_2026-12-07.md`;
-a card that size lay flat in the real case). The cell is rated for about
-1C; the watch's short peaks pass that, and four 47 µF capacitors on VBAT
-carry them. Charged to 4.35 V instead of its 4.4 V, it gives a few percent
-less than these figures until its label is confirmed.
+"Screen (Lite)" means the ESP32-S3 draws the watch face over QSPI while the
+FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
+`FPGA_PWR_EN` is high and the GW5A-25 + APS512 PSRAM are running an app or game.
 
-"Screen" is Lite mode: the ESP32 draws the face while the FPGA is off.
-"Full mode" means the FPGA is on, for apps and games.
+## Inputs (`tools/battery.py`)
 
-Each range comes from the FPGA's power, **measured 2026-12-07** on the Tang
-Primer 25K with a USB meter at the board's 5 V input:
-
-| FPGA state | W at the input |
-|---|---|
-| erased, the board's USB chip held off (devkit game wiring) | 0.422 |
-| the devkit game's design, its menu | 0.595 |
-| a blink design, the USB chip on | 0.506 |
-| the SoC at 75 MHz (HOME), the loader waiting | 0.608 |
-| the same, CoreMark running | 0.600 |
-| the same, the W1 Clock on Zephyr, the CPU in WFI between seconds | 0.596 |
-
-So the SoC costs about 0.09–0.10 W at the input, ≈80 mW at the FPGA's rails,
-and the game's design about 0.17 W, ≈150 mW. The model uses 80–150 mW (it
-was an assumed 80–200 mW). **WFI saves nothing measurable:** the clock in
-WFI, CoreMark and the loader's busy loop all draw the same, so the power is
-the clock tree and the always-running blocks, not the CPU's work. Clock
-gating the core in WFI is the place to save. On a light day
-the biggest single cost is the ESP32 keeping its BLE link asleep:
-1.5 mA, 36 of the 67 mAh. Next is the display.
-
-## The inputs
-
-| Part | Current | Source |
+| Subsystem / State | Current at VBAT | Source & Basis |
 |---|---|---|
-| Display, W1 Clock face | 13 mA | M + A. The face lights 15.5 % of the panel's pixels, an average picture level of 3.5 % (linear light, measured on the simulated panel's picture). The maker gives 65 mA "typical"; the model assumes 8 mA for a black screen, rising linearly to 65 mA at a 40 % picture level |
-| Display, apps and games | 44 mA | A: 25 % picture level |
-| Display, always-on (idle mode) | 3 mA | A: the CO5300's idle mode, 8 colours at a low refresh rate |
-| ESP32-S3 asleep with BLE | 1.5 mA | A. The datasheet gives 380 µA in light sleep, plus the BLE connection events. Bench reports range from 0.7 to 2.9 mA depending on flash power-down |
-| ESP32-S3 drawing Lite mode | 40 mA | A |
-| ESP32-S3 beside the FPGA | 15 mA | A: the link and BLE |
-| FPGA, PSRAM, NAND at 75 MHz | 80–200 mW (24–60 mA from the cell) | A. nextpnr has no power estimator, and Gowin's datasheet figures for the GW5A-25 were not reachable from here |
-| Sensors | 0.17 mA | D / A: LSM6DSO pedometer, heart rate every 10 min, CST820 standby, fuel gauge, expander |
-| Conversion | 88 % | A: the FPGA rails' converters (TPS62841 and TPS62840 bucks, TPS63900 buck-boost); the BQ25180 only charges |
+| Cell capacity | 530 mAh (477 mAh usable) | **D / A:** Ø35 × 4.8 mm round Li-Po (`GMT483533-PCB` class), 3.7 V nom, 90 % usable |
+| ESP32-S3 BLE light sleep | **1.90 mA** | **A:** 380 µA datasheet light sleep + BLE connection events + `TPS63900` overhead (range 1.5–2.5 mA) |
+| ESP32-S3 active (Lite mode) | 40.0 mA | **A:** 160 MHz drawing face over SPI3 |
+| ESP32-S3 beside FPGA (Full mode) | 15.0 mA | **A:** UART link + BLE active |
+| AMOLED (`TOH143XRT-01C`, W1 Clock) | 9.0 mA | **M + A:** 8 mA black floor + `30 mA × APL` (3.19 % linear APL, 15.5 % pixels lit); Waveshare CO5300 measured +4 mA face, +26–33 mA full white |
+| AMOLED (apps / games, 25 % APL) | 15.5 mA | **M + A:** `8 + 30 × 0.25` mA |
+| AMOLED always-on (AOD idle) | 3.0 mA | **A:** CO5300 8-colour low-refresh idle mode |
+| AMOLED off (sleep-in / VCI off) | 0.05 mA | **A:** panel gated off when asleep |
+| FPGA + PSRAM (Full mode only) | 25–46 mA | **M:** 80–150 mW at rails (Tang Primer 25K USB measurement 2026-12-07) ÷ 3.7 V ÷ 88 % buck efficiency; **0 mA** outside Full mode |
+| `LSM6DSV16X` IMU (30 Hz LP1) | 0.065 mA | **D:** pedometer + double-tap + wrist-tilt wake |
+| `TMAG5273A1` crown Hall (W&S) | 0.030 mA | **D:** wake-up & sleep @ 100 ms interval (~18–30 µA); rises to **2.30 mA** (16× low-noise continuous) only while screen is awake |
+| `MAXM86161` PPG (periodic HR) | 0.100 mA | **A:** 15 s reading every 10 min (~2.5 % duty @ ~4 mA avg with 15 mA LED pulses) |
+| `MAX30208` skin temp | 0.001 mA | **D:** single-shot every 10 min (~0.5 µA standby) |
+| `BMM150` compass | 0.001 mA | **D:** suspended (~1 µA) outside compass app |
+| `CST820` touch standby | 0.010 mA | **D:** standby between touches |
+| `MAX17048` fuel gauge | 0.023 mA | **D:** active (3 µA in hibernate) |
+| `TCA6416A` + `BQ25180` + `TPS63900` + `3V3_SW` off-leakage | 0.020 mA | **D:** combined always-on quiescent floor |
+| **Total sleep floor (panel off)** | **2.20 mA** | `1.90` ESP + `0.25` sensors/PMIC + `0.05` panel (**52.8 mAh/day** if asleep 24 h) |
 
-## What to measure first (on the boards)
+Audio (`MAX98357A` + `SP-1308`) and haptics (`DRV2605L` + `VG0415001W`) run for
+seconds per day (~0.5–1 mAh/day total) and are negligible in the daily budget.
 
-1. **FPGA power: done 2026-12-07** (above): WFI saves nothing without
-   clock gating.
-2. **ESP32-S3 asleep with a BLE connection** to a phone (Gadgetbridge), at
-   the connection interval it will use: a 1 s interval against 100 ms
-   changes the light day by about a day. **Light sleep works since
-   2026-12-08** on the Waveshare board, the whole board at its 5 V input,
-   the panel off, the phone connected: **0.197 W (41 mA), against 0.260 W
-   (53 mA) awake**. Gadgetbridge stays connected, a notification and the
-   button wake the screen. The sleep counter showed 3920 sleeps and 48.6 s
-   asleep over the minute or so the screen was off (2290 times the radio
-   was awake and it waited). The rest of the 41 mA is the board's own:
-   its regulators, the 8 MB PSRAM, the panel's supply, the touch chip, and
-   the ESP32 waking every 50 ms to poll touch and the button. KUT-1's VBAT
-   pin will show what the ESP32 itself draws.
+## Earlier Bench Measurements (retained as baseline)
 
-   How it got there (`ESP32.md`, "Light sleep"): Zephyr 4.2's ESP32-S3 BT
-   controller has modem sleep hardcoded off, and its own standby state
-   light-sleeps with no wake-up source. A first try on 2026-12-07 with only
-   `CONFIG_PM=y` did not boot at all: the sleep library put a few bytes in
-   RTC memory, which Zephyr's simple boot cannot load. The face that
-   "froze at 22:49" was the panel keeping the last frame of the previous
-   firmware, and the 0.089 W (18 mA) read then was a chip stuck before its
-   first line, **not a light-sleep figure** (as commit 435376f wrongly
-   says).
-3. **The display: done 2026-12-07** on the Waveshare board (its CO5300,
-   the same controller), the whole board at its 5 V input with the phone
-   connected: panel off 0.260 W, the W1 Clock face 0.280 W, full white at
-   100 % 0.361–0.386 W; with the phone's Bluetooth off (the ESP32
-   advertising) 0.284 W. So the face costs ≈4 mA and full white ≈26–33 mA
-   above the panel off, far below the old "65 mA at 40 %" reading; the
-   model now runs from 8 mA (black, still assumed) to 38 mA (white). Still
-   to measure: the black screen and idle mode against the panel off, on
-   the panel's own VBAT pin.
+1. **FPGA power (2026-12-07, Tang Primer 25K, 5 V USB input):**
+   - Erased (USB chip held off): `0.422 W`; devkit game menu: `0.595 W` → **~150 mW** at rails.
+   - Blink design (USB chip on): `0.506 W`; HOME SoC at 75 MHz (loader / CoreMark / W1 Clock in WFI): `0.596–0.608 W` → **~80 mW** at rails.
+   - **WFI saves nothing measurable** without clock gating the core clock tree (`STATUS C2`).
+2. **Waveshare CO5300 panel (2026-12-07, 5 V USB input):** panel off `0.260 W`,
+   W1 Clock face `0.280 W` (+4 mA), full white `0.361–0.386 W` (+26–33 mA).
+3. **Waveshare ESP32-S3 light sleep (2026-12-08, 5 V USB input):** BLE connected
+   with Gadgetbridge, panel off: `0.197 W` (41 mA) asleep vs `0.260 W` (53 mA)
+   awake (board regulators/PSRAM/touch mask the ESP32's own floor; must be
+   measured directly on KUT-1's VBAT).
 
-The CPU waits in WFI between redraws. The start-up simulation spends only
-11 % of its cycles there, because it is mostly booting and drawing the
-first screens (`#SLEEP` in `esp_cosim_test`). Once the face is up, one
-redraw a second costs about 33 ms on the v2 core, so the CPU sleeps about
-97 % of the time.
-Whether WFI saves power depends on clock gating the bitstream does not do
-yet; measurement 1 shows it.
+## First-Board Measurement Checklist (KUT-1 rev 1 bring-up)
+
+Measure each item directly on **VBAT** (J101 in series with a µA-capable meter
+or Nordic PPK2, bench supply at 3.70 V, Qi receiver disconnected) before gluing
+the cell or closing the case:
+
+1. **True BLE light-sleep floor (`ESP_SLEEP + SENSORS_SLEEP`):**
+   - Panel off (`LCD_VCI_EN` low), FPGA off (`FPGA_PWR_EN` low), BLE connected
+     to Gadgetbridge at target connection interval (compare 100 ms vs 500 ms vs
+     1000 ms), `LSM6DSV16X` in 30 Hz LP1, `TMAG5273A1` in 100 ms W&S, `BMM150`
+     suspended, `MAXM86161` in shutdown.
+   - **Target:** ≤ 2.5 mA average (model assumes 2.20 mA). If > 3 mA, check
+     `ESP32-S3` flash/PSRAM power-down in light sleep, `EXP_INT_N` stuck low,
+     or pull-ups draining through low-driven GPIOs.
+2. **Power-gating leakage (`3V3_SW` / `FPGA_PWR_EN` low):**
+   - Confirm `TPS22916`, `TPS62841`, `TPS62840`, and `TLV75512` draw < 20 µA
+     combined when `FPGA_PWR_EN = 0`, and check for any back-feeding through
+     the FPGA UART/SPI/display lines (`hal.c` Hi-Z check).
+3. **AMOLED true black & AOD idle current (`TOH143XRT-01C`):**
+   - Measure VBAT delta for: panel VCI off vs sleep-in vs active 0 % black vs
+     W1 Clock face vs AOD idle mode vs 100 % white at 50 % and 100 % brightness.
+4. **Crown sensor (`U603` `TMAG5273A1`):**
+   - Verify W&S current delta (target ≤ 35 µA) and active 16× low-noise delta
+     (target ≤ 2.5 mA), and confirm `HALL_INT_N` cleanly wakes ESP32 from light
+     sleep without extra polling.
+5. **Full mode (GW5A-25 + APS512 PSRAM + NAND):**
+   - Measure total VBAT current at 75 MHz running W1 Clock, a sprite game, and
+     during FPGA bitstream load / NAND read; confirm peak stays safely below
+     `TPS63900` 400 mA and `BQ25180` 1 A discharge limits (`STATUS B2`).
+6. **PPG + BLE + NAND peak coexistence:**
+   - Measure VBAT voltage sag across the four 47 µF caps (`C116–C119`) during
+     25 mA green LED pulses + BLE TX burst (`STATUS B2`).
+7. **Qi charging thermal & current test (`BQ51003` + `BQ25180`):**
+   - Measure wireless charge current at 100 mA and 150–200 mA, check caseback
+     temperature rise, and verify `BQ25180` termination vs 6 h safety timer
+     (since system loads sit on VBAT, 10 mA termination will not trigger while
+     awake).
+8. **Update `tools/battery.py`:** replace every `A` constant with the measured
+   KUT-1 rev 1 values and re-run `python3 tools/battery.py`.

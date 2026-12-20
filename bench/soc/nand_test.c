@@ -1,5 +1,5 @@
 /* nand_test.c — the SPI NAND through NAND_CTRL on the SoC (contract §5.4):
- * reset, ID, unlock, quad enable, a factory bad-block scan of the first 16
+ * reset, ID, unprotect, ECC and buffer mode, a factory bad-block scan of the first 16
  * blocks, then erase, program and read back one page on one line and on
  * four, through the page buffer (NAND_BUF) and the spare window. Prints the
  * timings, then "NAND PASS", or "NAND FAIL <what>". */
@@ -94,18 +94,19 @@ int main(void)
 	soc_puts("ID ");
 	hex(id, 4);
 	soc_putc('\n');
-	if (id != 0x370B)
+	if (id != 0xAAEF)                       /* Winbond W25N04KV */
 		fail("ID");
-	feature(0xA0, 1, 0x00);                 /* unlock every block */
-	feature(0xB0, 1, 0x11);                 /* ECC on, QE */
-	if (feature(0xA0, 0, 0) != 0x00 || feature(0xB0, 0, 0) != 0x11)
+	feature(0xA0, 1, 0x00);                 /* unprotect the whole array */
+	feature(0xB0, 1, 0x18);                 /* ECC on, buffer read (the defaults) */
+	if (feature(0xA0, 0, 0) != 0x00 || feature(0xB0, 0, 0) != 0x18)
 		fail("features");
 
-	/* factory bad-block marks: spare byte 0 of page 0 */
+	/* factory bad-block marks: spare byte 0 of page 0 in either of the
+	 * block's two chip blocks (spare bytes 0 and 128) */
 	for (uint32_t b = 0; b < 16; b++) {
 		REG(ROW) = b * 64;
 		op(OP_READ);
-		if ((SPAREW(0) & 0xFF) != 0xFF) {
+		if ((SPAREW(0) & 0xFF) != 0xFF || (SPAREW(32) & 0xFF) != 0xFF) {
 			nbad++;
 			soc_puts("bad block ");
 			hex(b, 3);
@@ -130,7 +131,7 @@ int main(void)
 	t_rd4 = soc_cycles() - t_rd4;
 	if (check(row))
 		fail("read x4");
-	if ((st >> 4) & 0x2)
+	if (((st >> 4) & 3) == 2)
 		fail("ECC uncorrectable");
 	/* read back on one line */
 	REG(CTRL) = 1;

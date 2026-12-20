@@ -46,6 +46,17 @@ const struct w1_haptic_lra w1_haptic_lra0625 = {
 	.rated_voltage = 27, .od_clamp = 39, .drive_time = 14,
 };
 
+/*
+ * Vybronics VG0415001W-240H (A10's 4.0 x 1.5 mm coin LRA): 0.40 Vrms rated,
+ * 0.1-0.42 Vrms operating, 240 Hz. With the default 300 us sample time:
+ *   RATED_VOLTAGE = 0.40 x sqrt(1 - 0.0015 x 240) / 0.02058 = 15.55 -> 16
+ *   OD_CLAMP      = 0.42 / (0.02132 x sqrt(1 - 0.0008 x 240)) = 21.92 -> 22
+ *   DRIVE_TIME    = (2.083 - 0.5) / 0.1                      = 15.83 -> 16
+ */
+const struct w1_haptic_lra w1_haptic_vg0415 = {
+	.rated_voltage = 16, .od_clamp = 22, .drive_time = 16,
+};
+
 static int wr(struct w1_haptic *h, uint8_t reg, uint8_t v)
 {
 	return h->ops->write(h->ops->ctx, reg, v);

@@ -7,8 +7,9 @@ cmake_minimum_required(VERSION 3.20.0)
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(w1_esp)
 target_include_directories(app PRIVATE w1esp/include ../common/w1link ../common/w1assets ../common/w1save)
-target_sources(app PRIVATE src/main.c src/hal.c src/phone.c src/haptics.c src/charger.c src/crown.c w1esp/w1_esp.c w1esp/w1_touch.c
-               w1esp/w1_gb.c w1esp/w1_haptic.c w1esp/w1_charger.c w1esp/w1_crown.c w1esp/w1_gowin.c w1esp/w1_console.c w1esp/w1_imgw.c
+target_sources(app PRIVATE src/main.c src/hal.c src/phone.c src/haptics.c src/charger.c src/crown.c src/sensors.c src/audio.c w1esp/w1_esp.c w1esp/w1_touch.c
+               w1esp/w1_gb.c w1esp/w1_haptic.c w1esp/w1_charger.c w1esp/w1_crown.c w1esp/w1_imu.c w1esp/w1_compass.c w1esp/w1_gauge.c
+               w1esp/w1_ppg.c w1esp/w1_temp.c w1esp/w1_audio.c w1esp/w1_gowin.c w1esp/w1_console.c w1esp/w1_imgw.c
                ../common/w1link/w1link.c ../common/w1assets/w1_assets.c ../common/w1save/w1save.c)
 # the sandbox's game (src/devkit_game.c): the Dock's FPGA over JTAG
 target_sources_ifdef(CONFIG_W1_DEVKIT_GAME app PRIVATE src/devkit_game.c w1esp/w1_gowin_jtag.c)
