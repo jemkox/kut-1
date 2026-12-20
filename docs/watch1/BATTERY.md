@@ -65,7 +65,7 @@ FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
 | `TCA6416A` + `BQ25180` + `TPS63900` + `3V3_SW` off-leakage | 0.020 mA | **D:** combined always-on quiescent floor |
 | **Total sleep floor (panel off)** | **2.20 mA** | `1.90` ESP + `0.25` sensors/PMIC + `0.05` panel (**52.8 mAh/day** if asleep 24 h) |
 
-Audio (`MAX98357A` + `SP-1308`) and haptics (`DRV2605L` + `VG0415001W`) run for
+Audio (`MAX98357A` + `SP-1308`) and haptics (`DRV2605L` + `VG0625002U`) run for
 seconds per day (~0.5–1 mAh/day total) and are negligible in the daily budget.
 
 ## Earlier Bench Measurements (retained as baseline)

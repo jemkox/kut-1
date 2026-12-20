@@ -47,7 +47,7 @@ The GFX engine composes two tile layers and 64 sprites one line at a time and st
 | Always-on MCU | ESP32-S3-PICO-1-N8R8 (Zephyr RTOS, BLE via Gadgetbridge, MCUboot OTA + 10 s hardware watchdog) |
 | FPGA & memory | Gowin GW5A-LV25 (MG121 6 × 6 mm BGA), 64 MB OPI PSRAM (`APS512XXN`), 512 MB SPI-NAND (`W25N04KVZEIR`) |
 | Display | 1.43″ 466 × 466 AMOLED (`TOH143XRT-01C`, CO5300 QSPI driver, on-cell touch) under Ø42.5 × 1.0 mm flat sapphire |
-| Crown & haptics | Hole-free turning magnetic crown (diametrically magnetised N52 ring read through 0.9 mm solid Ti wall by `TMAG5273A1` at `0x35`), `DRV2605L` + `VG0415001W` LRA |
+| Crown & haptics | Hole-free turning magnetic crown (diametrically magnetised N52 ring read through 0.9 mm solid Ti wall by `TMAG5273A1` at `0x35`), `DRV2605L` + `VG0625002U` LRA (`0.55+ Grms`) |
 | Sensors & audio | `LSM6DSV16X` IMU (`0x6B`), `BMM150` compass (`0x12`), `MAX17048` fuel gauge (`0x36`), `MAXM86161` PPG (`0x62`), `MAX30208` skin temp (`0x51`), 2× `ICS-43434` I2S mics, `MAX98357A` amp + `Soberton SP-1308` speaker |
 | Power & wireless | Ø35 × 4.8 mm round Li-ion (~530 mAh), pin-free Qi charging (`760308101208A` + `BQ51003` → `BQ25180`), `TPS63900` / `TPS62840` / `TPS62841` rails; 2.4 GHz curved PEEK-rim IFA + `Taoglas FXP75` backup (`AE201`) |
 | Main board & flex | `P127` Ø39 × 0.8 mm 8-layer hole-free ENIG PCB + 2-layer 0.12 mm rear sensor flex (`hw/watch1/kut1/`) |
