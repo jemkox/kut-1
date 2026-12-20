@@ -1,7 +1,7 @@
 /*
  * w1_haptic.h — the vibration motor: a TI DRV2605L (I2C 0x5A, contract
- * §7.4) driving the 8 x 2.5 mm coin LRA (INEED LRA0825BC-0167F: 1.2 Vrms
- * rated, 1.25 Vrms at most, 240 Hz). Plain C over two I2C callbacks, tested
+ * §7.4) driving a 6 x 2.5 mm coin LRA (INEED LRA0625 class: 0.7 Vrms
+ * rated, 0.75 Vrms at most, 260 Hz). Plain C over two I2C callbacks, tested
  * on the PC against a register model of the chip (tests/esp32/test_haptic.c).
  *
  * The DRV2605L plays its built-in effect library (the LRA library, 6):
@@ -31,7 +31,7 @@ struct w1_haptic_lra {
 	uint8_t od_clamp;           /* 0x17 */
 	uint8_t drive_time;         /* CONTROL1[4:0] */
 };
-extern const struct w1_haptic_lra w1_haptic_lra0825;
+extern const struct w1_haptic_lra w1_haptic_lra0625;
 
 struct w1_haptic_ops {
 	void *ctx;

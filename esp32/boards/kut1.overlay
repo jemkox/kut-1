@@ -1,0 +1,164 @@
+/*
+ * KUT-1, the watch's own main board (hw/watch1). Applied over
+ * esp32s3_devkitc_esp32s3_procpu.overlay, which already holds the watch's
+ * FPGA, link, SPI2 (NAND, SSPI), microphone and I2C pins (contract §7.1),
+ * by make esp32_build_kut1 (with kut1.conf). The pins are the board's,
+ * checked against hw/watch1/watch1.kicad_pcb (U201, U601) on 2026-12-07.
+ *
+ * What KUT-1 adds:
+ * - Lite mode's panel on SPI3 in quad mode: CLK IO38, D0-D3 IO39-42,
+ *   CS IO0 (LCD_CS_N; its 10k pull-up is the SPI-boot strap). The panel's
+ *   TE comes in on IO47 (not used by the driver yet).
+ * - The TCA6416A expander at 0x20 (register-compatible with the PCA9555,
+ *   so Zephyr's pca95xx driver), its INT on IO5. It holds the panel's
+ *   reset and supply, the touch chip's reset, the haptic driver's and the
+ *   amplifier's enables, the PPG module's LDO, the side button and the
+ *   sensors' interrupt lines:
+ *     P0_0 LCD_RST_N    P0_1 TOUCH_RST_N  P0_2 PPG_INT_N  P0_3 HALL_INT_N (U603, crown)
+ *     P0_4 CHG_INT_N    P0_6 FG_ALRT_N    P0_7 MAG_DRDY
+ *     P1_0 TEMP_INT_N   P1_1 AMP_EN       P1_2 LCD_VCI_EN P1_3 PPG_LDO_EN
+ *     P1_4 HAPTIC_EN    P1_6 BTN_N
+ *   (pins 8-15 in the driver are P1_0-P1_7). The board pulls the resets
+ *   and enables low (100k), so the touch chip and the haptic driver are
+ *   released by hogs below; the panel's two lines belong to its driver.
+ * - The speaker's amplifier on I2S0's output, IO46 (I2S_DOUT), sharing the
+ *   microphones' BCLK / WS (IO17 / IO18). IO46 is a strapping pin: held low
+ *   at reset by the ESP32-S3's internal weak pull-down (no external resistor
+ *   on I2S_DOUT; R612 is on I2S_DIN).
+ * - The other I2C devices, read by the application itself (not yet):
+ *   LSM6DSV16X 0x6B (INT1 on IO3), BMM150 0x12 (CSB high, SDO low), TMAG5273 0x35 (crown,
+ *   src/crown.c), MAX17048 0x36, BQ25180
+ *   0x6A, and on the back flex MAXM86161 0x62 and MAX30208 0x51 (R609 100k
+ *   pulls GPIO0/TEMP_INT_N high over the internal 1M pull-down -> 0x51 at
+ *   boot; verify interrupt-mode address behavior in MAX30208 Table 3).
+ *
+ * The panel's handover: while the FPGA is powered, the bus switch (U501)
+ * gives the panel to the FPGA (contract §7.3, D-10). panel-gpios lists
+ * IO0 and IO38-42; src/hal.c makes them inputs before FPGA_PWR_EN goes
+ * high and gives them back to SPI3 after it goes low.
+ */
+#include <zephyr/dt-bindings/pinctrl/esp32s3-gpio-sigmap.h>
+
+&pinctrl {
+	/* the panel on SPI3, quad: D1-D3 through the GPIO matrix (Zephyr's
+	 * pin table has no SPI3 WP / HD), as on the Waveshare board */
+	w1_spim3_qspi: w1_spim3_qspi {
+		group1 {
+			pinmux = <SPIM3_SCLK_GPIO38>,
+				 <ESP32_PINMUX(39, ESP_SPI3_D_IN, ESP_SPI3_D_OUT)>,
+				 <ESP32_PINMUX(40, ESP_SPI3_Q_IN, ESP_SPI3_Q_OUT)>,
+				 <ESP32_PINMUX(41, ESP_SPI3_WP_IN, ESP_SPI3_WP_OUT)>,
+				 <ESP32_PINMUX(42, ESP_SPI3_HD_IN, ESP_SPI3_HD_OUT)>;
+			output-enable;
+		};
+	};
+	/* the microphones' clocks and data in, and the amplifier's data out */
+	w1_i2s0: w1_i2s0 {
+		group1 {
+			pinmux = <I2S0_I_BCK_GPIO17>, <I2S0_I_WS_GPIO18>;
+			output-enable;
+		};
+		group2 {
+			pinmux = <I2S0_I_SD_GPIO21>;
+			input-enable;
+		};
+		group3 {
+			pinmux = <I2S0_O_SD_GPIO46>;
+			output-low;
+		};
+	};
+};
+
+&i2c0 {
+	w1_exp: gpio@20 {
+		compatible = "nxp,pca95xx";
+		reg = <0x20>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		ngpios = <16>;
+		interrupt-gpios = <&gpio0 5 GPIO_ACTIVE_LOW>;	/* EXP_INT_N */
+
+		touch-rst-hog {
+			gpio-hog;
+			gpios = <1 GPIO_ACTIVE_HIGH>;			/* P0_1 TOUCH_RST_N: high, out of reset */
+			output-high;
+		};
+		haptic-en-hog {
+			gpio-hog;
+			gpios = <12 GPIO_ACTIVE_HIGH>;			/* P1_4 HAPTIC_EN */
+			output-high;
+		};
+		amp-en-hog {
+			gpio-hog;
+			gpios = <9 GPIO_ACTIVE_HIGH>;			/* P1_1 AMP_EN: off until used */
+			output-low;
+		};
+	};
+
+	w1_imu: imu@6b {
+		compatible = "watch1,i2c-raw";
+		reg = <0x6b>;
+	};
+	w1_mag: mag@12 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x12>;
+	};
+	w1_fuel: fuel@36 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x36>;
+	};
+	w1_charger: charger@6a {
+		compatible = "watch1,i2c-raw";
+		reg = <0x6a>;
+	};
+	/* U603 TMAG5273A1: the crown's magnet (src/crown.c, w1esp/w1_crown.c) */
+	w1_crown: crown@35 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x35>;
+	};
+	w1_ppg: ppg@62 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x62>;
+	};
+	/* R609 (100k to 3V3_AO) holds GPIO0/TEMP_INT_N high over the internal
+	 * 1M pull-down, so MAX30208 answers at 0x51 (not 0x50) at boot. */
+	w1_skin: skin@51 {
+		compatible = "watch1,i2c-raw";
+		reg = <0x51>;
+	};
+};
+
+/ {
+	chosen {
+		zephyr,display = &w1_amoled;
+	};
+};
+
+/* Lite mode's panel (src/amoled_disp.c): the CO5300 of the TOH143XRT-01CG2 */
+&spi3 {
+	status = "okay";
+	half-duplex;
+	pinctrl-0 = <&w1_spim3_qspi>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpio0 0 GPIO_ACTIVE_LOW>;
+
+	w1_amoled: display@0 {
+		compatible = "watch1,qspi-amoled";
+		reg = <0>;
+		spi-max-frequency = <40000000>;
+		width = <466>;
+		height = <466>;
+		column-offset = <6>;
+		single-line;
+		reset-gpios = <&w1_exp 0 GPIO_ACTIVE_LOW>;		/* P0_0 LCD_RST_N */
+		power-gpios = <&w1_exp 10 GPIO_ACTIVE_HIGH>;	/* P1_2 LCD_VCI_EN */
+	};
+};
+
+&w1_fpga {
+	/* the panel's CS, CLK and D0-D3: let go while the FPGA has the panel */
+	panel-gpios = <&gpio0 0 GPIO_ACTIVE_LOW>, <&gpio1 6 0>, <&gpio1 7 0>,
+		      <&gpio1 8 0>, <&gpio1 9 0>, <&gpio1 10 0>;
+	button-gpios = <&w1_exp 14 GPIO_ACTIVE_LOW>;	/* P1_6 BTN_N, 100k pull-up */
+	crown-int-gpios = <&w1_exp 3 GPIO_ACTIVE_LOW>;	/* P0_3 HALL_INT_N, R606 100k pull-up */
+};

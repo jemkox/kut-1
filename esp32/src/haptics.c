@@ -44,7 +44,7 @@ int haptics_init(void)
 	if (!device_is_ready(drv.bus)) {
 		return -ENODEV;
 	}
-	r = w1_haptic_init(&h, &ops, &w1_haptic_lra0825);
+	r = w1_haptic_init(&h, &ops, &w1_haptic_lra0625);
 	if (r == -EAGAIN) {
 		LOG_ERR("LRA calibration failed: no motor, or its numbers are wrong");
 	} else if (r) {

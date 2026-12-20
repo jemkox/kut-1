@@ -40,6 +40,7 @@
 #include "hal.h"
 #include "lite.h"
 #include "phone.h"
+#include "sleep.h"
 #include "w1_assets.h"
 #include "w1proto.h"
 #ifdef CONFIG_W1_DEVKIT_GAME
@@ -116,11 +117,14 @@ enum {
 	EV_WAKE_BTN,
 	EV_SET_PAGE,
 	EV_SET_BRIGHT,
+	EV_CROWN,
 };
 
 /* small queue in DRAM; bulk UI state in PSRAM */
 K_MSGQ_DEFINE(evq, sizeof(struct lite_ev), 6, 4);
 K_MSGQ_DEFINE(touches, sizeof(struct w1_touch_event), 10, 4);
+/* wakes the thread early: a touch, an event, the display handed back */
+static K_SEM_DEFINE(kick, 0, 1);
 static K_MUTEX_DEFINE(games_lock);
 
 static atomic_t active = ATOMIC_INIT(1), phone_up, games_new, redraw;
@@ -1522,6 +1526,35 @@ static void handle_ev(const struct lite_ev *e)
 			sleep_screen();
 		}
 		break;
+	case EV_CROWN: {
+		/* the turning crown (src/crown.c): temp_c10 = detents, + forward.
+		 * Screen off or dim: the turn only wakes it. Face: forward opens
+		 * the inbox, back the games (like the swipes). Inbox: one item a
+		 * detent; back past the first goes to the face. Elsewhere back
+		 * returns to the face. */
+		int st = e->temp_c10;
+		bool was_off = lm->screen_off || lm->dimmed;
+
+		wake_screen();
+		if (was_off || st == 0 || lm->modal != MOD_NONE) {
+			break;
+		}
+		if (lm->page == PG_FACE) {
+			show_page(st > 0 ? PG_INBOX : PG_GAMES);
+		} else if (lm->page == PG_INBOX && lm->n_inbox > 0) {
+			int i = lm->inbox_idx + st;
+
+			if (i < 0) {
+				show_page(PG_FACE);
+			} else {
+				lm->inbox_idx = i >= lm->n_inbox ? lm->n_inbox - 1 : i;
+				refresh_inbox();
+			}
+		} else if (st < 0) {
+			show_page(PG_FACE);
+		}
+		break;
+	}
 	case EV_SET_PAGE:
 		wake_screen();
 		if (e->flags <= PG_TOOLS) {
@@ -1727,7 +1760,9 @@ static void lite_thread(void *a, void *b, void *c)
 					bright_txt[lm->prefs.bright_idx & 3]);
 			}
 		}
-		k_msleep(k_msgq_num_used_get(&touches) ? 0 : 40);
+		/* with the screen off, wait for a touch or an event (src/sleep.c) */
+		w1_sleep_hold(W1_AWAKE_SCREEN, !lm->screen_off);
+		k_sem_take(&kick, K_MSEC(k_msgq_num_used_get(&touches) ? 0 : lm->screen_off ? 1000 : 40));
 	}
 }
 
@@ -1744,6 +1779,7 @@ static void post_ev(const struct lite_ev *e)
 		k_msgq_get(&evq, &drop, K_NO_WAIT);
 		k_msgq_put(&evq, e, K_NO_WAIT);
 	}
+	k_sem_give(&kick);
 }
 
 void lite_start(void (*play_game)(uint32_t asset_id))
@@ -1760,6 +1796,7 @@ void lite_set_active(bool on)
 		atomic_set(&redraw, 1);
 	}
 	atomic_set(&active, on);
+	k_sem_give(&kick);
 }
 
 void lite_notify_ex(uint32_t id, const char *app, const char *title, const char *body,
@@ -1819,6 +1856,14 @@ void lite_find_watch(bool on)
 	post_ev(&e);
 }
 
+void lite_crown(int steps)
+{
+	struct lite_ev e = {.kind = EV_CROWN};
+
+	e.temp_c10 = (int16_t)(steps > 100 ? 100 : steps < -100 ? -100 : steps);
+	post_ev(&e);
+}
+
 void lite_wake_button(void)
 {
 	struct lite_ev e = {.kind = EV_WAKE_BTN};
@@ -1849,6 +1894,7 @@ void lite_games(const struct w1_asset *a, int n)
 void lite_touch(const struct w1_touch_event *ev)
 {
 	k_msgq_put(&touches, ev, K_NO_WAIT);
+	k_sem_give(&kick);
 }
 
 /* ---- shell: "ui ..." for live testing and control over USB ---- */

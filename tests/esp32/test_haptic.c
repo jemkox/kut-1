@@ -146,9 +146,9 @@ int main(void)
 
 	/* start-up: calibrated with the LRA's numbers, library 6, standby */
 	fresh(true, true);
-	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0825) == 0);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == 0);
 	CHECK(M.cal_runs == 1 && M.misuse == 0);
-	CHECK(M.r[0x16] == 47 && M.r[0x17] == 65 && M.r[0x1B] == (0x80 | 16));
+	CHECK(M.r[0x16] == 27 && M.r[0x17] == 39 && M.r[0x1B] == (0x80 | 14));
 	CHECK((M.r[0x1A] & 0x80) && M.r[0x03] == 6 && (M.r[0x01] & 0x40));
 	CHECK(h.cal_comp == 0x0D && h.cal_bemf == 0x93 && h.bemf_gain == 2);
 	CHECK(M.now >= 600 && M.now < 700);
@@ -156,19 +156,19 @@ int main(void)
 
 	/* no chip, another chip, no motor */
 	fresh(false, true);
-	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0825) == -EIO);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == -EIO);
 	CHECK(w1_haptic_play(&h, 1, 0) == -EIO);
 	fresh(true, true);
 	M.wrong_id = true;
 	reset_regs();
-	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0825) == -EIO);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == -EIO);
 	fresh(true, false);
-	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0825) == -EAGAIN);
+	CHECK(w1_haptic_init(&h, &ops, &w1_haptic_lra0625) == -EAGAIN);
 	CHECK(M.r[0x01] & 0x40);
 
 	/* one effect: played once, then standby again */
 	fresh(true, true);
-	w1_haptic_init(&h, &ops, &w1_haptic_lra0825);
+	w1_haptic_init(&h, &ops, &w1_haptic_lra0625);
 	CHECK(w1_haptic_play(&h, W1_FX_DOUBLE_CLICK, 0) == 0);
 	CHECK(M.r[0x04] == W1_FX_DOUBLE_CLICK && M.r[0x05] == 0);
 	CHECK(w1_haptic_busy(&h));

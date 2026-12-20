@@ -22,18 +22,30 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/i2c.h>
+#ifdef CONFIG_W1_WATCHDOG
+#include <zephyr/drivers/watchdog.h>
+#endif
 #include <zephyr/logging/log.h>
 #include <zephyr/shell/shell.h>
+#include <zephyr/sys/base64.h>
+#ifdef CONFIG_BOOTLOADER_MCUBOOT
+#include <zephyr/dfu/mcuboot.h>
+#endif
 #include <zephyr/multi_heap/shared_multi_heap.h>
 
 #include "hal.h"
 #include "phone.h"
 #include "lite.h"
 #include "haptics.h"
+#include "charger.h"
+#include "crown.h"
+#include "sleep.h"
 #include "w1_esp.h"
 #include "w1_touch.h"
 #include "w1_haptic.h"
 #include "w1_console.h"
+#include "w1_imgw.h"
+#include "w1_assets.h"
 #ifdef CONFIG_W1_DEVKIT_GAME
 #include "devkit_game.h"
 #endif
@@ -47,11 +59,58 @@ static const struct i2c_dt_spec touch_i2c = I2C_DT_SPEC_GET(DT_PHANDLE(FPGA, tou
 /* no touch-int-gpios: the board leaves the chip's INT unconnected (the Waveshare
  * board), so it is polled */
 static const struct gpio_dt_spec touch_int = GPIO_DT_SPEC_GET_OR(FPGA, touch_int_gpios, {0});
-#if defined(CONFIG_W1_LITE) && !defined(CONFIG_W1_FPGA)
-static const struct device *const btn_gpio0 = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+/* the side button: the board's button-gpios (KUT-1: the case's button on the
+ * expander), else GPIO0 on a board without the FPGA (the Waveshare's boot
+ * button) */
+#if defined(CONFIG_W1_LITE) && \
+	(DT_NODE_HAS_PROP(FPGA, button_gpios) || !defined(CONFIG_W1_FPGA))
+#define W1_SIDE_BUTTON 1
+#if DT_NODE_HAS_PROP(FPGA, button_gpios)
+static const struct gpio_dt_spec side_btn = GPIO_DT_SPEC_GET(FPGA, button_gpios);
+#else
+static const struct gpio_dt_spec side_btn = {
+	.port = DEVICE_DT_GET(DT_NODELABEL(gpio0)), .pin = 0,
+	.dt_flags = GPIO_ACTIVE_LOW | GPIO_PULL_UP,
+};
+#endif
 static bool btn_prev;
 static int64_t btn_t0;
 #endif
+
+/* GPIO interrupts end the idle wait (hal_wake()): touch INT on its own pin,
+ * the side button on the expander, whose INT is EXP_INT_N (IO5) */
+static struct gpio_callback touch_cb, btn_cb;
+static bool irq_wake;
+
+static void irq_isr(const struct device *port, struct gpio_callback *cb, uint32_t pins)
+{
+	ARG_UNUSED(port);
+	ARG_UNUSED(cb);
+	ARG_UNUSED(pins);
+	hal_wake();
+}
+
+static void irq_setup(void)
+{
+	if (touch_int.port && gpio_is_ready_dt(&touch_int) &&
+	    gpio_pin_interrupt_configure_dt(&touch_int, GPIO_INT_EDGE_TO_ACTIVE) == 0) {
+		gpio_init_callback(&touch_cb, irq_isr, BIT(touch_int.pin));
+		gpio_add_callback(touch_int.port, &touch_cb);
+		irq_wake = true;
+		w1_sleep_wake_pin(touch_int.pin);
+	}
+#ifdef W1_SIDE_BUTTON
+	if (DT_NODE_HAS_PROP(FPGA, button_gpios) && gpio_is_ready_dt(&side_btn) &&
+	    gpio_pin_interrupt_configure_dt(&side_btn, GPIO_INT_EDGE_BOTH) == 0) {
+		gpio_init_callback(&btn_cb, irq_isr, BIT(side_btn.pin));
+		gpio_add_callback(side_btn.port, &btn_cb);
+#if DT_NODE_EXISTS(DT_NODELABEL(w1_exp)) && DT_NODE_HAS_PROP(DT_NODELABEL(w1_exp), interrupt_gpios)
+		w1_sleep_wake_pin(DT_GPIO_PIN(DT_NODELABEL(w1_exp), interrupt_gpios));
+		irq_wake = true;
+#endif
+	}
+#endif
+}
 
 static struct w1_esp esp;
 static struct w1_touch touch;
@@ -185,6 +244,137 @@ static int cmd_games(const struct shell *sh, size_t argc, char **argv)
 
 SHELL_CMD_REGISTER(games, NULL, "the games in the assets index", cmd_games);
 
+/* ---- shell: write an image into the NAND (STATUS B17) ----
+ * A new board's NAND is blank. tools/w1_flash.py, over the bring-up pads:
+ *   img begin <part> <size> <crc32>   part: golden bit_a bit_b fw_a fw_b assets,
+ *                                     or a block-aligned byte offset (4 MB)
+ *   img data <base64>                 up to 512 bytes a line
+ *   img end                           the last page, read back, CRC check
+ *   img abort
+ * Each answers "img ok ..." or "img err <why>". Only while the FPGA is off;
+ * the NAND's rail is up from begin to end. Written 2026-12-17: the writer
+ * (w1esp/w1_imgw.c) is tested on the PC, this shell part is not built yet. */
+static struct w1_imgw imgw;
+static atomic_t img_busy;
+
+static const struct {
+	const char *name;
+	uint32_t off, size;
+} img_parts[] = {
+	{"golden", W1_PART_BIT_GOLDEN, W1_PART_SIZE}, {"bit_a", W1_PART_BIT_A, W1_PART_SIZE},
+	{"bit_b", W1_PART_BIT_B, W1_PART_SIZE},       {"fw_a", W1_PART_FW_A, W1_PART_SIZE},
+	{"fw_b", W1_PART_FW_B, W1_PART_SIZE},
+	{"assets", W1_PART_ASSETS, 0x40000000u - W1_PART_ASSETS},
+};
+
+static void img_stop(void)
+{
+	if (atomic_cas(&img_busy, 1, 0)) {
+		hal.fpga_power(hal.ctx, false);
+		w1_sleep_hold(W1_AWAKE_IMAGE, false);
+	}
+}
+
+static int img_result(const struct shell *sh, int r)
+{
+	if (r != 0) {
+		shell_print(sh, "img err %s", imgw.err ? imgw.err : "?");
+		img_stop();
+		return 0;
+	}
+	shell_print(sh, "img ok %u", imgw.got);
+	return 0;
+}
+
+static int cmd_img_begin(const struct shell *sh, size_t argc, char **argv)
+{
+	uint32_t off = 0, size = W1_PART_SIZE;
+	bool found = false;
+
+	ARG_UNUSED(argc);
+	for (size_t i = 0; i < ARRAY_SIZE(img_parts); i++) {
+		if (strcmp(argv[1], img_parts[i].name) == 0) {
+			off = img_parts[i].off;
+			size = img_parts[i].size;
+			found = true;
+		}
+	}
+	if (!found) {
+		char *end;
+
+		off = strtoul(argv[1], &end, 0);
+		if (*end || off < W1_PART_BIT_GOLDEN) {
+			shell_print(sh, "img err unknown partition %s", argv[1]);
+			return 0;
+		}
+	}
+	if (esp.st != W1_OFF || w1_esp_in_game(&esp) || atomic_get(&play_req)) {
+		shell_print(sh, "img err the FPGA is on: turn it off first");
+		return 0;
+	}
+	img_stop();
+	atomic_set(&img_busy, 1);
+	w1_sleep_hold(W1_AWAKE_IMAGE, true);
+	hal.fpga_power(hal.ctx, true);          /* the NAND's rail; the FPGA stays unconfigured */
+	k_msleep(esp.t.rails_ms);
+	return img_result(sh, w1_imgw_begin(&imgw, &hal, off, size, strtoul(argv[2], NULL, 0),
+					    strtoul(argv[3], NULL, 16)));
+}
+
+static int cmd_img_data(const struct shell *sh, size_t argc, char **argv)
+{
+	static uint8_t buf[640];
+	size_t n;
+
+	ARG_UNUSED(argc);
+	if (!atomic_get(&img_busy)) {
+		shell_print(sh, "img err no image begun");
+		return 0;
+	}
+	if (base64_decode(buf, sizeof(buf), &n, (const uint8_t *)argv[1], strlen(argv[1])) != 0) {
+		shell_print(sh, "img err bad base64");
+		img_stop();
+		return 0;
+	}
+	return img_result(sh, w1_imgw_write(&imgw, buf, (uint32_t)n));
+}
+
+static int cmd_img_end(const struct shell *sh, size_t argc, char **argv)
+{
+	int r;
+
+	ARG_UNUSED(argc);
+	ARG_UNUSED(argv);
+	if (!atomic_get(&img_busy)) {
+		shell_print(sh, "img err no image begun");
+		return 0;
+	}
+	r = w1_imgw_end(&imgw);
+	if (r == 0) {
+		shell_print(sh, "img ok %u bytes, crc %08x, read back", imgw.size, imgw.crc);
+		img_stop();
+		return 0;
+	}
+	return img_result(sh, r);
+}
+
+static int cmd_img_abort(const struct shell *sh, size_t argc, char **argv)
+{
+	ARG_UNUSED(argc);
+	ARG_UNUSED(argv);
+	img_stop();
+	shell_print(sh, "img ok aborted");
+	return 0;
+}
+
+SHELL_STATIC_SUBCMD_SET_CREATE(img_cmds,
+	SHELL_CMD_ARG(begin, NULL, "<part> <size> <crc32 hex>", cmd_img_begin, 4, 0),
+	SHELL_CMD_ARG(data, NULL, "<base64, up to 512 bytes>", cmd_img_data, 2, 0),
+	SHELL_CMD_ARG(end, NULL, "finish, read back, check", cmd_img_end, 1, 0),
+	SHELL_CMD_ARG(abort, NULL, "stop, rail off", cmd_img_abort, 1, 0),
+	SHELL_SUBCMD_SET_END);
+SHELL_CMD_REGISTER(img, &img_cmds, "write an image into the NAND (tools/w1_flash.py)", NULL);
+
 /* ---- shell: one more command ---- */
 
 static atomic_t art_req;
@@ -225,6 +415,40 @@ static void art_on_face(void)
 	haptics_play(W1_FX_DOUBLE_CLICK, 0);
 }
 
+#ifdef CONFIG_W1_WATCHDOG
+/* B18: a hung image must reset so MCUboot can swap the old one back */
+static const struct device *const wdt = DEVICE_DT_GET(DT_ALIAS(watchdog0));
+static int wdt_chan = -1;
+
+static void wdt_start(void)
+{
+	struct wdt_timeout_cfg cfg = {
+		.window.max = CONFIG_W1_WATCHDOG_MS,
+		.flags = WDT_FLAG_RESET_SOC,
+	};
+
+	if (!device_is_ready(wdt)) {
+		LOG_ERR("watchdog not ready");
+		return;
+	}
+	wdt_chan = wdt_install_timeout(wdt, &cfg);
+	if (wdt_chan < 0 || wdt_setup(wdt, WDT_OPT_PAUSE_HALTED_BY_DBG) != 0) {
+		LOG_ERR("watchdog setup failed (%d)", wdt_chan);
+		wdt_chan = -1;
+	}
+}
+
+static inline void wdt_kick(void)
+{
+	if (wdt_chan >= 0) {
+		wdt_feed(wdt, wdt_chan);
+	}
+}
+#else
+static inline void wdt_start(void) {}
+static inline void wdt_kick(void) {}
+#endif
+
 /* ---- the FPGA thread (main) ---- */
 
 int main(void)
@@ -238,11 +462,12 @@ int main(void)
 	if (touch_int.port) {
 		gpio_pin_configure_dt(&touch_int, GPIO_INPUT);
 	}
-#if defined(CONFIG_W1_LITE) && !defined(CONFIG_W1_FPGA)
-	if (device_is_ready(btn_gpio0)) {
-		gpio_pin_configure(btn_gpio0, 0, GPIO_INPUT | GPIO_PULL_UP);
+#ifdef W1_SIDE_BUTTON
+	if (gpio_is_ready_dt(&side_btn)) {
+		gpio_pin_configure_dt(&side_btn, GPIO_INPUT);
 	}
 #endif
+	irq_setup();
 	hal_load_slots(&slots);
 	w1_esp_init(&esp, &hal, &slots, ESP_FW_VERSION);
 	{
@@ -257,11 +482,25 @@ int main(void)
 	LOG_INF("slots: active %u, attempts %u/%u, bad %u/%u", slots.active, slots.attempts[0],
 		slots.attempts[1], slots.bad[0], slots.bad[1]);
 
+	charger_init();
+	crown_init();
 	haptics_init();
 	lite_start(play_from_face);
 	if (phone_init(&esp) != 0) {
 		LOG_ERR("no Bluetooth: the phone cannot reach the watch");
 	}
+#ifdef CONFIG_BOOTLOADER_MCUBOOT
+	/* B18 (esp32/ota.conf): a new image stays a test image until Bluetooth is
+	 * up; one that cannot reach the phone is never confirmed, and MCUboot
+	 * puts the old one back at the next reset */
+	else if (!boot_is_img_confirmed()) {
+		if (boot_write_img_confirmed() == 0) {
+			LOG_INF("new firmware confirmed (Bluetooth is up)");
+		} else {
+			LOG_ERR("could not confirm the new firmware");
+		}
+	}
+#endif
 	if (!IS_ENABLED(CONFIG_W1_FPGA)) {
 #ifdef CONFIG_W1_DEVKIT_GAME
 		static struct w1_asset dk[DEVKIT_SLOTS];
@@ -279,16 +518,25 @@ int main(void)
 	} else if (!w1_esp_power_on(&esp, W1_PWR_USER)) {
 		LOG_ERR("no image would configure; the FPGA stays off");
 	}
+	wdt_start();
 	for (;;) {
 		uint8_t b[128];
-		int n = hal_uart_read(b, sizeof(b), 2);
+		/* with the screen and the FPGA off: wake on the touch and expander
+		 * interrupts (irq_setup), else poll every 50 ms; the slow loop
+		 * (phone, haptics, charger) runs at least every 250 ms; light-sleep
+		 * in between (src/sleep.c) */
+		int n = hal_uart_read(b, sizeof(b), w1_sleep_idle() ? (irq_wake ? 250 : 50) : 2);
 
 		if (n > 0) {
 			w1_esp_rx(&esp, b, (size_t)n);
 		}
+		wdt_kick();
 		w1_esp_poll(&esp);
 		phone_poll();
 		haptics_poll();
+		charger_poll();
+		/* the crown: its turns go to the face while the FPGA is off */
+		crown_poll(w1_sleep_idle(), esp.st == W1_OFF);
 		if (atomic_cas(&art_req, 1, 0)) {
 			art_on_face();
 		}
@@ -302,22 +550,27 @@ int main(void)
 			devkit_game_start((uint32_t)atomic_get(&play_asset));
 		}
 #endif
-		if (atomic_cas(&play_req, 1, 0) &&
+		if (!atomic_get(&img_busy) && atomic_cas(&play_req, 1, 0) &&
 		    w1_esp_play(&esp, (uint32_t)atomic_get(&play_asset), BACK_HOME) != 0) {
 			LOG_WRN("a game is already starting or running");
 		}
+		w1_sleep_hold(W1_AWAKE_FPGA, esp.st != W1_OFF
+#ifdef CONFIG_W1_DEVKIT_GAME
+			      || devkit_game_running()
+#endif
+			      );
 		/* touch: the FPGA's while it runs, the ESP32's face while it is off */
 		if ((esp.st == W1_RUN || (esp.st == W1_OFF && IS_ENABLED(CONFIG_W1_LITE))) &&
 		    device_is_ready(touch_i2c.bus)) {
 			touch_poll();
 		}
-#if defined(CONFIG_W1_LITE) && !defined(CONFIG_W1_FPGA)
-		if (device_is_ready(btn_gpio0)
+#ifdef W1_SIDE_BUTTON
+		if (gpio_is_ready_dt(&side_btn)
 #ifdef CONFIG_W1_DEVKIT_GAME
 		    && !devkit_game_running()
 #endif
 		    ) {
-			bool down = gpio_pin_get(btn_gpio0, 0) == 0;
+			bool down = gpio_pin_get_dt(&side_btn) == 1;
 			int64_t now = k_uptime_get();
 
 			if (down && !btn_prev && now - btn_t0 > 200) {

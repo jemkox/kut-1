@@ -31,6 +31,8 @@ void lite_weather(int16_t temp_c10, uint8_t hum, uint16_t code, const char *txt,
 void lite_music(uint8_t state, const char *artist, const char *track);
 void lite_find_watch(bool on);
 void lite_wake_button(void);
+/* the crown turned: steps detents (+ forward); 0 = only woke the watch */
+void lite_crown(int steps);
 void lite_phone(bool connected);
 #else
 static inline void lite_start(void (*play_game)(uint32_t asset_id)) { (void)play_game; }
@@ -62,6 +64,7 @@ static inline void lite_music(uint8_t state, const char *artist, const char *tra
 }
 static inline void lite_find_watch(bool on) { (void)on; }
 static inline void lite_wake_button(void) {}
+static inline void lite_crown(int steps) { (void)steps; }
 static inline void lite_phone(bool connected) { (void)connected; }
 #endif
 

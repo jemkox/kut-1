@@ -1,25 +1,29 @@
-# Watch 1 main board: schematic and PCB setup
+# KUT-1 (Watch 1) boards: schematic and PCB setup
 
-Status (2026-12-06, after the pre-fab audit's fixes):
-- **Schematic:** complete. ERC: 0 errors, and 3 warnings that are
-  deliberate (pins tied to ground: the compass's SDO, the skin
-  temperature sensor's GPIO1, the amplifier's pad).
-- **Every fitted part has a maker's part number** (MPN and Manufacturer
-  fields); test pads, wire pads and the flex's tail are left out of the
-  BOM and the placement file.
-- **Both boards are completely routed.** Main board: 0 DRC violations at
-  KiCad's default severities, 0 unconnected, 0 schematic mismatches. Back
-  flex: the same, apart from two notices that the microphones' footprints
-  differ from KiCad's library (their outlines moved off the silkscreen).
-- **The order files** are in `fab/` and `backflex/fab/` (`gen/fab.py`).
-  See Ordering.
+**Current boards (frozen 2026-12-18; open items in `docs/watch1/STATUS.md`):**
+- **Main board P127:** `kut1/dfm/P127/` (8 layers, Ø39 × 0.8 mm,
+  hole-free, clamped by the A10 case). Gerbers `KUT1_P127_JLCPCB.zip`,
+  BOM/CPL in `order/` (made by `kut1/dfm/p127_order.py`; U603, the crown
+  sensor, fitted since 2026-12-19). Checks: `tools/kut1_docs/check_design.py`,
+  datasheet `docs/kut1/BOARD_DATASHEET.md`.
+- **Back flex for A10:** `kut1/flex/` (order files still to make).
+- **Case A10:** `cnc/a10/` (`build.sh`, `verify.py`), drawings in
+  `drawings/case/` and `drawings/pcb/`.
+
+**History note:** from "The PCB file" down, most of this page describes the
+first board, `watch1.kicad_pcb` (6 layers, screw holes, made for the
+Zeblaze GTR 3 Pro donor shell), its generator pipeline (`gen/`) and its
+order files in `fab/` and `backflex/fab/`. **Do not order from `fab/`:**
+it does not fit A10 and fails JLCPCB's via rule. P127 grew out of it
+(`kut1/`), and the art, sheets and parts reasoning below still apply.
 
 **Name: KUT-1.** Kut is the holy blessing Tengri grants in old Turkic
 belief. The boards carry Turkic mythology wherever there is room
 (`gen/art.py`, drawn as outlines so the Gerbers don't need the font):
-- **Back flex, tail:** the logo (`backflex/kut1_logo.png`): KUT-1, "kut"
-  in Göktürk runes (q-u-t, right to left) and **Bozkurt's head**, the grey
-  wolf of the Asena and Ergenekon legends.
+- **Back flex, tail:** the logo: KUT-1, "kut" in Göktürk runes (q-u-t,
+  right to left) and **Bozkurt howling**, the grey wolf of the Asena and
+  Ergenekon legends (since 2026-12-09 the same traced wolf as the main
+  board's; the hand-typed 14-point head printed as a blob).
 - **Back flex, skin side**, seen through the caseback window: **Bozkurt
   howling** at the sky on the tail's root; **Umay**, the mother goddess
   who guards life, beside the heart-rate sensor; **teŋri** between the
@@ -32,8 +36,7 @@ belief. The boards carry Turkic mythology wherever there is room
   **teŋri**, and Bozkurt howling.
 - **Main board, battery side:** the **world tree** (Ulu Kayın, Bayterek),
   roots in the earth and crown in the sky, with the sun and the moon (Kün
-  and Ay) in its branches, inside the antenna's keep-out (silkscreen is
-  ink, not copper); along the rim **teŋri**, **böri** (the wolf) and
+  and Ay) in its branches (silkscreen is ink, not copper); along the rim **teŋri**, **böri** (the wolf) and
   **Ötüken**.
 - **The watch's start-up screen** (`tools/make_kut_logo.py`), the whole
   round panel for 2 s, in runes only: Bozkurt howling in the Göktürk
@@ -51,6 +54,9 @@ and thickens every stroke to the 0.15 mm silkscreen minimum.
 
 **What to buy:** `SHOPPING.md` (the parts pass, prices, links).
 
+**Where it stands, what is open, what comes next:**
+`docs/watch1/STATUS.md`.
+
 Open `watch1.kicad_pro` in KiCad 9. **Don't edit the sheets by hand:** they
 are written by `gen/gen_watch1.py` and every run rewrites them. Change the
 description there and run:
@@ -63,12 +69,16 @@ python3 hw/watch1/gen/place.py           # the first floor plan on it
 python3 hw/watch1/gen/flex.py            # backflex/backflex.kicad_pcb (the back flex)
 python3 hw/watch1/gen/route.py hw/watch1/backflex/backflex.kicad_pcb   # route the flex
 python3 hw/watch1/gen/planes.py          # main board: planes and BGA fan-out
+python3 hw/watch1/gen/rf.py              # the antenna's feed, by hand on the outer layers
 python3 hw/watch1/gen/route.py hw/watch1/watch1.kicad_pcb 20           # route the main board
 python3 hw/watch1/gen/fix.py             # the last connections: straight and L-shaped tries
 python3 hw/watch1/gen/maze.py            # then a grid router over the signal layers
+python3 hw/watch1/gen/cleanup.py         # the stubs and vias the routers left dangling
+python3 hw/watch1/gen/padvias.py         # vias out of pads narrower than the via (J501, U606)
 python3 hw/watch1/gen/finish.py          # screw holes, In3 pours, stackup and thickness
 python3 hw/watch1/gen/art.py             # the Turkic art on both boards
 python3 hw/watch1/gen/fab.py             # the order files: fab/ and backflex/fab/
+python3 hw/watch1/gen/drawings.py        # OLD drawing set (6-layer, donor shell): drawings/KUT-1_drawings.pdf; not P127/A10
 kicad-cli sch erc hw/watch1/watch1.kicad_sch
 kicad-cli pcb drc --schematic-parity hw/watch1/watch1.kicad_pcb
 ```
@@ -94,12 +104,12 @@ by hand.
 
 | Sheet | What is on it |
 |---|---|
-| Power | BQ25120A charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV74112P (1V2_SW); battery, charging pins, side button |
+| Power | BQ25180 charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV74112P (1V2_SW); battery, charging pins, side button |
 | ESP32 | ESP32-S3-PICO-1-N8R8, 32 kHz crystal, antenna match, test pads, the 33 Ω resistors at its SPI2 drivers |
 | FPGA | GW5A-LV25MG121 in six units (banks 0/1, 2/3, configuration, 6/7, power, MIPI), decoupling, configuration pull-ups, 25 MHz oscillator |
-| Memory | APS512XXN PSRAM (1.8 V), XT26G08D NAND (3.3 V) |
-| Display | the AMOLED's 31-pin FPC, SN74CBTLV3245A bus switch, its 74LVC1G04 enable |
-| Sensors | TCA6416A expander, LSM6DSO, TMAG5273, BMM150 (not fitted), DRV2605L and LRA, MAX98357A and speaker, the back flex's socket |
+| Memory | APS512XXN PSRAM (1.8 V), W25N04KV NAND (3.3 V) |
+| Display | the AMOLED's 31-pin FPC, SN74CB3Q3245 bus switch, its 74LVC1G04 enable |
+| Sensors | TCA6416A expander, LSM6DSV16X, TMAG5273, BMM150 (fitted since 2026-12-07, at 1 o'clock), DRV2605L and LRA, MAX98357A and speaker, the back flex's socket |
 | Back flex | MAXM86161A, MAX30208, the two ICS-43434 and the flex's tail (a separate board) |
 
 ## Sources
@@ -115,20 +125,23 @@ by hand.
   (rev 1.26 assigns three expander pins).
 - The display connector: the Tailor Pixels TOH143XRT-01CG2 datasheet's
   "Module Interface" table.
-- Pin numbers come from the makers' datasheets for the BQ25120A,
-  TPS63900, TPS6284x, TPS22916, TLV741P, TCA6416A, SN74CBTLV3245A,
-  LSM6DSO, TMAG5273, MAX17048, XT26G08D, MAXM86161A and MAX30208. KiCad's library supplies the DRV2605L, MAX98357A,
+- Pin numbers come from the makers' datasheets for the BQ25180,
+  TPS63900, TPS6284x, TPS22916, TLV741P, TCA6416A, SN74CB3Q3245,
+  LSM6DSV16X, TMAG5273, MAX17048, W25N04KV, MAXM86161A and MAX30208. KiCad's library supplies the DRV2605L, MAX98357A,
   ICS-43434, 74LVC1G04, BMM150 and the passives.
 
 ## The PCB file
 
-- **Outline:** a Ø36 mm round board (PARTS_CHECK.md: stacked over the
-  Ø35 cell inside the Zeblaze case).
+- **Outline:** a Ø39 mm round board (2026-12-07). The case is Ø40 where
+  the board sits, and its 7 o'clock screw is 18.3 mm from the centre. Was
+  Ø36, stacked over a Ø35 cell the re-measured case cannot hold.
 - **Layers and rules:** 6 copper layers (F.Cu, In1 GND, In2 signals,
-  In3 power, In4 GND, B.Cu), 75 µm tracks and clearance, 0.2
-  / 0.1 mm microvias and 0.3 / 0.15 mm vias. These are the HDI rules
-  PCB_PLAN.md asks for (1+4+1, via-in-pad under the BGA). Confirm the
-  numbers with the fab's HDI quote.
+  In3 power, In4 GND, B.Cu). Originally started with `PCB_PLAN.md`'s
+  1+4+1 HDI draft rules (75 µm tracks, 0.2/0.1 mm microvias), then
+  switched to **standard 6-layer rules** (0.09 mm tracks and clearance,
+  **0.15 / 0.25 mm through-hole vias**, **0 microvias**, POFV
+  resin-plugged & capped via-in-pad). See [Routing](#routing) below; do
+  **not** request HDI 1+4+1 when ordering.
 - **Parts:** staged right of the board, one column per sheet.
 - **DRC with schematic parity:** what remains is expected:
   - 493 unconnected pads (nothing is routed);
@@ -160,8 +173,8 @@ Zeblaze, taken against a caliper (2026-12-05):
 
 | Side | What is there | Courtyards |
 |---|---|---|
-| Display (top) | FPGA in the middle left, PSRAM above it by its banks 6/7, ESP32 right, chip antenna at the 12–1 o'clock edge, NAND lower right, the panel's tail connector at 6 o'clock, the display bus switch by bank 1 | 448 mm² (44 %) |
-| Battery (bottom) | the back flex's socket at 12 o'clock, the regulators under the FPGA, charger, fuel gauge and buck-boost by the charging pins, the battery's pads, the button's pads at 3 o'clock, expander, IMU and hall sensor, the amplifier and speaker pads at 9 o'clock, haptic driver and LRA pads, the test pads | 505 mm² (50 %) |
+| Display (top) | FPGA in the middle left, PSRAM above it by its banks 6/7, ESP32 right, NAND lower right, the panel's tail connector at 6 o'clock, the display bus switch by bank 1; since 2026-12-07 also the regulators, the buck-boost, the fuel gauge, the IMU and the haptic driver | 674 mm² (56 %) |
+| Battery (bottom) | the cell (18 × 24 mm kept, turned 10°, centre (2.25, −3.5): where a 23.4 × 17.5 mm card lay flat in the real case, beside the coin motor pocket) takes the middle: only flat test pads sit under it. Around it: the back flex's socket at 6 o'clock in front of the charging pins, the charging pins' pads, the battery's three pads (with its NTC), the button switch's pads and the LRA's pads at 3 o'clock (the 6 mm LRA is glued to the floor below the button), the expander, the amplifier and speaker pads at 9 o'clock, the hall sensor (not fitted) | 533 mm² (45 %) |
 
 Each passive sits as close as it fits to the IC it serves: one sharing a
 signal net, or one on its rail on the same sheet. This is a starting point
@@ -175,9 +188,14 @@ under the BGA's power balls.
   - The flex's parts are U701 (MAXM86161A), U702 (MAX30208), U703 and
     U704 (ICS-43434), their capacitors, and J701, its tail.
   - They are marked "not on board", so the main PCB leaves them out.
-  - The tail plugs into **J603**, an Amphenol F32Q (12 contacts at
-    0.5 mm, ≈1 mm tall). J603 sits at the main board's 12 o'clock edge, on
-    the battery side, and the tail runs past the battery's edge.
+  - The tail plugs into **J603**, a Hirose FH34SRJ-12S-0.5SH(50) (12
+    contacts at 0.5 mm, 1.0 mm tall, dual-contact back-flip; since
+    2026-12-08, at (0.0, 12.1): the 2.0 mm Amphenol F32Q before it hit the
+    charging pins' tips). It takes a 0.30 mm thick tail. J603 sits at 6 o'clock on the
+    battery side: the tail rises from the floor between the cell and the
+    charging pins' block. (It was at 12 o'clock, where the cell now
+    reaches.) The flex's tail runs there too: along the floor under the
+    cell, 5.5 mm up, and 3 mm into J603.
   - Pinout:
 
     | Contact | Signal |
@@ -195,17 +213,26 @@ under the BGA's power balls.
     root of its own project, so the flex checks against it. Both checks
     are clean; only the routing (44 connections) is left.
     - **Outline:** a centre pad over the window, an arm to each
-      microphone, and the tail out at 12 o'clock. It is drawn from the
+      microphone, and the tail out towards 6 o'clock (2026-12-07; it was
+      at 12 o'clock). The outline stays inside the wall and around the
+      screw bosses and the coin motor's pocket. The 4 o'clock microphone
+      is turned 20° and sits with its port 0.5 mm in from the shell
+      port's centre, so that its pads clear the wall and the boss. It is drawn from the
       shell photo, so it is good to about ±1 mm until checked against the
       shell itself. Mic 2's arm runs tight to the wall.
     - **Board:** 2 layers, 0.12 mm thick.
     - **Window side:** the MAXM86161A over the sensor pocket, the MAX30208
       over the oval window, and their capacitors.
-    - **Battery side:** the two microphones over their ports, and the
-      tail's fingers.
+    - **Battery side:** the two microphones over their ports.
+    - **The tail's fingers** are on the window side (bottom layer): J603
+      has its contacts on the connector's top, which faces the floor
+      under the board, and the tail's two folds bring the bottom face to
+      them, contact 1 under J603's pad 1 (2026-12-07 audit; they had been
+      on the top layer, facing the board, and mirrored).
     - `backflex/flex_on_shell.png` shows it laid on the photo.
     - Still to settle with the flex maker: the bend line, and the tail's
-      stiffener to the thickness the F32Q takes.
+      stiffener: the tail must be 0.30 ± 0.03 mm at the fingers for the
+      FH34SRJ (2026-12-09; it said 0.30 mm of stiffener, 0.42 mm in all).
 - **The microphones (fixed 2026-12-05).** The ICS-43434 hears through
   its underside. On the main board's battery side that port would face
   the board, with the battery in the way.
@@ -218,9 +245,20 @@ under the BGA's power balls.
     2026-12-05).
   - The I2S lines now run 20–30 mm over the flex at ≈3 MHz, which is
     fine. `I2S_DIN`'s 100 kΩ pull-down stays on the main board.
-- **The antenna sits inside a steel case.** It is at the 12 o'clock edge,
-  under the display's glass, the only opening. Its position is still to
-  be simulated (D-18).
+- **The antenna is the donor's own (2026-12-07).** The Zeblaze's 2.4 GHz
+  antenna is a black FPC (Shenzhen Panlong 3.30.S61.001, 15.85 × 8.81 mm,
+  −0.48 dBi, 25–34 % efficient, from its FCC filing 2BCLF-ZEBLAZE218)
+  glued to the back case between the 4 o'clock microphone and the
+  charging magnets. The donor's board fed it with a gold spring pin on its
+  pad. KUT-1 does the same: the chip antenna is gone, and AE201 is a
+  2 × 2 mm pad on the battery side at (10.35, 14.4), over the antenna's
+  pad at (10.65, 14.82), with a spring contact soldered to it. The feed
+  runs from the ESP32 as a 0.11 mm track (net class RF, ≈50 Ω on an
+  outer layer). `gen/rf.py` routes it before the autorouter: a short stub
+  on the top, one via by L201, and ≈25 mm on the bottom over In4's
+  ground, so it stays a microstrip all the way. The board's ground sits ≈5 mm above the antenna and
+  the cell's edge 1–2 mm from it, so the match must be tuned with a VNA
+  (a NanoVNA does) on the first board.
 
 ## Routing
 
@@ -238,9 +276,16 @@ and imports the result back.
 - Freerouting ignores KiCad's board-edge rule, so a 0.2 mm keep-out band
   inside the outline keeps copper off the edge.
 - Vias are JLCPCB's regular flex via, 0.15 / 0.35 mm.
-- The MAX30208's four centre pads are boxed in by its side pads. Their
-  signal pads get vias in the pad (filled and capped), and the ground
-  pad is reached around them.
+- **No vias in pads but two:** JLCPCB's free filled vias (POFV) are for
+  rigid 6+ layer boards, not a 2-layer flex, so `flex.py` puts via
+  keep-outs over J701's gold fingers, both microphones, the MAXM86161A
+  (U701) and every capacitor. Only the MAX30208's (U702) two centre
+  signal pads, boxed in by its side pads, keep a via each: tell the flex
+  maker, or solder that part by hand with care.
+- Inner corners are rounded (R 0.8 mm) so the polyimide doesn't tear.
+- **The 4 o'clock microphone** (U704) is turned 160° so its sound hole
+  sits on the shell port (2026-12-09; it was 1.5 mm off); the flex is cut
+  at r 1.8 mm round that screw boss (the case model's boss is r 1.7).
 
 **The main board: completely routed** (2026-12-06, redone after the
 pre-fab audit) under JLCPCB's standard 6-layer rules.
@@ -300,49 +345,30 @@ vias under the ESP32's centre pad, all through vias.
 | Part | Choice | Why |
 |---|---|---|
 | Display connector | OCN OK-F302-31115 (0.3 mm FPC, 1.0 mm high, front flip, bottom contacts) | The TOH143XRT drawing names it for the panel's tail. Footprint from its drawing (`watch1.pretty`) |
-| 32 kHz crystal | Epson FC-12M, CL 7 pF, 2012 size; 10 pF each side | ≈1.5 pF stray |
-| 25 MHz oscillator | 2016 CMOS (SiT1602 class), 3.3 V | |
-| Antenna | Johanson 2450AT18A100 at 1 o'clock, pi match: series 0 Ω (0201), shunts not fitted | To tune with a VNA on the first board |
+| 32 kHz crystal | SJK 7RC32768F09UC, CL 9 pF, 2012 size, ESR 90 kΩ max; 15 pF each side | ≈1.5 pF stray. Was the Epson FC-12M 7 pF (10 pF each side): no FC-12M in stock at LCSC (2026-12-06) |
+| 25 MHz oscillator | SiTime SiT8008BC-73-33E-25.000000, 2016, 3.3 V, pin 1 output enable | The SiT1602 had none at LCSC (2026-12-06); same maker, size and pins |
+| Antenna | the case's own FPC antenna, fed by a spring contact on AE201 (battery side, 4–5 o'clock); pi match: series 0 Ω (0201), shunts not fitted | To tune with a VNA on the first board |
 | Inductors | 2016 size for the bucks and the charger, 2520 for the TPS63900 (DFE252012F) | |
 | Passives | 0201 (resistors, 100 nF, small caps), 0402 (1–10 µF), 0603 (22 µF and bulk) | |
 
 ## Ordering
 
-`python3 hw/watch1/gen/fab.py` writes, for each board, a Gerber zip
-(copper, mask, paste, silkscreen, outline, plated and unplated drills, the
-job file), a BOM with JLCPCB's columns plus the maker's part number, and a
-placement file (CPL) with the same parts. It stops if the BOM and the CPL
-list different parts.
+The fab settings, the parts LCSC lacks and what to check before paying
+are in `SHOPPING.md` ("Ordering the boards"), with everything else to buy.
 
-Main board settings at JLCPCB:
-- 6 layers, **0.8 mm**, the 6-layer impedance stackup closest to
-  `gen/stackup.py`'s (0.08 / 0.175 / 0.08 / 0.175 / 0.08 mm);
-- **via-in-pad, epoxy filled and capped (POFV)**, minimum via 0.15 /
-  0.25 mm;
-- ENIG, black mask, white silkscreen;
-- assembly on **both sides** (87 parts on top, 55 underneath).
+## Board notes
 
-Back flex: 2-layer flex, 0.12 mm, a stiffener on the tail sized so the
-tail is as thick as the F32Q socket takes, ENIG.
-
-Check before paying:
-1. **Rotations** in JLCPCB's placement preview, above all the BGAs
-   (U301, U401), the chip-scale parts (U101, U104), the ESP32 (U201), the
-   connectors (J501, J603) and the antenna.
-2. **Part numbers to confirm by hand:** the 25 MHz oscillator's SiTime
-   code (SiT1602BI-13-33E-25.000000: 2016, ±50 ppm, 3.3 V, output enable)
-   and the Epson FC-12M's full order code.
-3. **The display's FPC:** which end of the OK-F302-31115 holds contact 1,
-   checked against the panel's real tail (Not settled, 2).
-
-## Not settled
+What is still open, for the boards and everything else, is only in
+`docs/watch1/STATUS.md` ("Open items"). What follows is how the board's
+details were settled.
 
 1. **Pin numbers:** every part's are now checked.
    - The APS512XXN-OBR-BG's ball map comes from AP Memory's CAD model
      (SamacSys, downloaded 2026-12-05). The footprint here is generated to
      match: A1 empty, 0.37 mm pads. Its license forbids passing the model
      itself on.
-   - MAX17048 and XT26G08D: from their datasheets.
+   - MAX17048 and W25N04KV (the same pads as the XT26G08D before it): from
+     their datasheets.
    - MAXM86161A and MAX30208: from their datasheets and CAD models.
 2. **Footprints checked (2026-12-05):**
    - **ESP32-S3-PICO-1:** Espressif publishes no land pattern for it. Their
@@ -353,28 +379,26 @@ Check before paying:
    - **OK-F302-31115:** its drawing gives one row 16 contacts (C = 9.00 mm)
      and the other 15 (B = 8.40 mm). Only odd contacts in the 16 row put
      contacts 1 and 31 at both ends, which is how ours is laid out.
-     Which end holds contact 1 can only be told from a sample. If it is
+     Tailor Pixels' photos (2026-12-08) label pins 1 and 31 on the module
+     and the jumper; the sample confirms it (STATUS B6). If it is ever
      mirrored, the fix is the footprint's pad numbers, not the wiring.
-   - **The antenna:** KiCad's Johanson footprint has no keep-out, so
-     `place.py` adds two (2026-12-06 audit: the old one let tracks, pads
-     and parts in). From the chip to the board's edge and 1.5 mm around
-     it: on In1–In4 and the bottom, nothing at all; on the top, no pour
-     and no vias, only the antenna and its feed track. Placement keeps
-     every other part out of it on both sides.
+   - **The antenna's feed** (2026-12-07): a pad for a spring contact over
+     the case's FPC antenna; no keep-out on the board (the antenna is in
+     the case, ≈5 mm below it). The chip antenna and its keep-outs are
+     gone.
 3. **Placement:** the first floor plan is done (above).
    - **Depth (measured 2026-12-05):** the shallowest spot is 8 mm, at the
      edge where the old board sat. Our stack below the display needs
      5.6 mm (`PARTS_CHECK.md`), so it fits.
-   - **Screw holes (measured 2026-12-05):** two, 15 mm from the centre at
-     about 4 o'clock (by mic 2's port) and 7 o'clock (by the charging
-     pins). They take the case's own screws: flat head 1.8 mm, 3.5 mm long,
+   - **Screw holes:** two, at (13.3, 6.5) by mic 2's port and (−10.2,
+     15.0) by the charging pins (2026-12-08, from the 1:1 paper template
+     and the donor board: 25.0 mm centre to centre; first read from photos
+     on 2026-12-05). They take the case's own screws: flat head 1.8 mm,
      about M1.2 self-tapping. The board has 1.3 mm unplated holes there
      (H1, H2), with copper kept 0.2 mm clear and parts moved away.
-   - **The antenna** sits at 1 o'clock (9.7, −11.5): at 12 o'clock its
-     keep-out ran into the back flex's socket (J603). Its match is tuned
-     with a VNA on the first board.
-4. **The FPGA's draw** (the power meter): it confirms the TPS62841 for
-   1V0_SW.
-5. **VDD12M** with MIPI unused: the TLV74112P stays until Gowin says the
-   rail may be left off.
-6. **Power-up order** of the FPGA's rails (DS1103), if Gowin gives one.
+   - **The antenna's feed pad** sits at 4–5 o'clock (10.35, 14.4), over
+     the case's FPC antenna. Its match is tuned with a VNA on the first
+     board.
+4. **The FPGA's draw**, measured on the devkit (2026-12-07, `BATTERY.md`),
+   confirms the TPS62841 for 1V0_SW.
+5. VDD12M and the FPGA's power-up order: STATUS B9.

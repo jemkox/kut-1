@@ -52,7 +52,7 @@ int main(void)
 	int free0;
 
 	printk("NAND id %04x\n", w1_nand_id());
-	CHECK(w1_nand_id() == 0x0B37);
+	CHECK(w1_nand_id() == 0xEFAA);
 	CHECK(w1_nand_is_bad(130));
 	free0 = w1_save_free();
 	printk("save: %d blocks free\n", free0);

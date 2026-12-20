@@ -67,10 +67,10 @@ int main(int argc, char **argv)
 		for (int i = 0; i < 16000; i++) {
 			pcm[i] = (int16_t)((i * 37) % 20000 - 10000);
 		}
-		n = w1_voice_request(line, sizeof(line), "http://100.64.0.2:8090", "tok", "w1v1", pcm, 16000, NULL);
+		n = w1_voice_request(line, sizeof(line), "http://100.84.21.105:8090", "tok", "w1v1", pcm, 16000, NULL);
 		CHECK(n > 21000 && n < w1_voice_req_size(16000) && line[n - 1] == '\n' && strlen(line) == n);
 		{
-			const char *pre = "{\"t\":\"http\",\"id\":\"w1v1\",\"url\":\"http://100.64.0.2:8090/chat\"";
+			const char *pre = "{\"t\":\"http\",\"id\":\"w1v1\",\"url\":\"http://100.84.21.105:8090/chat\"";
 
 			CHECK(strncmp(line, pre, strlen(pre)) == 0);
 		}
@@ -78,7 +78,7 @@ int main(int argc, char **argv)
 			fputs(line, f);
 		}
 		CHECK(w1_voice_request(line, 1000, "http://x", "tok", "w1v2", pcm, 16000, NULL) == 0);   /* too small */
-		n = w1_voice_request(line, sizeof(line), "http://100.64.0.2:8090", "tok", "w1v3", NULL, 0,
+		n = w1_voice_request(line, sizeof(line), "http://100.84.21.105:8090", "tok", "w1v3", NULL, 0,
 				     "make me a game");
 		CHECK(n > 0 && strstr(line, "\\\"text\\\":\\\"make me a game\\\"") != NULL);
 		if (f) {

@@ -46,6 +46,11 @@ def run(seed):
                        + (['--sdc', a.sdc] if a.sdc else []),
                        stdout=f, stderr=subprocess.STDOUT)
     txt = open(log).read()
+    if 'Routing design failed' in txt:
+        # placed but not routed (nextpnr's router can stop on an internal
+        # error): its only frequency is the placer's estimate, so the seed
+        # counts as not placed and a spare replaces it
+        return seed, None, '-', '-', txt
     fm = re.findall(r"Max frequency for clock '[^']*': ([0-9.]+) MHz", txt)
     if a.per_clock:
         # every clock against its own target; report the tightest one, and

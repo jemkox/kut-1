@@ -1,6 +1,14 @@
 // nand_ctrl.sv — NAND_CTRL (contract §5.4, register map rev 1.11): the
-// watch's 1 GB SPI NAND, XTX XT26G08D (datasheet rev 1.1): 4096 + 256-byte
-// pages, 64 pages a block, 4096 blocks, on-die ECC (8 bits per 528 bytes).
+// watch's 512 MB SPI NAND, Winbond W25N04KV (datasheet rev D): 2048 +
+// 128-byte pages, 64 pages a block, 4096 blocks, on-die ECC (8 bits per
+// 512 bytes, on from power-up, buffer read mode).
+//
+// Software sees 4096 + 256-byte pages and 256 KB blocks (contract §9.1, the
+// geometry the formats were built on): logical block L is the chip's blocks
+// 2L and 2L + 1, and each command runs on both. Logical page p is page p of
+// each: data bytes 0..2047 and spare 0..127 from block 2L, data 2048..4095
+// and spare 128..255 from block 2L + 1. ROW is logical (block < 2048).
+// The ESP32's driver (esp32/src/hal.c) pairs them the same way.
 //
 // Command based: software writes ROW (and FEAT) and then CMD; the controller
 // runs the whole SPI sequence, polls the NAND's status until it is ready,
@@ -11,20 +19,22 @@
 // Registers (32-bit, word access):
 //   0x000 CTRL   [0] BUS_EN: drive the pins (all high-Z while 0; contract §8
 //                handover), [1] QUAD: page data on four lines (6Bh / 32h;
-//                needs the NAND's QE bit), [2] IRQ_EN, [3] LATE: sample read
+//                always enabled on the W25N04KV while WP-E is 0, its
+//                default), [2] IRQ_EN, [3] LATE: sample read
 //                data at the end of SCK high instead of its rising edge,
 //                [15:8] DIV: SCK = sys_clk / (2 (DIV + 1))
 //   0x004 STATUS [0] BUSY (RO), [1] DONE (W1C), [2] FAIL (W1C: program or
 //                erase failed, timeout, or a command with BUS_EN clear),
-//                [3] TIMEOUT (W1C), [7:4] ECCS of the last page read (RO:
-//                0000 no errors, xx01 corrected, xx10 uncorrectable, xx11
-//                corrected at the limit), [15:8] the last status byte (C0h)
+//                [3] TIMEOUT (W1C), [7:4] ECCS of the last page read, the
+//                worse half (RO: 0000 no errors, xx01 corrected, xx10
+//                uncorrectable, xx11 corrected above the BFD threshold),
+//                [15:8] the last status byte (C0h)
 //   0x008 CMD    write starts: 1 PAGE_READ, 2 PAGE_PROGRAM, 3 BLOCK_ERASE,
 //                4 READ_ID, 5 GET_FEATURE, 6 SET_FEATURE, 7 RESET
-//   0x00C ROW    [17:0] page address: block << 6 | page
+//   0x00C ROW    [17:0] logical page address: block << 6 | page
 //   0x010 FEAT   [7:0] feature address, [15:8] value to set, [23:16] value
 //                read (RO)
-//   0x014 ID     [7:0] manufacturer, [15:8] device (after READ_ID)
+//   0x014 ID     [7:0] manufacturer, [15:8] device (after READ_ID: EFh AAh)
 //   0x100-0x1FC  spare bytes 4096..4351 of the page buffer
 // The page buffer belongs to the controller while BUSY.
 //
@@ -55,7 +65,8 @@ module nand_ctrl #(
   output logic [3:0]  nand_io_oe,
   input  logic [3:0]  nand_io_i
 );
-  localparam int PAGE   = 4352;
+  localparam int PAGE   = 4352;          // the logical page in the buffer
+  localparam int HALF   = 2176;          // one chip page: 2048 + 128
   localparam int WORDS  = PAGE / 4;
   localparam int T_WAIT = CLK_HZ / 50;   // 20 ms
 
@@ -66,6 +77,9 @@ module nand_ctrl #(
   logic [3:0]  eccs;
   logic [7:0]  sr;                       // last status byte
   logic [17:0] row;
+  logic        hf;                       // the chip block of the pair: 2L + hf
+  logic [17:0] prow;                     // the chip's page address
+  assign prow = {row[16:6], hf, row[5:0]};
   logic [7:0]  f_adr, f_val, f_got, id_m, id_d;
   assign irq = irq_en && done;
 
@@ -98,6 +112,11 @@ module nand_ctrl #(
   end
 
   // ---- the SPI engine: one transaction at a time ----
+  // word w (0..543) of a chip page in the buffer, for half h
+  function automatic logic [10:0] hw(input logic h, input logic [12:0] w);
+    hw = (w < 13'd512) ? {1'b0, h, w[8:0]} : {1'b1, 4'b0, h, w[4:0]};
+  endfunction
+
   // a transaction: command byte, nab address bytes, ndum dummy bytes, then
   // len data bytes in (dir 1) or out (dir 2), on 1 or 4 lines
   typedef enum logic [1:0] {D_NONE, D_IN, D_OUT} dir_t;
@@ -186,7 +205,7 @@ module nand_ctrl #(
     if (rst) begin
       bus_en <= 1'b0; quad <= 1'b0; irq_en <= 1'b0; late <= 1'b0; div <= 8'd0;
       busy <= 1'b0; done <= 1'b0; fail <= 1'b0; tmo <= 1'b0; eccs <= 4'd0; sr <= 8'd0;
-      row <= '0; f_adr <= 8'd0; f_val <= 8'd0; f_got <= 8'd0; id_m <= 8'd0; id_d <= 8'd0;
+      row <= '0; hf <= 1'b0; f_adr <= 8'd0; f_val <= 8'd0; f_got <= 8'd0; id_m <= 8'd0; id_d <= 8'd0;
       os <= O_IDLE; xs <= X_IDLE; t_busy <= 1'b0;
       sck <= 1'b0; csn <= 1'b1; io_oe <= 4'b0; io_o <= 4'b1100;
     end else begin
@@ -207,7 +226,7 @@ module nand_ctrl #(
                      if (!bus_en || dat_w[3:0] == 4'd0 || dat_w[3:0] > 4'd7) begin
                        fail <= 1'b1; done <= 1'b1;
                      end else begin
-                       busy <= 1'b1; os <= O_WREN;
+                       busy <= 1'b1; os <= O_WREN; hf <= 1'b0;
                      end
                    end
             6'h03: row <= dat_w[17:0];
@@ -231,7 +250,8 @@ module nand_ctrl #(
         O_IDLE: ;
         O_WREN: if (!t_busy && !t_go) begin   // first transaction of the operation
           case (op)
-            4'd1: begin xfer(8'h13, 2'd3, {6'd0, row}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
+            4'd1: begin xfer(8'h13, 2'd3, {6'd0, prow}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
+                        if (!hf) eccs <= 4'd0;
                         os <= O_POLL; end
             4'd2, 4'd3: begin xfer(8'h06, 2'd0, 24'd0, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
                               os <= O_MAIN; end
@@ -248,15 +268,15 @@ module nand_ctrl #(
         end
         O_MAIN: if (!t_busy && !t_go) begin
           if (op == 4'd2) begin                  // program load: the whole page
-            xfer(quad ? 8'h32 : 8'h02, 2'd2, 24'd0, 1'b0, D_OUT, 13'(PAGE), quad, T_BUF);
+            xfer(quad ? 8'h32 : 8'h02, 2'd2, 24'd0, 1'b0, D_OUT, 13'(HALF), quad, T_BUF);
             os <= O_EXEC;
           end else begin                          // erase
-            xfer(8'hD8, 2'd3, {6'd0, row}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
+            xfer(8'hD8, 2'd3, {6'd0, prow}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
             os <= O_POLL;
           end
         end
         O_EXEC: if (!t_busy && !t_go) begin
-          xfer(8'h10, 2'd3, {6'd0, row}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
+          xfer(8'h10, 2'd3, {6'd0, prow}, 1'b0, D_NONE, 13'd0, 1'b0, T_REG);
           os <= O_POLL; wt <= 32'(T_WAIT);
         end
         O_POLL: if (!t_busy && !t_go) begin       // GET FEATURE C0h
@@ -270,16 +290,24 @@ module nand_ctrl #(
           end else begin
             sr <= f_got;
             if (op == 4'd1) begin
-              eccs <= f_got[7:4];
-              xfer(quad ? 8'h6B : 8'h0B, 2'd2, 24'd0, 1'b1, D_IN, 13'(PAGE), quad, T_BUF);
+              // the worse of the two halves: uncorrectable, then above the
+              // threshold, then corrected
+              if (f_got[5:4] == 2'b10 || eccs[1:0] == 2'b10) eccs <= 4'b0010;
+              else if (f_got[5:4] == 2'b11 || eccs[1:0] == 2'b11) eccs <= 4'b0011;
+              else eccs <= {2'b00, f_got[5:4] | eccs[1:0]};
+              xfer(quad ? 8'h6B : 8'h0B, 2'd2, 24'd0, 1'b1, D_IN, 13'(HALF), quad, T_BUF);
               os <= O_CACHE;
-            end else begin
-              if ((op == 4'd2 && f_got[3]) || (op == 4'd3 && f_got[2])) fail <= 1'b1;
-              os <= O_DONE;
-            end
+            end else if ((op == 4'd2 && f_got[3]) || (op == 4'd3 && f_got[2])) begin
+              fail <= 1'b1; os <= O_DONE;
+            end else if ((op == 4'd2 || op == 4'd3) && !hf) begin
+              hf <= 1'b1; os <= O_WREN;            // the pair's second block
+            end else os <= O_DONE;
           end
         end
-        O_CACHE: os <= O_DONE;
+        O_CACHE: if (!t_busy && !t_go) begin
+          if (!hf) begin hf <= 1'b1; os <= O_WREN; end
+          else os <= O_DONE;
+        end
         O_DONE: if (!t_busy && !t_go) begin
           busy <= 1'b0; done <= 1'b1; os <= O_IDLE;
         end
@@ -292,7 +320,7 @@ module nand_ctrl #(
           t_busy <= 1'b1; csn <= 1'b0; sck <= 1'b0;
           ph <= 3'd0; ai <= 2'd0; bi <= '0; sh_o <= t_cmd; q_now <= 1'b0; units <= 4'd8;
           hc <= div; half <= 1'b0; xs <= X_CS;
-          nx_ok <= 1'b0; e_a <= 11'd0;           // program: fetch word 0
+          nx_ok <= 1'b0; e_a <= hw(hf, 13'd0);   // program: fetch word 0
         end
         X_CS: begin                               // CS# low, first bit out
           if (!nx_ok) begin nx_ok <= 1'b1; end    // (m_q valid a cycle after e_a)
@@ -334,7 +362,7 @@ module nand_ctrl #(
                       else f_got <= got;
                     end else begin
                       if (bi[1:0] == 2'd3) begin
-                        e_a <= 11'(bi >> 2); e_wd <= {got, in_w[31:8]}; e_we <= 4'b1111;
+                        e_a <= hw(hf, bi >> 2); e_wd <= {got, in_w[31:8]}; e_we <= 4'b1111;
                       end
                       in_w <= {got, in_w[31:8]};
                     end
@@ -361,7 +389,7 @@ module nand_ctrl #(
                   q_now <= qn; units <= qn ? 4'd2 : 4'd8; sh_o <= ob;
                   // program: fetch the word after this one while it goes out
                   if (np == 3'd3 && t_dir == D_OUT && t_dst == T_BUF && nb[1:0] == 2'd0)
-                    e_a <= 11'((nb >> 2) + 13'd1);
+                    e_a <= hw(hf, (nb >> 2) + 13'd1);
                   if (np == 3'd3 && t_dir == D_IN) begin
                     io_oe <= qn ? 4'b0000 : 4'b1101; io_o <= 4'b1100;
                   end else if (qn) begin

@@ -30,25 +30,43 @@ for y in range(h):
         n += 1
 apl = tot / n
 
-BATT_MAH = 305 * 0.9          # D: LPR323535 305 mAh; 90 % usable (A)
+BATT_MAH = 240 * 0.9          # D: PL471822GH 240 mAh (rev 1.31; the label, 2026-12-07); 90 % usable (A)
 CELL_V = 3.8                  # nominal Li-Po
-BUCK = 0.88                   # A: BQ25120A buck / LDO efficiency at these loads
+BUCK = 0.88                   # A: the FPGA rails' converters at these loads (TPS62841 /
+                              #    TPS62840 bucks, TPS63900 buck-boost); the BQ25180
+                              #    only charges
 
 # currents from the cell, mA
-# display: the maker gives 65 mA typical in normal display (D). Model:
-# 8 mA with a black screen (A: driver IC and 60 Hz refresh) rising
-# linearly to 65 mA at an average picture level of 40 % (A: what
-# "typical" usually means), times the brightness setting.
+# display: 8 mA with a black screen (A: driver IC and 60 Hz refresh),
+# rising linearly with the average picture level to 8 + 30 mA at full
+# white, times the brightness setting. M (2026-12-07): the Waveshare
+# board's CO5300 panel (the same controller) through a USB meter at its
+# 5 V input, against the panel off: the W1 Clock face +15 mW (≈4 mA at
+# 3.8 V), full white at 100 % +100-125 mW (≈26-33 mA). Was the maker's
+# "65 mA typical" read as 40 % APL (D, A), which put white at 150 mA.
 def display(apl, bright=1.0):
-    return 8 + (65 - 8) * min(apl / 0.40, 2.5) * bright
+    return 8 + 30 * min(apl, 1.0) * bright
 DISP_IDLE = 3.0               # A: CO5300 idle mode (8 colours, low refresh) for always-on
 DISP_OFF = 0.05               # A: panel in sleep-in
 ESP_SLEEP = 1.5               # A: ESP32-S3 light sleep keeping a BLE connection
-                              #    (380 µA datasheet light sleep, D, plus BLE events)
+                              #    (380 µA datasheet light sleep, D, plus BLE events).
+                              #    The firmware light-sleeps since 2026-12-08
+                              #    (esp32/src/sleep.c): the Waveshare board, panel
+                              #    off, phone connected, 0.197 W asleep against
+                              #    0.260 W awake (M, the whole board on USB); the
+                              #    ESP32's own share is to measure on KUT-1
+ESP_IDLE_NOW = 30.0           # A: the ESP32 awake and idle with BLE, as the
+                              #    firmware left it before light sleep (datasheet
+                              #    modem-idle range)
 ESP_ACTIVE = 40.0             # A: ESP32-S3 at 160 MHz drawing Lite mode over SPI3
 ESP_LINK = 15.0               # A: ESP32-S3 awake beside the FPGA (UART link, BLE)
-FPGA = (80, 200)              # A: GW5A-25 + PSRAM + NAND at 75 MHz, mW at the rails:
-                              #    no power estimator in this flow, measure it
+FPGA = (80, 150)              # M: GW5A-25 at 75 MHz, mW at the rails, from a USB
+                              #    meter on the Tang Primer 25K's 5 V input
+                              #    (2026-12-07): the SoC (HOME, loader idle, CoreMark
+                              #    or the W1 Clock in WFI) 0.596-0.608 W against
+                              #    0.506 W with a blink design, ≈80 mW at the rails;
+                              #    the devkit game's design 0.595 W against 0.422 W
+                              #    erased, ≈150 mW. WFI saves nothing measurable yet
 SENSORS = 0.03 + 0.10 + 0.01 + 0.02 + 0.005   # IMU pedometer (D, LSM6DSO low
                               # power), heart rate every 10 min (A), touch standby
                               # (D, CST820 10 µA), fuel gauge (D), expander (D)
@@ -71,7 +89,7 @@ print(f'face: {face}, {w}x{h}: {lit / n * 100:.1f} % of the pixels lit, '
 print(f'display with this face: {display(apl):.1f} mA; at 25 % picture level: '
       f'{display(0.25):.1f} mA')
 print(f'FPGA in Full mode: {fpga_ma(FPGA[0]):.0f}-{fpga_ma(FPGA[1]):.0f} mA from the cell '
-      f'({FPGA[0]}-{FPGA[1]} mW assumed)')
+      f'({FPGA[0]}-{FPGA[1]} mW, measured on the devkit)')
 print()
 print('| Day | Screen (Lite) | Full mode | Always-on | mAh a day | Battery life |')
 print('|---|---|---|---|---|---|')
@@ -97,3 +115,5 @@ cont2 = BATT_MAH / (display(0.25) + ESP_LINK + fpga_ma(FPGA[1]))
 print()
 print(f'Full mode without a break (a game): {cont2:.1f}-{cont:.1f} h')
 print(f'Lite face on without a break: {BATT_MAH / (display(apl) + ESP_ACTIVE):.1f} h')
+print(f'Without light sleep, a typical day: '
+      f'{BATT_MAH / (day(45, 20, False, FPGA[1]) + 24 * 60 * (ESP_IDLE_NOW - ESP_SLEEP) / 60 * (24 * 60 - 65) / (24 * 60)) * 24:.0f} h')

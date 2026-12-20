@@ -104,15 +104,15 @@ Bluetooth). Tests:
 
 ## The vibration motor
 
-`esp32/w1esp/w1_haptic.c` drives the TI DRV2605L (I2C 0x5A) and the
-8 × 2.5 mm coin LRA. The maker's datasheet (INEED LRA0825BC-0167F) gives
-1.2 V rms rated, 1.25 V rms at most, and 240 Hz; DigiKey's listing says
-1.8 V, but the datasheet is the authority and the lower figure is the safe
-one. From the DRV2605L's LRA formulas, with the default 300 µs sample time:
+`esp32/w1esp/w1_haptic.c` drives the TI DRV2605L (I2C 0x5A) and a
+6 × 2.5 mm coin LRA (2026-12-07: the Ø8 one had no room in the case). The
+makers' pages (INEED LRA0625, Vybronics VG0625001U / 002U) give 0.7 V rms
+rated, 0.75 V rms at most, and 260 Hz. From the DRV2605L's LRA formulas,
+with the default 300 µs sample time:
 
-- `RATED_VOLTAGE` 47
-- `OD_CLAMP` 65 (1.25 V rms)
-- `DRIVE_TIME` 16 (half the 240 Hz period)
+- `RATED_VOLTAGE` 27
+- `OD_CLAMP` 39 (0.75 V rms)
+- `DRIVE_TIME` 14 (half the 260 Hz period)
 
 At start-up the driver runs the chip's auto-calibration (about 0.6 s). It
 then plays effects from the chip's LRA library with the internal
@@ -344,6 +344,97 @@ overflow. The game's buffers (145 KB) are in the PSRAM: the internal RAM
 has no room beside BLE and LVGL. The game and its design stay outside this
 repository (the Balatro port in `~/agent-workspace/balatro-port`; `DK_FS`,
 `DK_GAME`).
+
+## KUT-1, the watch's own board (2026-12-07)
+
+`make esp32_build_kut1` builds the firmware for the watch's main board:
+`esp32/boards/kut1.overlay` over the DevKitC overlay (which already holds the
+watch's FPGA, link, SPI2, microphone and I2C pins), with `esp32/kut1.conf`.
+The pins were checked against the board file (U201, U601). What it adds:
+
+- **Lite mode's panel** on SPI3, quad: CLK IO38, D0–D3 IO39–42, CS IO0
+  (the SPI-boot strap's pin, pulled up). The panel's TE is on IO47, not used
+  by the driver yet.
+- **The TCA6416A expander** at 0x20, driven by Zephyr's pca95xx driver (the
+  same registers as the PCA9555), its INT on IO5. The panel's reset (P0_0)
+  and supply (P1_2) belong to the panel's driver; hogs release the touch
+  chip's reset (P0_1) and enable the haptic driver (P1_4), and keep the
+  amplifier off (P1_1). They run at priority 71, after the expander (70)
+  and before the panel (85).
+- **The side button** (bench only on KUT-1: A10 has no push button) on the expander's P1_6: the FPGA node's new
+  `button-gpios`, which `main.c` polls in Lite mode (the Waveshare board
+  keeps GPIO0, its boot button). Each poll is an I2C read; using the
+  expander's interrupt instead would save that.
+- **The panel's handover:** while the FPGA is powered, the bus switch U501
+  gives the panel to the FPGA (contract §7.3, D-10). The FPGA node's new
+  `panel-gpios` (CS, CLK, D0–D3) are made inputs before FPGA_PWR_EN goes
+  high and given back to SPI3 after it goes low (`hal.c`), so the ESP32
+  never drives a line the FPGA drives.
+- **The speaker's data** on I2S0's output, IO46, beside the microphones'
+  clocks; no playback code yet.
+- **The crown** (2026-12-19): U603, a TMAG5273A1 at 0x35 (`crown@35`),
+  reads the diametrically magnetised ring on the A10 crown's axle.
+  `w1esp/w1_crown.c` (tested on the PC: `tests/esp32/test_crown.c`, 1676
+  checks) reads the Y/Z field, learns the off-axis ellipse during the first
+  turn and gives 24 steps a turn; `src/crown.c` polls it every 20 ms while
+  awake and sends the steps to the Lite face (`lite_crown()`: forward opens
+  the inbox and steps through it, back opens the games or returns to the
+  face). While idle the chip runs its wake-up-and-sleep mode with a
+  threshold on one axis; a turn of about 20–115° pulls HALL_INT_N (the
+  expander's P0_3, `crown-int-gpios`) and wakes the ESP32. A10 has no push
+  button: J103/`button-gpios` is only for a bench switch.
+- **The charger** (BQ25180 0x6A): `src/charger.c` writes the watch's
+  settings at boot and polls every 5 s (`w1esp/w1_charger.c`).
+- **The other I2C devices** as raw nodes for the application (none read
+  yet): LSM6DSV16X 0x6B, BMM150 0x12, MAX17048 0x36, BQ25180 0x6A, MAXM86161
+  0x62 and MAX30208 0x51 (its GPIO0 is pulled high by R609, `STATUS.md`). The DevKitC overlay's CST820 (0x15, INT on IO4)
+  and DRV2605L (0x5A) stay.
+
+## Light sleep (2026-12-08)
+
+With the screen and the FPGA off, the ESP32 light-sleeps between the BLE
+connection's events (`src/sleep.c`, `CONFIG_W1_LIGHT_SLEEP`, on with
+`CONFIG_PM` in `waveshare.conf` and `kut1.conf`; the DevKitC build stays
+awake). On the Waveshare board the whole board drops from 0.260 W to
+0.197 W with the panel off and the phone connected (`BATTERY.md`).
+
+- **What holds it awake:** `w1_sleep_hold()`: the face on (`lite.c`), the
+  FPGA powered or the sandbox's game running (`main.c`). Then the main
+  loop polls touch and the button every 50 ms instead of 2 ms, and the
+  face's thread waits up to 1 s for a touch or an event instead of 40 ms.
+- **Who sleeps:** a thread at the lowest application priority, which runs
+  only when every other thread waits. It sleeps until the kernel's next
+  timeout or the next esp_timer alarm, minus 1 ms, if that is at least
+  3 ms away and the radio is in modem sleep; afterwards it moves the
+  kernel's system-timer counter on by the time asleep (light sleep stops
+  it; `esp_light_sleep_start()` corrects only esp_timer's). `sleep` in the
+  shell prints the counts.
+- **Not through Zephyr's power management:** Zephyr 4.2's ESP32-S3
+  `PM_STATE_STANDBY` waits for an interrupt and then light-sleeps with no
+  wake-up source, so the board never wakes; and `esp_light_sleep_start()`
+  called from the idle thread with interrupts locked never returned
+  (2026-12-08), while the same call from a thread does. `sleep.c`'s PM
+  policy therefore picks no state; `CONFIG_PM` stays on only because the
+  hal patch keys on it.
+- **The hal patch** (`esp32/patches/hal_espressif-light-sleep.patch`,
+  applied by `make esp32_patches`, which the Waveshare and KUT-1 builds
+  run first):
+  - the BT controller's modem sleep, hardcoded off in Zephyr's ESP32-S3
+    port: on under `CONFIG_PM`, with the main crystal as its sleep clock,
+    kept on in light sleep. The controller says when it may be slept
+    through (`esp_bt_controller_light_sleep_ok()`) and sets an esp_timer
+    alarm ahead of its next event, as ESP-IDF's PM lock does;
+  - no RTC memory segments: the sleep library's deep-sleep wake stub and
+    two flags lived in RTC memory, and Zephyr's simple boot cannot load an
+    image with such segments (it stops after "libc heap size"). Under
+    simple boot with `CONFIG_PM` they go in ordinary memory, and the ROM's
+    deep-sleep wake address is left alone (this firmware never deep-sleeps).
+- **Known:** the USB console drops while the chip sleeps and the PC finds
+  it again as a new `/dev/ttyACM*`; on the PC the shell answers between
+  sleeps. Still to do: the 32.768 kHz crystal on KUT-1 as the radio's
+  sleep clock (then the main crystal can stop), touch and the button by
+  interrupt (the expander's INT on IO5) instead of the 50 ms poll, and the
+  ESP32's own current on KUT-1's VBAT.
 
 ## Building
 

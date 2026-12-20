@@ -1,5 +1,7 @@
 # Watch 1 parts and case check (12 Nov 2026)
 
+> **Historical (written 2026-11/12 for the earlier design: EVE PL471822GH 240 mAh cell, BQ25120A charger, 6 layers, Zeblaze donor case).** The current design is board P127 (8 layers) in the CNC case A10, BQ25180 charger, round Ø35 cell: see `docs/watch1/STATUS.md` ("The design") and `hw/watch1/SHOPPING.md`.
+
 Every planned part was looked up for its size and a single-unit price. Prices
 are distributor snapshots (mostly LCSC and DigiKey, one-piece quantities)
 and move often; heights come from datasheets where found. "Est." marks a
@@ -40,11 +42,11 @@ value that is not from a datasheet or a price page.
 | FPGA | Gowin GW5A-LV25MG121NC1/I0 | 6 × 6, 0.5 pitch, height TBC (UG985) | 47 | LCSC C45617374 |
 | Always-on MCU | ESP32-S3-PICO-1-N8R8 | 7 × 7 × 0.96 (1.06 max) | 4–6 est. | Espressif datasheet; price not found for N8R8 |
 | RAM 64 MB | AP Memory APS512XXN-OBR-BG (OPI) | 6 × 8 BGA-24 | 12 (LCSC) / 6.6 (Mouser) | LCSC C19171082 |
-| Storage 1 GB | XTX XT26G08DWSIGA (3.3 V) | 8 × 6 WSON-8 | 7–10 | LCSC C41408409 |
+| Storage 512 MB | Winbond W25N04KVZEIR (3.3 V; was the XTX XT26G08DWSIGA, $40) | 8 × 6 WSON-8 | ≈ 15 | LCSC C6750381 |
 | Steps, tilt | Bosch BMI270, or ST LSM6DSO / LSM6DSV16X | 2.5 × 3.0 × 0.83 | 1.3–6 | BMI270 LCSC C2836813 (not for new designs) |
 | Crown | TI TMAG5273 | 2.9 × 1.6 (SOT-23) | 0.6–1.0 | LCSC C3715882 |
 | Haptics driver | TI DRV2605L | 3 × 3 (MSOP-10) | 1–2 est. | LCSC C425927 |
-| Vibration motor | 8 × 2.5 mm coin LRA (LRA0825BC-0167F or LEADER FPCB-0825) | Ø8 × 2.5 | 4–5 | DigiKey (≈ RM21); PMD C08-00A (2.6 mm) US$5.15 |
+| Vibration motor | 6 × 2.5 mm coin LRA (INEED LRA0625 class, Vybronics VG0625002U / 001U), 2026-12-07: the Ø8 one finds no room in the case | Ø6 × 2.6 | 4–5 | DigiKey VG0625001U US$3.41 (854 in stock, 2026-12-07) |
 | Charger + rails | TI BQ25120A | 2.5 × 2.5 WCSP | 4 | LCSC C2861317 |
 | Qi receiver IC | TI BQ51003 | 1.9 × 3.0 DSBGA | 1.7 | LCSC C134093 |
 | Qi coil | TDK WR202020-18M8-G | Ø20 × 0.6 | 3 | DigiKey (€2.89) |
@@ -54,9 +56,9 @@ value that is not from a datasheet or a price page.
 | Crystals, FPC connector, antenna, ≈150 passives | | | 4–6 est. | |
 | **Biometrics:** heart rate, SpO2 | Analog Devices MAXM86161 | 2.9 × 4.3 × 1.4 | 10.4 | DigiKey (US$, qty 1) |
 | **Biometrics:** skin temperature | Analog Devices MAX30208 | 2 × 2 LGA | 3.7 | DigiKey / LCSC C2874216 |
-| Compass (optional) | Bosch BMM150 | 1.6 × 1.6 | 1–2 est. | |
+| Compass (fitted, rev 1.31) | Bosch BMM150 | 1.6 × 1.6 | 1–2 est. | |
 | Display | 1.43″ 466 × 466 AMOLED, CO5300, on-cell touch (CST820). Quoted: TOH143XRT-01CG2 with bonded 0.7 mm cover glass; the bare TOH143XRT-01C if sold | 40.48 × 41 × 1.58 with cover glass (panel 39.15 × 39.23) | 12 per sample + 38 shipping to Italy (quote 2026-11-13) | Tailor Pixels |
-| Battery | LiPol LPR323535 (or LPR303535) | Ø35 × 3.2 (3.0–3.2) | 8–15 est. | lipobattery.us |
+| Battery | EVE PL471822GH (Amazfit GTS 2 / 2E cell), 3.85 V LiHV (4.4 V), 240 mAh, PCM and flex tab (rev 1.31; LPHV451820 dropped: USD 290 for five) | 23.4 × 17.5 × 4.6 (shops; TBC in hand) | ≈ 9–10 € | AliExpress (EOBATACC, TWD Original Battery store) |
 | Speaker amplifier (rev 1.12) | Analog Devices MAX98357A, I2S class D | 1.35 × 1.44 WLP or 3 × 3 TQFN | 1–2 est. | |
 | Microphones × 2 (rev 1.20) | TDK InvenSense ICS-43434, I2S MEMS | 3.5 × 2.65 × 0.98 each | 4–6 est. for two | bottom port, one at each of the case's two mic holes |
 | Speaker | A new one the size of the Zeblaze's, behind its grille (2026-12-05: the old one is replaced) | to measure once out | 1–2 est. | |
@@ -245,6 +247,25 @@ Zeblaze display, so its panel is not reusable (the plan never used it).
   put the bare panel under a Ø42.5 round cover glass cut to the opening.
 - Still open: whether the screw bosses intrude where the Ø35 cell would
   sit, and the antenna path.
+
+**Measured stripped (2026-12-06, caliper and photo).**
+- **Speaker box: 4 mm tall** from the shell floor, at 9 o'clock (x −19 to
+  −8.3, y −8.4 to 3.6).
+- **Charging pins and magnets: 4.5 mm tall**, 3.5 mm in from the wall
+  (about 16.5 mm from the centre), at 6 o'clock.
+- **Inside diameter where the board sits: about 40 mm** (the board is 36).
+
+**What that means: the Ø35 × 3.2 mm round cell does not fit.** It would
+cover both the speaker box and the pins, so it would rest 4.5 mm up, and
+the stack from the floor becomes 4.5 + 3.2 + 0.2 + 1.0 (the board's
+battery-side parts) + 0.8 + 1.1 + 0.3 = 11.1 mm against 8–10. The board
+itself clears them: its battery-side parts end 4.8–6.8 mm above the floor
+(depth 8–10 less 0.3 + 1.1 + 0.8 + 1.0), above the 4.5 mm pins, by only
+0.3 mm where the depth is 8. A flat cell that misses the speaker box,
+the pins, the screw bosses and the mic ports is at most about 18 × 26 mm
+(or 15 × 29), about 4.3–6.3 mm thick before margins: roughly 150–200 mAh
+in place of 305 (fit search 2026-12-06; the coin motor's pocket was not
+modelled).
 
 **Stripped (2026-12-05).** The case is empty: board, 552024 cell (drained
 before opening), coin motor and display module out. The back shell's own

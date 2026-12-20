@@ -21,6 +21,18 @@ the `v2-game-accel` branch, merged into `watch1`; the tag `v1-baseline`
 | LUT4 (+ ALU) | 13 563 (58.9 %) | 15 608 (67.7 %) + 2 064 ALU |
 | BSRAM | 34 / 56 | 48 / 56 (gate raised from 42 for GFX) |
 
+**Re-run 2026-12-07 (full project check):** with the same toolchain
+(oss-cad-suite 2026-10-27), `soc_timing` now **fails its gate**: seeds 1, 3,
+5, 6, 7 (2 and 4 do not place) reach 72.67 / 78.33 / 76.66 / 78.36 / 75.97
+MHz, worst 72.67; LUT4 66.6 %. `soc_timing_home` likewise: worst 72.29,
+best 80.76 MHz. The code from before 2026-12-06 gives the same numbers, so
+the margin went with the SoC's growth since the last recorded pass
+(2026-11-12), not with the latest changes. The worst paths are in the
+fetch stage (F2's PC into F1's branch index, the I-cache tags into F1's
+PC). A bitstream still builds at 75 MHz on a passing seed (`SOC_SEED`,
+BRINGUP.md). The watch board's own image (`watch_timing`) passes: worst
+75.55 MHz over five routed seeds, LUT4 73.4 %.
+
 What the FPGA build leaves out to fit: DISP_DMA (no GC9A01 on the board;
 `HAS_DISP_DMA`) and the eight event counters (`W1_NO_HPM`, they read 0).
 Simulation builds have both.

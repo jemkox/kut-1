@@ -10,7 +10,7 @@
  *
  * Shell (until the button and the microphone path are tried on the board):
  *   kws                 run and time the model's test clips
- *   agent url URL       the gateway, e.g. http://100.64.0.2:8090
+ *   agent url URL       the gateway, e.g. http://100.84.21.105:8090
  *   agent token TOKEN   its token (~/.config/brother/token on the PC)
  *   agent ask WORDS     send text
  *   agent say [SECS]    record (at most 5 s) and send the speech

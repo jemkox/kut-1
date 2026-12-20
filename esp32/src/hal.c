@@ -51,11 +51,42 @@ static const struct gpio_dt_spec switched[] = {
 static const struct spi_dt_spec nand = SPI_DT_SPEC_GET(DT_PHANDLE(FPGA, nand), SPI_OP, 0);
 static const struct spi_dt_spec sspi = SPI_DT_SPEC_GET(DT_PHANDLE(FPGA, sspi), SPI_OP, 0);
 static const struct device *const link_uart = DEVICE_DT_GET(DT_PHANDLE(FPGA, link_uart));
+/* ---- PCF85063ATL onboard RTC (0x51 on the touch I2C bus, Waveshare 1.43) ----
+ * Skip on KUT-1 (where w1_skin / MAX30208 shares address 0x51 due to R609 pulling
+ * GPIO0/TEMP_INT_N high, and no PCF85063 is fitted). */
+#if !DT_NODE_EXISTS(DT_NODELABEL(w1_skin))
 static const struct i2c_dt_spec rtc_bus = I2C_DT_SPEC_GET(DT_PHANDLE(FPGA, touch));
 #define PCF85063_ADDR 0x51u
+#endif
 
 #define SPI2 DT_BUS(DT_PHANDLE(FPGA, nand))
 PINCTRL_DT_DEV_CONFIG_DECLARE(SPI2);
+
+/* KUT-1: the panel's pins, which the bus switch gives to the FPGA while it is
+ * powered (panel-gpios: CS first). Two outputs on one line otherwise. */
+#if DT_NODE_HAS_PROP(FPGA, panel_gpios)
+static const struct gpio_dt_spec panel[] = {
+	DT_FOREACH_PROP_ELEM(FPGA, panel_gpios, SWITCHED)
+};
+#define PANEL_SPI DT_BUS(DT_CHOSEN(zephyr_display))
+PINCTRL_DT_DEV_CONFIG_DECLARE(PANEL_SPI);
+
+static void panel_release(void)
+{
+	for (size_t i = 0; i < ARRAY_SIZE(panel); i++) {
+		gpio_pin_configure_dt(&panel[i], GPIO_INPUT);
+	}
+}
+
+static void panel_take(void)
+{
+	pinctrl_apply_state(PINCTRL_DT_DEV_CONFIG_GET(PANEL_SPI), PINCTRL_STATE_DEFAULT);
+	gpio_pin_configure_dt(&panel[0], GPIO_OUTPUT_INACTIVE);
+}
+#else
+static void panel_release(void) {}
+static void panel_take(void) {}
+#endif
 PINCTRL_DT_DEV_CONFIG_DECLARE(DT_PHANDLE(FPGA, link_uart));
 
 static bool spi_inited, uart_inited, uart_up;
@@ -72,8 +103,7 @@ int16_t hal_tz_min;
 static struct w1_ui_prefs ui_prefs = {.bright_idx = 3, .auto_dim = 1, .face_style = 0};
 static bool nvs_ready;
 
-/* ---- PCF85063ATL onboard RTC (0x51 on the touch I2C bus, Waveshare 1.43) ---- */
-
+#if !DT_NODE_EXISTS(DT_NODELABEL(w1_skin))
 /* days since 1970-01-01 (Howard Hinnant's civil-from-days inverse) */
 static int64_t days_from_civil(int y, unsigned m, unsigned d)
 {
@@ -148,6 +178,10 @@ static void rtc_save(uint64_t unix_ms)
 		LOG_DBG("PCF85063 RTC updated");
 	}
 }
+#else
+static void rtc_load(void) {}
+static void rtc_save(uint64_t unix_ms) { ARG_UNUSED(unix_ms); }
+#endif
 
 /* ---- pins ---- */
 
@@ -213,11 +247,15 @@ static void fpga_power(void *c, bool on)
 {
 	ARG_UNUSED(c);
 	if (on) {
+		panel_release();                /* before the bus switch closes */
 		gpio_pin_set_dt(&pwr_en, 1);
 		k_msleep(1);
 		/* only now may switched-domain pins be driven */
 		gpio_pin_configure_dt(&done, GPIO_INPUT);
-		gpio_pin_configure_dt(&reconfig, GPIO_OUTPUT_INACTIVE);
+		/* RECONFIG_N held low: the FPGA stays in reset (I/Os high-Z) while
+		 * the NAND alone is read (scan_games); configure() releases it with
+		 * fpga_reconfig() before the SSPI load */
+		gpio_pin_configure_dt(&reconfig, GPIO_OUTPUT_ACTIVE);
 		if (!spi_inited) {
 			device_init(nand.bus);
 			spi_inited = true;
@@ -234,6 +272,8 @@ static void fpga_power(void *c, bool on)
 	}
 	switched_hiz();
 	gpio_pin_set_dt(&pwr_en, 0);
+	k_msleep(1);                            /* the bus switch opens */
+	panel_take();
 }
 
 static void fpga_reconfig(void *c)
@@ -250,7 +290,20 @@ static bool fpga_done(void *c)
 	return gpio_pin_get_dt(&done) == 1;
 }
 
-/* ---- NAND (XT26G08D on one line) ---- */
+/* ---- NAND (W25N04KV on one line) ----
+ * The chip has 2048 + 128-byte pages and 128 KB blocks; the watch's
+ * formats use 4096 + 256-byte pages and 256 KB blocks (SYSTEM_CONTRACT.md
+ * §9.1). Logical block L is the chip's blocks 2L and 2L + 1: logical page p
+ * is page p of each, the first 2048 bytes (and spare 0..127) in block 2L.
+ * The FPGA's NAND_CTRL pairs them the same way. */
+
+#define NAND_HALF 2048u
+
+/* half h (0, 1) of logical page lp, as the chip's page address */
+static uint32_t nand_row(uint32_t lp, uint32_t h)
+{
+	return ((lp >> 6) * 2u + h) * 64u + (lp & 63u);
+}
 
 /* hdr out, then n bytes in after it (full duplex: the bytes clocked in
  * during hdr are dropped) */
@@ -284,26 +337,40 @@ static int nand_load(uint32_t page)
 static int nand_read_page(void *c, uint32_t page, uint8_t *buf)
 {
 	static const uint8_t rd[4] = {0x03, 0x00, 0x00, 0x00};   /* column 0, dummy */
-	int st = nand_load(page);
 
 	ARG_UNUSED(c);
-	if (st < 0 || ((st >> 4) & 3) == 2) {   /* timeout, or ECC uncorrectable */
-		return -1;
+	for (uint32_t h = 0; h < 2; h++) {
+		int st = nand_load(nand_row(page, h));
+
+		if (st < 0 || ((st >> 4) & 3) == 2) {   /* timeout, or ECC uncorrectable */
+			return -1;
+		}
+		if (nand_xfer(rd, 4, buf + h * NAND_HALF, NAND_HALF) != 0) {
+			return -1;
+		}
 	}
-	return nand_xfer(rd, 4, buf, 4096) == 0 ? 0 : -1;
+	return 0;
 }
 
+/* bad if either of the chip's blocks carries the factory mark (spare byte 0
+ * of its page 0) */
 static bool nand_block_bad(void *c, uint32_t block)
 {
-	static const uint8_t rd[4] = {0x03, 0x10, 0x00, 0x00};   /* column 4096 */
-	uint8_t m = 0;
+	static const uint8_t rd[4] = {0x03, 0x08, 0x00, 0x00};   /* column 2048 */
 
 	ARG_UNUSED(c);
-	if (nand_load(block * 64) < 0) {
-		return true;
+	for (uint32_t h = 0; h < 2; h++) {
+		uint8_t m = 0;
+
+		if (nand_load(nand_row(block * 64, h)) < 0) {
+			return true;
+		}
+		nand_xfer(rd, 4, &m, 1);
+		if (m != 0xFF) {
+			return true;
+		}
 	}
-	nand_xfer(rd, 4, &m, 1);
-	return m != 0xFF;
+	return false;
 }
 
 /* ---- NAND writes: console saves, only while the FPGA is off ---- */
@@ -333,7 +400,8 @@ static int nand_wait(void)
 	return st;
 }
 
-/* the block lock (feature A0h) is all set at power-up: clear it, write enable */
+/* the block protection (status register A0h) is all set at power-up:
+ * clear it, write enable */
 static void nand_we(void)
 {
 	static const uint8_t unlock[3] = {0x1F, 0xA0, 0x00}, we[1] = {0x06};
@@ -359,31 +427,45 @@ static int nand_program(uint32_t page, uint16_t col, const uint8_t *buf, size_t 
 static int nand_program_page(void *c, uint32_t page, const uint8_t *buf)
 {
 	ARG_UNUSED(c);
-	return nand_program(page, 0, buf, 4096);
+	for (uint32_t h = 0; h < 2; h++) {
+		if (nand_program(nand_row(page, h), 0, buf + h * NAND_HALF, NAND_HALF) != 0) {
+			return -1;
+		}
+	}
+	return 0;
 }
 
 static int nand_erase_block(void *c, uint32_t block)
 {
-	const uint32_t page = block * 64;
-	const uint8_t er[4] = {0xD8, (uint8_t)(page >> 16), (uint8_t)(page >> 8), (uint8_t)page};
-	int st;
-
 	ARG_UNUSED(c);
-	nand_we();
-	if (nand_out(er, 4, NULL, 0) != 0) {
-		return -1;
+	for (uint32_t h = 0; h < 2; h++) {
+		const uint32_t page = nand_row(block * 64, h);
+		const uint8_t er[4] = {0xD8, (uint8_t)(page >> 16), (uint8_t)(page >> 8),
+				       (uint8_t)page};
+		int st;
+
+		nand_we();
+		if (nand_out(er, 4, NULL, 0) != 0) {
+			return -1;
+		}
+		st = nand_wait();
+		if (st < 0 || (st & 0x04)) {             /* E_FAIL */
+			return -1;
+		}
 	}
-	st = nand_wait();
-	return st < 0 || (st & 0x04) ? -1 : 0;          /* E_FAIL */
+	return 0;
 }
 
-/* the factory mark: spare byte 0 of page 0 to 00h */
+/* the factory mark: spare byte 0 of page 0 to 00h, in both of the chip's
+ * blocks */
 static void nand_mark_bad(void *c, uint32_t block)
 {
 	static const uint8_t zero = 0x00;
 
 	ARG_UNUSED(c);
-	nand_program(block * 64, 4096, &zero, 1);
+	for (uint32_t h = 0; h < 2; h++) {
+		nand_program(nand_row(block * 64, h), NAND_HALF, &zero, 1);
+	}
 }
 
 /* ---- Gowin SSPI (w1esp/w1_gowin.c: UG704's sequence) ----
@@ -463,11 +545,16 @@ static int sspi_end(void *c, bool ok)
 	}
 	e = w1_gowin_begin(&g, &gowin_ops);
 	LOG_INF("FPGA id %08x, status %08x", g.id, g.status);
-	for (uint32_t off = 0; e == 0 && off < bit_len; off += 4096) {
-		e = w1_gowin_data(&g, bit_buf + off, MIN(bit_len - off, 4096u));
-	}
 	if (e == 0) {
-		e = w1_gowin_end(&g, true);
+		for (uint32_t off = 0; e == 0 && off < bit_len; off += 4096) {
+			e = w1_gowin_data(&g, bit_buf + off, MIN(bit_len - off, 4096u));
+		}
+		/* Always release CS and SPI_LOCK_ON once begin() succeeded */
+		int end_e = w1_gowin_end(&g, e == 0);
+
+		if (e == 0) {
+			e = end_e;
+		}
 	}
 	LOG_INF("bitstream: %u bytes over SSPI (%d)", bit_len, e);
 	return e == 0 ? 0 : -1;
@@ -531,6 +618,11 @@ int hal_uart_read(uint8_t *b, size_t n, uint32_t wait_ms)
 		got = ring_buf_get(&rx_ring, b, n);
 	}
 	return (int)got;
+}
+
+void hal_wake(void)
+{
+	k_sem_give(&rx_sem);
 }
 
 /* ---- settings, messages, logging ---- */

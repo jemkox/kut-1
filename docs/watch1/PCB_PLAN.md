@@ -1,5 +1,7 @@
 # The watch board: FPGA pins, banks and what the PCB needs
 
+> **2026-12-19:** the pins and banks below are what board P127 uses (`docs/kut1/FPGA_CHECK.md` checks `fpga/watch/watch.cst` against P127). The notes on board build ("6-layer", BQ25120A, the donor's antenna) are from before P127: P127 is 8 layers, BQ25180, antenna TBC (STATUS A8).
+
 Status (2026-11-14): a pin and bank plan for the watch's FPGA on its real
 package, checked by place and route and against Gowin's pinout workbook
 (UG985 1.9.5E, the "Pin List MG121N" and "Power" sheets). It is not a
@@ -77,7 +79,7 @@ Each instruction is preceded by clocks with CS high.
   first run put a DQ there and failed on every seed. They now sit on
   IOT7–IOT23; CE# is a plain output and takes a corner ball.
 - **Voltages:** the PSRAM (AP Memory APS512XXN) is 1.8 V only and the NAND
-  (XT26G08D) 3.3 V only. UG985 shows the MG121 has five VCCIO balls for its
+  (W25N04KV) 3.3 V only. UG985 shows the MG121 has five VCCIO balls for its
   nine banks, shared in pairs. The plan fits them:
 
 | Supply ball | Banks | Voltage | On it |
@@ -160,7 +162,9 @@ uses this map; the Waveshare board keeps its own (`waveshare_amoled143.overlay`)
 
 ## What the PCB needs
 
-- **BGA escape:** an 11 × 11 full array at 0.5 mm. The two outer rings
+- **BGA escape** (superseded 2026-12-06: the board is a standard 6-layer
+  one with 0.15 / 0.25 mm through vias filled in the pads, no HDI;
+  `hw/watch1/README.md`, "The PCB file"). The first plan: an 11 × 11 full array at 0.5 mm. The two outer rings
   escape on the top layer with 75 µm traces between balls; the inner balls
   need via-in-pad laser microvias. That means an HDI board (1+4+1 or
   similar), not a standard 6-layer one: ask PCBWay for an HDI quote with
@@ -223,21 +227,18 @@ uses this map; the Waveshare board keeps its own (`waveshare_amoled143.overlay`)
 - **Test pads:** UART0 (J1 / J2), the four JTAG / SSPI balls, DONE and
   RECONFIG_N, plus the ESP32's USB and UART0 (contract §7.1).
 
-## Still open
+## Since this plan (2026-12-09)
 
-1. **On the devkit,** before ordering the board:
-   - SSPI loading from the ESP32 (UG704's sequence, assumed to hold for
-     the 25K);
-   - the MG121's MODE meaning, which only the watch board itself can show
-     (the devkit has another package).
-2. **Power-up order:** UG704's POR waits for VCC, VCCX and every VCCIO
-   with no order given. Gowin's datasheet (DS1103) may add one.
-3. **VDD12M** (the MIPI low-power rail) when MIPI is unused: not in UG985
-   or UG704. Ask Gowin, or power it from a small 1.2 V LDO to be safe.
-4. The FPGA's power draw (the devkit, `BATTERY.md`), to size the 1.0 V
-   buck.
-6. The case's inner dimensions (D-16) for the board outline.
-7. The antenna position (D-18, openEMS).
+What is still open is only in `STATUS.md` ("Open items"): the MG121's MODE
+meaning, the power-up order and VDD12M are B9 there. Settled since:
+- SSPI loading from the ESP32: the devkit module ties SSPI_WPN to its
+  oscillator, so the ESP32 loaded the FPGA over JTAG on the same four balls
+  (`BRINGUP.md`, step 10); the watch board pulls E2 high;
+- the FPGA's draw, measured on the devkit (`BATTERY.md`): the TPS62841
+  holds;
+- the case's inside (D-16), measured by hand (`hw/watch1/fit/`);
+- the antenna (D-18): the donor's own FPC antenna on a spring contact;
+- the board is standard 6-layer, not HDI (above, "BGA escape").
 
 Settled from UG985 and UG704 (2026-11-14):
 - **Supplies:** the VCCIO pairs fit the plan; every power and ground ball

@@ -1,25 +1,39 @@
 # The watch's storage: SPI NAND controller
 
-Status (2026-11-13): `rtl/soc/nand_ctrl.sv` passes its unit test and a
+Status (2026-12-06): `rtl/soc/nand_ctrl.sv` passes its unit test and a
 bare-metal test on the whole SoC in simulation, both against a model written
 from the datasheet. Nothing has run on a real chip yet: the Primer 25K has
 no NAND, and its build leaves the controller out (`HAS_NAND = 0`).
 
 ## The part
 
-XTX **XT26G08D** (datasheet rev 1.1): 1 GB of SLC SPI NAND, 3.3 V, WSON-8,
-8 × 6 mm (contract D-3).
+Winbond **W25N04KV** (datasheet rev D, 2022-12-09): 512 MB of SLC SPI NAND,
+3.3 V, WSON-8, 8 × 6 mm, the same pads as the XT26G08D it replaced on
+2026-12-06 ($15 at LCSC against $40; contract D-3). Winbond lists the KV
+as not recommended for new designs; its successor, the W25N04LV, is not
+at LCSC.
 
 | | |
 |---|---|
-| Page | 4096 data + 256 spare bytes |
-| Block | 64 pages, 256 KB of data |
-| Size | 4096 blocks, at most 80 bad from the factory |
-| ECC | on the chip, always on, 8 bits per 528 bytes; status in feature `C0h` |
-| Times (max) | page read 230 µs, program 750 µs, block erase 10 ms |
-| Bus | SPI mode 0, up to 120 MHz; quad reads `6Bh` and quad loads `32h` need QE (`B0h` bit 0) |
-| At power-up | every block locked (`A0h` = `38h`): clear it before programming or erasing |
-| ID | `0Bh 37h` |
+| Page | 2048 data + 128 spare bytes |
+| Block | 64 pages, 128 KB of data |
+| Size | 4096 blocks, at least 4016 good from the factory; block 0 good |
+| Bad-block mark | not FFh in byte 0 of page 0's main area or spare; the watch reads the spare byte, which it never programs |
+| ECC | on the chip, on from power-up (`B0h` bit 4), 8 bits per 512-byte sector; status in `C0h` bits 5:4 |
+| Times (max) | page read 60 µs with ECC, program 700 µs, block erase 10 ms |
+| Bus | SPI mode 0, up to 104 MHz; quad reads `6Bh` and loads `32h` work whenever WP-E (`A0h` bit 1) is 0, the default: no QE bit |
+| At power-up | the whole array protected (`A0h` = `7Ch`): write `00h` before programming or erasing; buffer read mode (`B0h` = `18h`), which the controller needs |
+| ID | `9Fh`, a dummy byte, then `EFh AAh 23h` |
+
+**The pairing.** The formats (contract §9, the image and asset tools, the
+save store) were built on the XT26G08D's 4096-byte pages and 256 KB blocks,
+and a 128 KB Game Boy save does not fit in one 128 KB block's record. So
+`NAND_CTRL` and the ESP32's driver (`esp32/src/hal.c`) both present a pair of
+chip blocks as one: logical block L is chip blocks 2L and 2L + 1, and
+logical page p is page p of each (data 0–2047 and spare 0–127 from the
+first, the rest from the second). Every read, program and erase runs on
+both; a block is bad if either chip block is (spare bytes 0 and 128). The
+partition table is unchanged and ends at 512 MB.
 
 ## How it works
 
@@ -29,9 +43,9 @@ which can also raise PLIC source 4.
 
 | Command | What the controller sends |
 |---|---|
-| PAGE_READ | `13h` + row, poll, then `0Bh` (one line) or `6Bh` (four) + column + dummy, 4352 bytes into the page buffer |
-| PAGE_PROGRAM | `06h`, `02h` or `32h` + column, the 4352-byte buffer, `10h` + row, poll; FAIL if the chip reports P_FAIL |
-| BLOCK_ERASE | `06h`, `D8h` + row, poll; FAIL on E_FAIL |
+| PAGE_READ | for each chip block of the pair: `13h` + row, poll, then `0Bh` (one line) or `6Bh` (four) + column + dummy, 2176 bytes into its half of the page buffer; ECCS is the worse half's |
+| PAGE_PROGRAM | for each: `06h`, `02h` or `32h` + column, its 2176 bytes of the buffer, `10h` + row, poll; FAIL (and stop) if the chip reports P-FAIL |
+| BLOCK_ERASE | for each: `06h`, `D8h` + row, poll; FAIL on E-FAIL |
 | READ_ID, GET_FEATURE, SET_FEATURE, RESET | `9Fh`, `0Fh`, `1Fh`, `FFh` (+ poll) |
 
 **The page buffer.** Bytes 0–4095 are in the NAND_BUF window at
@@ -51,10 +65,10 @@ it.
 
 | Test | Result |
 |---|---|
-| Unit test (`tb/nand_tb.sv`) | pins high-Z without BUS_EN, reset, ID, power-up lock and unlock, QE, factory bad-block mark, erase, page program and read back on one line and on four (1088 words exact each way), SCK at /2, /4 and /8, late sampling, ECC status, a program into a locked block failing, the interrupt; 0 protocol errors |
+| Unit test (`tb/nand_tb.sv`) | pins high-Z without BUS_EN, reset, ID `EFh AAh`, power-up protection and unprotect, ECC and buffer mode, the factory mark of the pair's second chip block, erase, page program and read back on one line and on four (1088 words exact each way, two chip pages each), SCK at /2, /4 and /8, late sampling, ECC status from the second half, a program into a protected array failing, the interrupt; 0 protocol errors (2026-12-06) |
 | SoC (`bench/soc/nand_test.c`) | the CPU drives the same steps through the bus, finds the marked bad block, and programs and reads back a page; 0 protocol errors |
-| Page read on four lines | 17,968 cycles (240 µs at 75 MHz) plus the chip's page load, up to 230 µs: about 9–18 MB/s |
-| Page read on one line | 70,184 cycles, about 4× slower |
+| Page read on four lines | 18,488 cycles (247 µs at 75 MHz) plus the chip's two page loads, up to 60 µs each: about 11–17 MB/s |
+| Page read on one line | 70,688 cycles, about 4× slower |
 
 A 4 MB firmware image therefore loads from NAND in about half a second on
 four lines.
@@ -76,8 +90,9 @@ state lives on the stack in the DTCM):
    ESP32 over UART1 (link protocol v1: COBS frames, CRC-16, at 937 500 baud,
    the divisor from `SYSCTL.SYS_CLK_HZ`) every 20 ms until `HELLO_RSP`
    arrives, and ACKs it. `HELLO_RSP` names the boot slot.
-2. Only then sets `CTRL.BUS_EN` (the NAND handover), resets the NAND and
-   turns on quad reads with ECC.
+2. Only then sets `CTRL.BUS_EN` (the NAND handover), resets the NAND,
+   writes its configuration (ECC on, buffer read mode) and turns on quad
+   reads.
 3. In `fw_a` or `fw_b`, skipping blocks with the factory bad mark: the
    header page (magic, version 1, header CRC, type 2 firmware, length,
    `load_addr` and `entry` inside RAM), then the payload from the next page
@@ -134,11 +149,11 @@ rewrite and delete. Mounting reads page 0 of each of the 128 blocks.
 | Test | Result |
 |---|---|
 | `make save_host_test` (PC, fake NAND that enforces in-order programming) | records from 0 to 253 952 bytes, rewrites, deletes and remounts. A power cut at every step of a rewrite (7) and of a delete (6) always leaves the old or the new version and a working store. An uncorrectable page falls back to the copy before. A failed program moves the record and marks the block. 2000 rewrites of one key spread the erases evenly (83–84 per block). A full store still rewrites and deletes. 192 checks |
-| `make zephyr_save_test` (SoC with the NAND model, block 130 bad) | ID `0B37`, the bad block skipped (127 free), 100 B / 32 KB / 96 KB written and read back, three rewrites, a delete, all intact after a remount; 570 page reads, 71 programs, 4 erases, 0 protocol errors |
+| `make zephyr_save_test` (SoC with the NAND model, block 130 bad) | ID `EFAA`, the bad block skipped (127 free), 100 B / 32 KB / 96 KB written and read back, three rewrites, a delete, all intact after a remount; 1140 chip page reads, 142 programs, 8 erases (two per logical one), 0 protocol errors (2026-12-06, W25N04KV model) |
 
 The simulation's times are CPU time: its NAND model is far faster than the
 real part. The CPU copies each page word by word and checks its CRC, which
 costs about 0.3 M cycles a page on the first core. Mount takes about 250 ms
-at 75 MHz. On the board, add the NAND's own 230 µs per page read, 750 µs
-per page program and up to 10 ms per erase.
+at 75 MHz. On the board, add the NAND's own 2 × 60 µs per page read,
+2 × 700 µs per page program and up to 2 × 10 ms per erase.
 

@@ -1,0 +1,152 @@
+diff --git a/components/esp_hw_support/sleep_modes.c b/components/esp_hw_support/sleep_modes.c
+index 453cda7..d86eb64 100644
+--- a/components/esp_hw_support/sleep_modes.c
++++ b/components/esp_hw_support/sleep_modes.c
+@@ -258,7 +258,19 @@ static int spinlock_rtc_deep_sleep;
+ #define RTC_DEEP_SLEEP_EXIT_CRITICAL()    irq_unlock(spinlock_rtc_deep_sleep);
+ 
+ static const char *TAG = "sleep";
+-static RTC_FAST_ATTR bool s_adc_tsen_enabled = false;
++
++/* Watch 1: Zephyr's simple boot cannot load an image with RTC memory
++ * segments, and light sleep alone does not need them: keep the deep-sleep
++ * wake stub and these flags in ordinary memory (the ROM's wake address is
++ * then left alone) */
++#if defined(CONFIG_ESP_SIMPLE_BOOT) && defined(CONFIG_PM)
++#define W1_NO_RTC_SEGMENTS 1
++#define W1_RTC_FAST_ATTR
++#else
++#define W1_RTC_FAST_ATTR RTC_FAST_ATTR
++#endif
++
++static W1_RTC_FAST_ATTR bool s_adc_tsen_enabled = false;
+ //in this mode, 2uA is saved, but RTC memory can't use at high temperature, and RTCIO can't be used as INPUT.
+ static bool s_ultra_low_enabled = false;
+ 
+@@ -293,7 +305,13 @@ static void gpio_deep_sleep_wakeup_prepare(void);
+ 
+ #if SOC_RTC_FAST_MEM_SUPPORTED
+ #if SOC_PM_SUPPORT_DEEPSLEEP_CHECK_STUB_ONLY
+-static RTC_FAST_ATTR esp_deep_sleep_wake_stub_fn_t wake_stub_fn_handler = NULL;
++static W1_RTC_FAST_ATTR esp_deep_sleep_wake_stub_fn_t wake_stub_fn_handler = NULL;
++
++#ifdef W1_NO_RTC_SEGMENTS
++void esp_set_deep_sleep_wake_stub_default_entry(void)
++{
++}
++#else
+ 
+ static void RTC_IRAM_ATTR __attribute__((used, noinline)) esp_wake_stub_start(void)
+ {
+@@ -340,6 +358,7 @@ void RTC_IRAM_ATTR esp_set_deep_sleep_wake_stub_default_entry(void)
+ #endif
+     esp_rom_set_rtc_wake_addr((esp_rom_wake_func_t)esp_wake_stub_entry, rtc_fast_length);
+ }
++#endif // W1_NO_RTC_SEGMENTS
+ #endif // SOC_PM_SUPPORT_DEEPSLEEP_CHECK_STUB_ONLY
+ 
+ /* Wake from deep sleep stub
+diff --git a/zephyr/esp32s3/include/bt/esp_bt.h b/zephyr/esp32s3/include/bt/esp_bt.h
+index c3a6b8c..5b9ca09 100644
+--- a/zephyr/esp32s3/include/bt/esp_bt.h
++++ b/zephyr/esp32s3/include/bt/esp_bt.h
+@@ -168,8 +168,16 @@ typedef void (* btdm_vnd_ol_task_func_t)(void *param);
+ 
+ /* Zephyr hardcoded values that those not require Kconfig */
+ #define CONFIG_ESP32_BT_CTLR_MODE_EFF 1
++#ifdef CONFIG_PM
++/* Watch 1: modem sleep, so the system can light-sleep between connection
++ * events; the main crystal is the sleep clock and stays on in light sleep */
++#define CONFIG_ESP32_BT_CTLR_SLEEP_MODE_EFF 1
++#define CONFIG_ESP32_BT_CTLR_SLEEP_CLOCK_EFF 1
++#define CONFIG_ESP32_BT_CTLR_MAIN_XTAL_PU_DURING_LIGHT_SLEEP 1
++#else
+ #define CONFIG_ESP32_BT_CTLR_SLEEP_MODE_EFF 0
+ #define CONFIG_ESP32_BT_CTLR_SLEEP_CLOCK_EFF 0
++#endif
+ #define CONFIG_BT_LE_50_FEATURES_SUPPORTED 1
+ #define CONFIG_ESP32_BT_CTLR_HCI_TL_EFF 1
+ 
+@@ -823,6 +831,12 @@ esp_bt_sleep_clock_t esp_bt_get_lpclk_src(void);
+  */
+ bool esp_bt_controller_is_sleeping(void);
+ 
++/**
++ * @brief Watch 1: whether the controller lets the system light-sleep now
++ *        (it is off, or in modem sleep until a wake-up timer it has set)
++ */
++bool esp_bt_controller_light_sleep_ok(void);
++
+ /**
+  * @brief Request the Controller to wakeup from sleeping state during sleep mode
+  *
+diff --git a/zephyr/esp32s3/src/bt/esp_bt_adapter.c b/zephyr/esp32s3/src/bt/esp_bt_adapter.c
+index 2b5cb95..bab8aa3 100644
+--- a/zephyr/esp32s3/src/bt/esp_bt_adapter.c
++++ b/zephyr/esp32s3/src/bt/esp_bt_adapter.c
+@@ -839,11 +839,17 @@ static void btdm_sleep_enter_phase2_wrapper(void)
+ 		} else {
+ 			assert(0);
+ 		}
++#ifdef CONFIG_PM
++		s_lp_stat.pm_lock_released = 1;   /* the system may light-sleep */
++#endif
+ 	}
+ }
+ 
+ static void btdm_sleep_exit_phase3_wrapper(void)
+ {
++#ifdef CONFIG_PM
++	s_lp_stat.pm_lock_released = 0;
++#endif
+ 	if (btdm_controller_get_sleep_mode() == ESP_BT_SLEEP_MODE_1) {
+ 		if (s_lp_stat.phy_enabled == 0) {
+ 			esp_phy_enable(PHY_MODEM_BT);
+@@ -870,6 +876,10 @@ static void IRAM_ATTR btdm_sleep_exit_phase0(void *param)
+ {
+ 	assert(s_lp_cntl.enable == 1);
+ 
++#ifdef CONFIG_PM
++	s_lp_stat.pm_lock_released = 0;
++#endif
++
+ 	int event = (int) param;
+ 	if (event == BTDM_ASYNC_WAKEUP_SRC_VHCI || event == BTDM_ASYNC_WAKEUP_SRC_DISA) {
+ 		btdm_wakeup_request();
+@@ -887,6 +897,10 @@ static void IRAM_ATTR btdm_sleep_exit_phase0(void *param)
+ 
+ static void IRAM_ATTR btdm_slp_tmr_callback(void *arg)
+ {
++#ifdef CONFIG_PM
++	(void)(arg);
++	r_btdm_vnd_offload_post(BTDM_VND_OL_SIG_WAKEUP_TMR, (void *)BTDM_ASYNC_WAKEUP_SRC_TMR);
++#endif
+ }
+ 
+ static bool async_wakeup_request(int event)
+@@ -1116,6 +1130,10 @@ static esp_err_t btdm_low_power_mode_init(esp_bt_controller_config_t *cfg)
+ 		s_lp_cntl.no_light_sleep = 0;
+ 
+ 		if (s_lp_cntl.enable) {
++#ifdef CONFIG_PM
++			/* wake the system ahead of the controller (see phase1) */
++			s_lp_cntl.wakeup_timer_required = 1;
++#endif
+ #if CONFIG_MAC_BB_PD
+ 			if (!btdm_deep_sleep_mem_init()) {
+ 				err = ESP_ERR_NO_MEM;
+@@ -1662,6 +1680,14 @@ esp_err_t esp_bt_sleep_disable (void)
+ 	return status;
+ }
+ 
++bool esp_bt_controller_light_sleep_ok(void)
++{
++	if (btdm_controller_status != ESP_BT_CONTROLLER_STATUS_ENABLED) {
++		return true;
++	}
++	return s_lp_cntl.enable && !s_lp_cntl.no_light_sleep && s_lp_stat.pm_lock_released;
++}
++
+ bool esp_bt_controller_is_sleeping(void)
+ {
+ 	if (btdm_controller_status != ESP_BT_CONTROLLER_STATUS_ENABLED ||

@@ -30,19 +30,20 @@
 #define ID_DRV2605L   7
 
 /*
- * The LRA0825BC-0167F (INEED spec LM-0010): 1.2 Vrms rated, 0.1-1.25 Vrms
- * operating, 240 Hz. With the default 300 us sample time:
+ * A 6 x 2.5 mm coin LRA (INEED LRA0625 / Vybronics VG0625002U class): 0.7
+ * Vrms rated, 0.1-0.75 Vrms operating, 260 Hz. With the default 300 us
+ * sample time:
  *   RATED_VOLTAGE = V_rms x sqrt(1 - (4 x 300 us + 300 us) x f) / 20.58 mV
- *                 = 1.2 x sqrt(1 - 0.0015 x 240) / 0.02058          = 47
+ *                 = 0.7 x sqrt(1 - 0.0015 x 260) / 0.02058          = 27
  *   OD_CLAMP      = V_max / (21.32 mV x sqrt(1 - 800 us x f))
- *                 = 1.25 / (0.02132 x sqrt(1 - 0.192))              = 65
+ *                 = 0.75 / (0.02132 x sqrt(1 - 0.208))              = 39
  *   DRIVE_TIME    = (half a period - 0.5 ms) / 0.1 ms
- *                 = (2.083 - 0.5) / 0.1                             = 16
+ *                 = (1.923 - 0.5) / 0.1                             = 14
  * Check them against the real part at bring-up: auto-calibration fails
  * (DIAG_RESULT) if they are far off.
  */
-const struct w1_haptic_lra w1_haptic_lra0825 = {
-	.rated_voltage = 47, .od_clamp = 65, .drive_time = 16,
+const struct w1_haptic_lra w1_haptic_lra0625 = {
+	.rated_voltage = 27, .od_clamp = 39, .drive_time = 14,
 };
 
 static int wr(struct w1_haptic *h, uint8_t reg, uint8_t v)

@@ -1589,7 +1589,7 @@ ifneq ($(SOC_CPU),v2)
 	@$(MAKE) --no-print-directory SOC_CPU=v2 B=$(B) nand_test
 else
 	@$(MAKE) --no-print-directory SOC_CPU=v2 B=$(B) $(NDB)/vlt/ntb $(NDB)/soc/zsim $(NDB)/nand_test.hex
-	@ok=1; r=$$(./$(NDB)/vlt/ntb +bad=5 +ecc_row=451 +ecc=1 | grep -E "^NAND"); echo "unit: $$r"; \
+	@ok=1; r=$$(./$(NDB)/vlt/ntb +bad=5 +ecc_row=963 +ecc=1 | grep -E "^NAND"); echo "unit: $$r"; \
 	echo "$$r" | grep -q "NAND PASS" || ok=0; \
 	./$(NDB)/soc/zsim +ram=$(NDB)/nand_test.hex +words=$$(wc -l < $(NDB)/nand_test.hex) +bad=2 > $(NDB)/soc.log; \
 	echo "SoC: $$(grep -E '^(NAND|bad|ID)' $(NDB)/soc.log | tr '\n' ' ')$$(grep -E '^#NAND' $(NDB)/soc.log)"; \
@@ -1920,6 +1920,18 @@ esp_host_test:
 	./$(B)/esp32/test_haptic | tee $(B)/esp32/test_haptic.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_haptic.log
 	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_charger tests/esp32/test_charger.c esp32/w1esp/w1_charger.c
+	./$(B)/esp32/test_charger | tee $(B)/esp32/test_charger.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_charger.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_crown tests/esp32/test_crown.c esp32/w1esp/w1_crown.c -lm
+	./$(B)/esp32/test_crown | tee $(B)/esp32/test_crown.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_crown.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_imgw tests/esp32/test_imgw.c esp32/w1esp/w1_imgw.c $(W1LINK_SRC) $(W1ESP_SRC)
+	./$(B)/esp32/test_imgw | tee $(B)/esp32/test_imgw.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_imgw.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
 	  -o $(B)/esp32/test_gowin tests/esp32/test_gowin.c esp32/w1esp/w1_gowin.c
 	./$(B)/esp32/test_gowin | tee $(B)/esp32/test_gowin.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_gowin.log
@@ -1993,11 +2005,22 @@ esp32_build:
 	@! grep -q "warning:" $(B)/esp32.log
 	@echo "esp32_build: $(B)/esp32/zephyr/zephyr.bin, $$(stat -c %s $(B)/esp32/zephyr/zephyr.bin) bytes"
 
+# `make esp32_patches`: the local patches the light sleep needs (src/sleep.c,
+# CONFIG_PM in waveshare.conf and kut1.conf) on the Espressif HAL module:
+# the BT controller's modem sleep, and no RTC memory segments in a simple-boot
+# image (esp32/patches/). Applies once; a second run sees them in place.
+HAL_ESPRESSIF ?= $(HOME)/tools/modules/hal/espressif
+.PHONY: esp32_patches
+esp32_patches:
+	@for p in $(CURDIR)/esp32/patches/hal_espressif-*.patch; do \
+	  if git -C $(HAL_ESPRESSIF) apply --reverse --check $$p 2>/dev/null; then echo "in place: $$(basename $$p)"; \
+	  else git -C $(HAL_ESPRESSIF) apply $$p && echo "applied: $$(basename $$p)"; fi; done
+
 # `make esp32_build_waveshare`: the same firmware for the Waveshare
 # ESP32-S3-Touch-AMOLED-1.43 (no FPGA; its pins in
 # esp32/boards/waveshare_amoled143.overlay; console on its USB-C port).
 .PHONY: esp32_build_waveshare
-esp32_build_waveshare:
+esp32_build_waveshare: esp32_patches
 	@mkdir -p $(B)
 	. $(ZEPHYR_VENV)/bin/activate && LC_ALL=C ZEPHYR_BASE=$(ZEPHYR_BASE) ZEPHYR_TOOLCHAIN_VARIANT=zephyr \
 	  ZEPHYR_SDK_INSTALL_DIR=$(ZEPHYR_SDK) west build -p auto -b esp32s3_devkitc/esp32s3/procpu -d $(B)/esp32_ws esp32 \
@@ -2005,6 +2028,20 @@ esp32_build_waveshare:
 	  > $(B)/esp32_ws.log 2>&1 || { tail -20 $(B)/esp32_ws.log; exit 1; }
 	@! grep -q "warning:" $(B)/esp32_ws.log
 	@echo "esp32_build_waveshare: $(B)/esp32_ws/zephyr/zephyr.bin, $$(stat -c %s $(B)/esp32_ws/zephyr/zephyr.bin) bytes"
+
+# `make esp32_build_kut1`: the firmware for KUT-1, the watch's own board
+# (esp32/boards/kut1.overlay over the DevKitC overlay, with kut1.conf): the
+# FPGA attached, Lite mode on its panel, the expander for the panel's reset
+# and supply, the side button.
+.PHONY: esp32_build_kut1
+esp32_build_kut1: esp32_patches
+	@mkdir -p $(B)
+	. $(ZEPHYR_VENV)/bin/activate && LC_ALL=C ZEPHYR_BASE=$(ZEPHYR_BASE) ZEPHYR_TOOLCHAIN_VARIANT=zephyr \
+	  ZEPHYR_SDK_INSTALL_DIR=$(ZEPHYR_SDK) west build -p auto -b esp32s3_devkitc/esp32s3/procpu -d $(B)/esp32_kut1 esp32 \
+	  -- -DEXTRA_DTC_OVERLAY_FILE=boards/kut1.overlay -DEXTRA_CONF_FILE=kut1.conf \
+	  > $(B)/esp32_kut1.log 2>&1 || { tail -20 $(B)/esp32_kut1.log; exit 1; }
+	@! grep -q "warning:" $(B)/esp32_kut1.log
+	@echo "esp32_build_kut1: $(B)/esp32_kut1/zephyr/zephyr.bin, $$(stat -c %s $(B)/esp32_kut1/zephyr/zephyr.bin) bytes"
 
 # `make esp32_sspi_load`: the ESP32 loads the GW5A over SSPI on the sandbox
 # (contract §8 step 5, D-4; BRINGUP.md step 10): esp32/tests/sspi_load with
@@ -2387,7 +2424,7 @@ $(BOARDB)/sdram_test.elf: bench/soc/sdram_test.c $(SOCB_DEPS)
 $(BOARDB)/coremark.elf: $(SOCB_DEPS) $(CM_SRCS) bench/coremark/core_portme.c bench/coremark/ee_printf.c
 	@mkdir -p $(BOARDB)
 	$(CC) $(SOCB_CFLAGS) -DSOC_TICK_DIV=$(SOC_MHZ) -DCPU_HZ=$(SOC_MHZ)000000 -DITERATIONS=$(CM_BOARD_ITER) \
-	  -DPERFORMANCE_RUN=1 -DFLAGS_STR='"board $(SOC_MHZ) MHz"' -I bench/coremark -I $(COREMARK_DIR) -o $@ $(SOCB_SRCS) $(CM_SRCS)
+	  -DCM_TIMER_US -DPERFORMANCE_RUN=1 -DFLAGS_STR='"board $(SOC_MHZ) MHz"' -I bench/coremark -I $(COREMARK_DIR) -o $@ $(SOCB_SRCS) $(CM_SRCS)
 board_progs: $(BOARDB)/sdram_test.elf $(BOARDB)/coremark.elf
 load: $(if $(ELF),,$(BOARDB)/$(PROG).elf)
 	python3 tools/w1load.py $(or $(ELF),$(BOARDB)/$(PROG).elf) --port $(PORT) --baud $(LOADER_BAUD)
@@ -2591,3 +2628,11 @@ pokeport_frames: pokeport
 	@rm -rf $(POKE_B)/frames && mkdir -p $(POKE_B)/frames
 	W1_SAVE=$(POKE_B)/frames/blank.sav $(POKE_B)/pokeemerald --frames 14000 --period-us 8000 --quiet \
 	  --input common/agbport/emerald_newgame.txt --dump $(POKE_B)/frames --dump-every 200
+
+# ---- the two brothers (docs/watch1/AGENT.md) ----
+# `make agent_test`: the PC gateway (agent/pc/brother.py: the small and the
+# big brother) and the phone's relay (agent/phone/relay.py) against
+# stand-ins for both models and opencode; nothing touches the real models.
+.PHONY: agent_test
+agent_test:
+	@timeout 300 python3 tests/agent/test_brother.py

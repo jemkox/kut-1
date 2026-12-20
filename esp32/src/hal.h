@@ -16,6 +16,8 @@ extern const struct w1_esp_hal hal;
 int hal_init(void);
 /* UART1 bytes, waiting up to wait_ms for the first (0 while it is down) */
 int hal_uart_read(uint8_t *b, size_t n, uint32_t wait_ms);
+/* end a hal_uart_read() wait now (a GPIO interrupt: touch, the expander) */
+void hal_wake(void);
 bool hal_load_slots(struct w1_slot_state *s);
 /* the wall clock (until BLE sets it: the shell's "time" command; persisted
  * to the onboard PCF85063 RTC when present and timezone to NVS) */

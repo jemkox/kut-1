@@ -1,5 +1,12 @@
 # The watch board's power supply (plan)
 
+> **Current power tree (board P127, updated 2026-12-19; read from the board's nets).** Most of this page was written for the earlier design (240 mAh cell, BQ25120A, 6 layers) and is kept for its reasoning. On P127:
+> - **Cell** (round Ø35 × 4.8 mm, ≈530 mAh, TBC) on **VBAT**, through J101 (VBAT, GND, NTC). Fuel gauge **MAX17048** on VBAT.
+> - **Charging:** Würth coil → **BQ51003** (RX_OUT; R804 to VCHG left open until load-tested) → **BQ25180** charger on VCHG, 4.20 V / 100 mA. Its BQ_SYS output is unused: every load hangs on VBAT.
+> - **3V3_AO:** **TPS63900** buck-boost from VBAT (400 mA): ESP32, I2C devices, expander, display logic (the panel's own supply comes from VBAT through LCD_VCI_EN).
+> - **FPGA_PWR_EN** switches the rest: **TPS22916** load switch 3V3_AO → **3V3_SW** (FPGA I/O, NAND); **TPS62841** VBAT → **1V0_SW** (0.95 V core); **TPS62840** VBAT → **1V8_SW**; **TLV74112** 1V8_SW → **1V2_SW**.
+> - Open power items: `docs/watch1/STATUS.md` (A6, A10, B2).
+
 Status (2026-11-14): a plan for the schematic, from the parts' datasheets:
 - UG985 / UG704 for the FPGA (`PCB_PLAN.md`);
 - the ESP32-S3-PICO-1 datasheet v1.2;
@@ -106,21 +113,33 @@ datasheets changed:
 - **No always-on 1.8 V rail:** the current heart-rate part, the
   MAXM86161A, has its own LDO and runs from one 3.0–5.5 V supply (VLED,
   from 3V3_AO). The expander turns its LDO on (`PPG_LDO_EN`).
-- **The charger** (BQ25120A): 150 mA charge (ISET 1.33 kΩ), 400 mA input
-  limit (ILIM 499 Ω), 10 % termination (IPRETERM 4.99 kΩ), TS on the
-  datasheet's 14 kΩ / 14.3 kΩ divider since the cell has no NTC. CD comes
+- **The charger is now a BQ25180** (2026-12-06: the BQ25120A was out of
+  stock at LCSC). A linear charger with a power path, 8 balls, set over I2C
+  (6Ah): at start-up the firmware (`esp32/w1esp/w1_charger.c`) turns its
+  I2C watchdog off and sets 150 mA charge, 4.20 V, 10 % termination,
+  VINDPM 4.5 V and the TS function off; until then it charges at its
+  10 mA default. TS/MR has the fixed 10 kΩ to ground the datasheet asks for
+  without a thermistor (SLUSE99C 8.3.13.1): left open, the pin reads as
+  too cold and the charger would not charge a flat cell before the
+  firmware runs. The case button is on the expander's P1_6 only, with a
+  100 kΩ pull-up (2026-12-06): on TS/MR a press under 300 ms raised
+  nothing, and ship mode and the long-press reset cannot switch the watch
+  off anyway, because SYS carries only its 10 µF and the system runs from
+  the cell. The 1.8 V buck is the TPS62840 in its WCSP-6 for the same
+  reason. What follows describes the BQ25120A it replaced. CD comes
   from the expander's P1_5 (low: Hi-Z on battery, charging on the charger;
   high: active battery mode, where its I2C runs — table 1 and §9.3.2);
   LSCTRL is grounded; its 1.8 V buck keeps the inductor and capacitors the
   datasheet asks for but powers nothing.
-- **The case button** goes to the charger's MR: a long press resets, a
-  short one wakes the watch from ship mode or interrupts the ESP32 through
-  `CHG_INT_N`.
+- **The case button** (until 2026-12-06) went to the BQ25120A's MR: a long
+  press reset, a short one woke the watch from ship mode or interrupted the
+  ESP32 through `CHG_INT_N`.
 
-## Still to settle
+## Since this plan (2026-12-09)
 
-1. The FPGA's draw (the devkit), to confirm 1V0_SW and the 3V3_AO budget.
-2. DS1103's power-up order, if any.
-3. VDD12M with MIPI unused (Gowin).
-4. Parts in stock at LCSC in the sizes the board takes: TPS63900,
-   TPS62840, TPS22916, TLV741P, 74LVC1G04, the oscillator and the crystal.
+Settled: the FPGA's draw, measured on the devkit (`BATTERY.md`: ≈80 mW
+for the SoC, ≈150 mW for the game's design), confirms 1V0_SW; the parts
+were changed to ones LCSC stocks (`hw/watch1/SHOPPING.md`). Still open,
+in `STATUS.md` ("Open items"): DS1103's power-up order and VDD12M (B9),
+the charger's start-up settings, which the firmware does not apply yet
+(B2), and the 400 mA buck-boost's peaks (B3).

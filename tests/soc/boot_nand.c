@@ -288,12 +288,13 @@ static void page_read(uint32_t row)
 }
 
 /* the next good block at or after blk; bad = factory mark in spare byte 0
- * of page 0 */
+ * or 128 of page 0 (one per chip block of the pair, §9.1) */
 static uint32_t good_block(uint32_t blk, uint32_t end)
 {
 	for (; blk < end; blk++) {
 		page_read(blk * BLOCK_PAGES);
-		if ((REG(NAND + N_SPARE) & 0xFF) == 0xFF) {
+		if ((REG(NAND + N_SPARE) & 0xFF) == 0xFF &&
+		    (REG(NAND + N_SPARE + 128) & 0xFF) == 0xFF) {
 			return blk;
 		}
 		puts0("NAND BOOT bad block ");
@@ -328,10 +329,10 @@ void boot_main(void)
 	end = (part + PART_BYTES) / (PAGE * BLOCK_PAGES);
 
 	/* the NAND handover: drive the pins only now; SCK = sys_clk / 4,
-	 * ECC on and quad enabled (B0h = 11h) */
+	 * ECC on and buffer read mode (B0h = 18h, the defaults) */
 	REG(NAND + N_CTRL) = 1u | (1u << 8);
 	nand_cmd(NC_RESET);
-	REG(NAND + N_FEAT) = 0xB0 | (0x11 << 8);
+	REG(NAND + N_FEAT) = 0xB0 | (0x18 << 8);
 	nand_cmd(NC_SET_FEAT);
 	REG(NAND + N_CTRL) = 1u | 2u | (1u << 8);
 

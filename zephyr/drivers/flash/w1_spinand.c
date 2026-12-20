@@ -8,8 +8,8 @@
  * data goes through the 4 KB NAND_BUF window, the spare bytes through
  * NAND_CTRL + 0x100, both a word at a time.
  *
- * At init: RESET, unlock every block (feature A0h = 0), ECC on and quad
- * (B0h = 11h), CTRL.QUAD. The pins are the boot ROM's to hand over: it
+ * At init: RESET, unprotect the array (status register A0h = 0), ECC on
+ * and buffer read mode (B0h = 18h, the W25N04KV's defaults), CTRL.QUAD. The pins are the boot ROM's to hand over: it
  * sets CTRL.BUS_EN after the ESP32's HELLO_RSP (§8); with
  * CONFIG_W1_SPINAND_TAKE_BUS the driver sets it itself.
  * SPDX-License-Identifier: Apache-2.0
@@ -171,7 +171,7 @@ bool w1_nand_is_bad(uint32_t block)
 	}
 	k_mutex_lock(&lock, K_FOREVER);
 	st = op(C_READ, block * W1_NAND_PAGES, 0);
-	bad = st < 0 || (rd(SPARE) & 0xFF) != 0xFF;
+	bad = st < 0 || (rd(SPARE) & 0xFF) != 0xFF || (rd(SPARE + 128) & 0xFF) != 0xFF;
 	k_mutex_unlock(&lock);
 	return bad;
 }
@@ -286,7 +286,7 @@ static int w1_spinand_init(void)
 	wr(CTRL, ctrl | CTRL_BUS_EN);
 	ready = true;
 	if (op(C_RESET, 0, 0) < 0 || op(C_SET, 0, 0xA0) < 0 ||
-	    op(C_SET, 0, 0xB0 | 0x11 << 8) < 0) {
+	    op(C_SET, 0, 0xB0 | 0x18 << 8) < 0) {
 		LOG_ERR("NAND does not answer");
 		ready = false;
 		return 0;

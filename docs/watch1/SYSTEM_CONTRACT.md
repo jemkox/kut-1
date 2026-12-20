@@ -1,9 +1,11 @@
 # Watch 1 — System Contract
 
+> **Rev 1.32 (2026-12-19):** the hardware parts of this contract (§1, §7.4, §7.5, D-16 to D-21, §17) now follow the frozen design: board **P127** (8 layers) in the CNC case **A10**. Interfaces, registers and the link protocol are unchanged. Open hardware items: `docs/watch1/STATUS.md`.
+
 | | |
 |---|---|
 | Document | `docs/SYSTEM_CONTRACT.md` |
-| Revision | **1.26 (2026-12-05)**: the rev 1.0 interface freeze, plus additions the freeze rules allow (§16). |
+| Revision | **1.32 (2026-12-19)**: the rev 1.0 interface freeze, plus additions the freeze rules allow (§16). |
 | Scope | FPGA SoC memory map, Wishbone bus rules, interrupt map, ESP32-S3 ↔ FPGA configuration, link and power protocols, NAND layout, case |
 | Consumers | CPU/SoC RTL and peripheral RTL (Claude; Qwen retired 2026-11-11), ESP32-S3 Zephyr firmware, FPGA Zephyr SoC/board port, FPGA boot ROM, PCB schematic |
 | OS | **Zephyr on both processors.** The FPGA CPU runs Zephyr in M-mode; there is no Linux. |
@@ -35,7 +37,7 @@ The words **SHALL**, **SHOULD** and **MAY** are normative. Anything marked **TBC
                                    (always-on rail)        (closed only while the FPGA is powered)
 ```
 
-The whole stack sits in a 43 mm 316L pilot case (§17).
+The whole stack sits in our own CNC case, A10: titanium Gr5 mid-case and crown anodised bronze-gold, tan PEEK back (§17, rev 1.32; it was the Zeblaze GTR 3 Pro donor case in rev 1.31).
 
 ```
 
@@ -181,8 +183,13 @@ Additions at system level:
 
 ### 5.4 NAND_CTRL — `0x1000_3000` (register map rev 1.11)
 
-The watch's SPI NAND, XTX **XT26G08D** (D-3): 4096 + 256-byte pages, 64
-pages a block, 4096 blocks, on-die ECC (8 bits per 528 bytes, always on).
+The watch's SPI NAND, Winbond **W25N04KV** (D-3, rev 1.29): 2048 + 128-byte
+pages, 64 pages a block, 4096 blocks, on-die ECC (8 bits per 512 bytes, on
+from power-up). The controller pairs the chip's blocks, so software sees
+the geometry of §9.1: **4096 + 256-byte pages, 64 pages a block, 2048
+blocks**. Logical block L is chip blocks 2L and 2L + 1, and every command
+runs on both. Logical page p is page p of each: bytes 0–2047 and spare 0–127
+from block 2L, bytes 2048–4095 and spare 128–255 from block 2L + 1.
 Requirements, unchanged since rev 0.4:
 
 - It SHALL keep **all NAND pins high-Z after configuration** until software sets `CTRL.BUS_EN`. The boot ROM sets that bit **only after** it receives `HELLO_RSP` (§8). This is the hardware half of the NAND handover.
@@ -193,15 +200,15 @@ It is command based: software writes `ROW` (and `FEAT`), then `CMD`. The control
 
 | Offset | Name | Bits |
 |---|---|---|
-| `0x000` | CTRL | `[0]` BUS_EN (drive the pins), `[1]` QUAD (page data on four lines: `6Bh` reads, `32h` loads; needs the NAND's QE bit), `[2]` IRQ_EN, `[3]` LATE (sample read data at the end of SCK high instead of its rising edge), `[15:8]` DIV: SCK = sys_clk / (2 (DIV + 1)) |
-| `0x004` | STATUS | `[0]` BUSY (RO), `[1]` DONE (W1C), `[2]` FAIL (W1C: program or erase failed, timeout, or a command with BUS_EN clear), `[3]` TIMEOUT (W1C), `[7:4]` ECCS of the last page read (RO: `0000` clean, `xx01` corrected, `xx10` uncorrectable, `xx11` corrected at the limit: refresh the block), `[15:8]` last NAND status byte (`C0h`) |
+| `0x000` | CTRL | `[0]` BUS_EN (drive the pins), `[1]` QUAD (page data on four lines: `6Bh` reads, `32h` loads; always available on the W25N04KV while its WP-E bit is 0, the default), `[2]` IRQ_EN, `[3]` LATE (sample read data at the end of SCK high instead of its rising edge), `[15:8]` DIV: SCK = sys_clk / (2 (DIV + 1)) |
+| `0x004` | STATUS | `[0]` BUSY (RO), `[1]` DONE (W1C), `[2]` FAIL (W1C: program or erase failed, timeout, or a command with BUS_EN clear), `[3]` TIMEOUT (W1C), `[7:4]` ECCS of the last page read, the worse of its two halves (RO: `0000` clean, `xx01` corrected, `xx10` uncorrectable, `xx11` corrected above the chip's bit-flip threshold: refresh the block), `[15:8]` last NAND status byte (`C0h`) |
 | `0x008` | CMD | write starts: 1 PAGE_READ, 2 PAGE_PROGRAM (the whole page buffer), 3 BLOCK_ERASE, 4 READ_ID, 5 GET_FEATURE, 6 SET_FEATURE, 7 RESET |
-| `0x00C` | ROW | `[17:0]` page address: block × 64 + page |
+| `0x00C` | ROW | `[17:0]` logical page address: block × 64 + page (block < 2048) |
 | `0x010` | FEAT | `[7:0]` feature address, `[15:8]` value to set, `[23:16]` value read (RO) |
-| `0x014` | ID | `[7:0]` manufacturer (`0Bh`), `[15:8]` device (`37h`) |
+| `0x014` | ID | `[7:0]` manufacturer (`EFh`), `[15:8]` device (`AAh`) |
 | `0x100`–`0x1FC` | SPARE | page bytes 4096–4351 |
 
-The NAND powers up with every block locked: software clears feature `A0h` before programming or erasing, and sets `B0h` = `11h` (ECC on, QE) for quad transfers.
+The NAND powers up with the whole array protected (status register `A0h` = `7Ch`): software writes `A0h` = `00h` before programming or erasing. `B0h` = `18h` (ECC on, buffer read mode) is its power-up value; software that writes `B0h` keeps BUF (bit 3) set, because the controller's reads need a column address. Rev 1.29: FEAT's "features" are the W25N04KV's status registers, at the same addresses.
 
 ### 5.5 PWM — removed
 
@@ -419,28 +426,28 @@ While `FPGA_PWR_EN = 0`, the ESP32 **SHALL NOT drive high** any net in the switc
 
 | Device | 7-bit address | Function | Where |
 |---|---|---|---|
-| LSM6DSO | 0x6B (SA0 high; 0x6A is the BQ25120A) | IMU with a hardware step counter: wrist tilt, tap, steps, motion, gesture samples (rev 1.9, replaces the BMI270, which LCSC marks not for new designs) | Main board |
+| LSM6DSV16X | 0x6B (SA0 high; 0x6A is the charger) | IMU with a hardware step counter: wrist tilt, tap, steps, motion, gesture samples (rev 1.9 LSM6DSO, replacing the BMI270; LSM6DSV16X since the 2026-12-05 parts pass, same package and pins) | Main board |
 | CST820 | 0x15 (confirmed by the module maker, rev 1.14) | Touch, on the display FPC (rev 1.10, was FT3168 at 0x38). Read 15 bytes from register `00h`: byte 2 is the number of fingers, then 6 bytes each with 12-bit x and y (Hynitron driver `hyn_cst8xxT.c`); register `A7h` is chip and firmware info, command `E503h` deep sleep. Over 100 Hz reports; 1.9 mA active, 10 µA standby (it enters standby after 2 s without touch), 2 µA asleep | Display |
 | DRV2605L | 0x5A | Haptic driver for the LRA | Main board |
 | MAX17048 | 0x36 | Fuel gauge | Main board |
 | TCA6416A | 0x20 | 16-bit GPIO expander | Main board |
-| BQ25120A | 0x6A | Charger, buck, LDO | Main board |
-| BMM150 | 0x10–0x13 | Compass (optional, rev 1.8: not fitted unless the budget allows) | Main board, away from the crown magnet and LRA |
-| TMAG5273 | 0x35 (variant-dependent, TBC) | Crown magnet angle | Main board, next to the crown |
+| BQ25180 | 0x6A | Charger (rev 1.29, was BQ25120A) | Main board |
+| BMM150 | **0x12** on P127 (CSB high, SDO low; rev 1.32, the overlay had 0x10) | Compass (rev 1.31: fitted; rev 1.8 had left it out for the budget) | Main board at 1 o'clock, away from the LRA (3 o'clock) and the charging magnets; hard-iron offsets calibrated in firmware |
+| TMAG5273A1 | 0x35 (the A1's default) | Crown magnet angle (U603, **fitted since rev 1.32**: the A10 crown turns a diametrically magnetised ring; `esp32/w1esp/w1_crown.c`) | Main board, about 8.6 mm from the magnet |
 
 | MAXM86161A | 0x62 | PPG: heart rate, SpO2, HRV (back in, rev 1.9) | Back layer, centre of the Qi coil, under the caseback window |
 | MAX30208 | 0x50 (0x51 until GPIO0 is set to INTB) | Skin temperature (back in, rev 1.9) | Back layer, beside the PPG |
 
-Addresses are the parts' defaults; confirm them against the exact variants ordered. **No two defaults clash** (the LSM6DSO is strapped to 0x6B to stay clear of the BQ25120A).
+Addresses are the parts' defaults; confirm them against the exact variants ordered. **No two defaults clash** (the IMU is strapped to 0x6B to stay clear of the BQ25180 at 0x6A).
 
 | Expander pin | Signal | Dir | Notes |
 |---|---|---|---|
 | P0_0 | `LCD_RST_N` | out | |
 | P0_1 | `TOUCH_RST_N` | out | |
 | P0_2 | `PPG_INT` | in | MAXM86161 interrupt (back in use, rev 1.9) |
-| P0_3 | `HALL_INT` | in | Crown turned |
-| P0_4 | `CHG_INT` | in | BQ25120A interrupt |
-| P0_5 | `CHG_PRESENT` | in | Charger input power good (the case's charging pins; was `QI_PRESENT`) |
+| P0_3 | `HALL_INT` | in | Crown turned (TMAG5273 threshold interrupt while the watch sleeps, rev 1.32) |
+| P0_4 | `CHG_INT` | in | BQ25180 interrupt (rev 1.28) |
+| P0_5 | spare | — | was the charger's power-good; the BQ25180 reports it over I2C (rev 1.28) |
 | P0_6 | `FG_ALRT_N` | in | MAX17048 alert (rev 1.26; was `BARO_INT`, the barometer is dropped) |
 | P0_7 | `MAG_DRDY` | in | |
 | P1_0 | `TEMP_INT` | in | |
@@ -448,15 +455,15 @@ Addresses are the parts' defaults; confirm them against the exact variants order
 | P1_2 | `LCD_VCI_EN` | out | The panel's VBAT supply on (its VCI_EN pin, rev 1.26) |
 | P1_3 | `PPG_LDO_EN` | out | MAXM86161A's internal LDO on (rev 1.26) |
 | P1_4 | `HAPTIC_EN` | out | DRV2605L EN (rev 1.26) |
-| P1_5 | `CHG_CD` | out | BQ25120A CD: low = Hi-Z on battery and charge on the charger; high = active battery mode, the charger's I2C up (rev 1.27) |
-| P1_6 | `BTN_N` | in | the case button (also the charger's MR; pulled up to BAT inside the charger, the expander is 5 V tolerant) (rev 1.27) |
+| P1_5 | spare | — | was the BQ25120A's CD (rev 1.27); the BQ25180 has none (rev 1.28) |
+| P1_6 | `BTN_N` | in | J103, 100 kΩ to 3V3_AO. **A10 has no push button (rev 1.32)**: J103 takes a bench switch only (rev 1.29: no longer on the charger's TS/MR) |
 | P1_7 | spare | — | |
 
 Touch latency through the expander (interrupt, expander read, touch read) is roughly 0.2 ms, well under a 16 ms frame.
 
 ### 7.5 Audio (rev 1.12; two microphones since rev 1.20)
 
-The case (Zeblaze GTR 3 Pro) has a speaker grille (two slots, on the side opposite the button) and **two microphone holes**, one on each side (one beside the grille, one beside the button), so the watch gets a speaker and two microphones, all on the ESP32-S3's I2S bus (they share the clocks):
+*(Rev 1.32: A10 has its own speaker vent and two microphone ports; the speaker part is TBC, STATUS A9. The donor text follows.)* The case (Zeblaze GTR 3 Pro) has a speaker grille (two slots, on the side opposite the button) and **two microphone holes**, one on each side (one beside the grille, one beside the button), so the watch gets a speaker and two microphones, all on the ESP32-S3's I2S bus (they share the clocks):
 
 | Part | Job |
 |---|---|
@@ -495,9 +502,9 @@ The boot ROM SHALL NOT touch NAND until it has received `HELLO_RSP`. That messag
 
 ## 9. NAND layout and image format
 
-### 9.1 Geometry (rev 1.11: XTX XT26G08D)
+### 9.1 Geometry (rev 1.29: Winbond W25N04KV, as NAND_CTRL presents it)
 
-4096-byte page + 256-byte spare, 64 pages per block (256 KB block), 4096 blocks (1 GB), on-die ECC always on. At most 80 bad blocks from the factory; block 0 is good. The partition offsets of §9.2 are all multiples of 256 KB, so they are unchanged.
+4096-byte page + 256-byte spare, 64 pages per block (256 KB block), 2048 blocks (512 MB), on-die ECC on. Each block is a pair of the chip's 128 KB blocks (§5.4); the ESP32's NAND driver pairs them the same way, so both sides see one layout. A block is **bad if either chip block is**: the chip's factory mark is spare byte 0 of its page 0, so the pair's marks are spare bytes **0 and 128** of page 0. The chip has at least 4016 good blocks of 4096 (so at most 80 bad pairs); chip block 0 is good. The partition offsets of §9.2 are all multiples of 256 KB and end below 512 MB, so they are unchanged; `assets` ("rest") is about 368 MB.
 
 ### 9.2 Fixed partition layout
 
@@ -515,7 +522,7 @@ The boot ROM SHALL NOT touch NAND until it has received `HELLO_RSP`. That messag
 | `0x0800_0000` | 16 MB | `csave`: console save files (§13.4) | ESP32 only |
 | `0x0900_0000` | rest | `assets`: asset packs (games, GIFs, your own ROM dumps) | ESP32 (upload over BLE) |
 
-- Every partition except `save` uses **skip-bad-block** linear storage. A block whose factory bad-block marker (spare byte 0 of page 0, page byte 4096) is not `0xFF` is skipped, and the image continues in the next good block. Partition sizes leave at least 3× headroom over the expected image size (bitstream: about 1 MB on the GW5A-25).
+- Every partition except `save` uses **skip-bad-block** linear storage. A block whose factory bad-block markers (spare bytes 0 and 128 of page 0, page bytes 4096 and 4224) are not both `0xFF` is skipped, and the image continues in the next good block. Partition sizes leave at least 3× headroom over the expected image size (bitstream: about 1 MB on the GW5A-25).
 - The ESP32 SHALL write only `bit_*`, `bit_apps`, `fw_*`, `csave` and `assets`, and only while the FPGA is off. **The ESP32 never touches `save`.**
 - The `assets` index format and the `save` slot format are defined with the SDK (D-8).
 
@@ -858,7 +865,7 @@ Console cores keep their own licences (most MiSTer cores are GPL), and the publi
 |---|---|---|
 | **D-1** | Idle power / dual mode | **Adopted (rev 0.3).** Lite mode: FPGA off, ESP32 drives the display. Full mode: FPGA + Zephyr for games and apps. See §1, §7, §11. |
 | D-2 | CPU ISA and modes | **RV32IMC + Zicsr, Zifencei, Zicntr, Zihpm, Zba, Zbb, Zicbom + Xw1game** (custom-0 game instructions, §18, added rev 1.4), M-mode only. No A (Zephyr runs without it, as it does on the RV32IMC ESP32-C3), no F, no MMU. The original milestone plan is `docs/watch1/CPU_PLAN_FROM_SCRATCH.md`; the core that was built is described in `CPU_V2.md`. |
-| D-3 | NAND part number and geometry | **Decided (rev 1.11):** XTX XT26G08D (3.3 V, 8 Gbit, WSON-8 8 × 6 mm): 4096 + 256-byte pages, 256 KB blocks, on-die ECC; bad-block mark at page byte 4096 (§9.1). |
+| D-3 | NAND part number and geometry | **Decided (rev 1.29):** Winbond W25N04KV (3.3 V, 4 Gbit, WSON-8 8 × 6 mm, same pins as the XT26G08D of rev 1.11, which cost $40 at LCSC): 2048 + 128-byte pages paired into the 4096 + 256-byte pages and 256 KB blocks of rev 1.11; on-die ECC; bad-block marks at page bytes 4096 and 4224 (§9.1). Winbond lists the W25N04KV as not recommended for new designs (the W25N04LV replaces it, not sold by LCSC); fine for the first boards. |
 | D-4 | Sandbox SSPI access | Check the Primer 25K / Dock schematic for the MODE and SSPI pins. Fallback: the ESP32 configures over JTAG (same image format, different transport), or the on-board flash during early bring-up. |
 | D-5 | Gowin SSPI details | **Rev 1.18: from UG704 1.0.9E (the Arora V 138K / 75K guide):** the SSPI instructions and order (§8 step 5), the `RECONFIG_N` pulse (≥ 25 ns), `T_INIT` 60 ms, 4.7 kΩ pull-ups on SSPI_CLK / SSPI_CS_N, CLKHOLD_N high. To confirm on the GW5A-25 devkit, since UG704's 25K tables moved elsewhere. On the MG121 the SSPI balls are also the JTAG balls (`PCB_PLAN.md`). |
 | D-6 | Sandbox RAM | **Resolved (rev 1.3):** 32 MB SDRAM module on the Primer 25K Dock. |
@@ -871,12 +878,12 @@ Console cores keep their own licences (most MiSTer cores are GPL), and the publi
 | D-13 | Console screen fit | **Resolved:** GBC 160 × 144 fits at exact 2× on the 466 × 466 AMOLED and at 1× on the sandbox GC9A01 (§13.5). |
 | D-14 | `TE` routing | Route the panel's TE output to the FPGA through the octal switch and to the ESP32 directly. **Confirmed (rev 1.10):** the TOH143XRT-01CG2 brings TE out on FPC pin 21; it runs only after TEON (35h), which the init sequence sends. |
 | D-15 | DISP_QSPI register map | **Decided (rev 1.16):** §5.6, the framebuffer streamer of the `HOME` image. |
-| D-16 | Case dimensions | **Rev 1.9: Parnis 46 mm case for the ST3600 / ETA 6497 movement (§17), pending the seller's measurements.** The Tandorio 43 mm case is dropped: its ≈38.4 mm dial seat is narrower than the 39.2 mm display panel. Questions sent to Parnis: crystal material, inside depth, back glass, bore without the movement ring. |
+| D-16 | Case dimensions | **Rev 1.32: our own CNC case A10** (`hw/watch1/cnc/a10/`): Ø44.8 × 12.34 mm with the back, titanium Gr5 mid-case/crown/axle/badge (anodised bronze-gold), tan PEEK back, 22 mm lugs, hole-free Ø39 board clamped at its rim; frozen 2026-12-18 (§17). Earlier: **Rev 1.31: the Zeblaze GTR 3 Pro's own case (the donor), measured by hand from its rim and modelled in `hw/watch1/gen/shell.py`; the boards are laid out for it (§17).** Rev 1.9: Parnis 46 mm case for the ST3600 / ETA 6497 movement (§17), pending the seller's measurements.** The Tandorio 43 mm case is dropped: its ≈38.4 mm dial seat is narrower than the 39.2 mm display panel. Questions sent to Parnis: crystal material, inside depth, back glass, bore without the movement ring. |
 | D-17 | Barometer vent | **Resolved (rev 1.8): barometer dropped.** The case stays sealed; weather and pressure come from the phone through Gadgetbridge. |
-| D-18 | Radio path | Steel sides, the display above and the battery below block 2.4 GHz. openEMS simulation of the edge-mounted chip antenna before layout. |
-| D-19 | Battery | **Rev 1.9: an off-the-shelf round Li-Po, Ø35 × 3.2 mm, ≈305 mAh** (LiPol LPR323535; LPR303535, Ø35 × 3.0–3.2 mm, ≈225 mAh as the thinner fallback). The LRA moves to the back layer, beside the Qi coil, since a Ø35 cell leaves no room at its side. Price, minimum order and the protection board's size TBC with the seller. |
-| D-20 | Thin LRA | Ø8 × 2.5 mm coin LRA; the common VG0832 is 3.2 mm. |
-| D-21 | Component height | One-sided board: every top-side part SHALL be ≤ 1.0 mm tall (ESP32-S3-PICO-1 and FPGA BGA heights to confirm). |
+| D-18 | Radio path | **Rev 1.32: TBC.** AE201 (spring feed, battery side) stays; A10 has no antenna modelled, so an FPC antenna under the PEEK back is to be chosen (STATUS A8). Earlier: **Rev 1.31: the donor's own FPC antenna** (Panlong 3.30.S61.001, from FCC ID 2BCLF-ZEBLAZE218), glued in the back case between the 4 o'clock microphone and the magnets, fed by a spring contact on the main board's battery side (AE201), as the donor did. Its match is tuned with a VNA on the first board. Was: an edge-mounted Johanson chip antenna, to be simulated. |
+| D-19 | Battery | **Rev 1.32: a round Ø35 × 4.8 mm protected Li-Po** (PowerStream GMT483533-PCB / LPR483535 class, ≈530 mAh, TBC), NTC on J101.3, charged to 4.20 V by the BQ25180 (VBATREG to match the confirmed cell). Earlier: **Rev 1.31: EVE PL471822GH (the Amazfit GTS 2 / 2E cell), 3.85 V LiHV (4.4 V charge), 240 mAh, with its PCM and a flex tab** (shops give 23.4 × 17.5 × 4.6 mm; TBC on a cell in hand), in an 18 × 24 mm space turned 10° under the main board's battery side, where a 23.4 × 17.5 mm card lay flat in the real case (2026-12-07). The case's coin motor pocket stays; the LRA moves to the floor below the button (a 6 × 2.5 mm LRA, D-19 rev 1.31). The charger stays at 4.35 V until the cell is measured. Any cell that fits 17.5 × 23.4 × 4.6 mm with its PCM may replace it (4.5 × 17 × 22 mm ones do). Rev 1.30: LiPol LPHV451820 (4.5 × 18 × 20 mm, 200 mAh), dropped for its price (USD 290 for five). Was: a Ø35 × 3.2 mm round cell, 305 mAh (rev 1.9), which the re-measured case cannot hold. |
+| D-20 | Thin LRA | **Rev 1.32: A10's pocket is for the Vybronics VG0415001W** (TBC; the DRV2605L settings in `w1_haptic.c` are still the VG0625001U's). Earlier: **Rev 1.31: a Ø6 × 2.6 mm coin LRA** (Vybronics VG0625001U, 0.7 V rms, 260 Hz), glued to the floor below the button: no Ø8 fits the measured case (`hw/watch1/fit/measure_2026-12-07.md`). Was: Ø8 × 2.5 mm. |
+| D-21 | Component height | **Rev 1.32 (P127): every assembled part on the display side** (153 placements), only test and antenna pads underneath; top-side parts under the display's 1.5 mm, checked against A10 by `cnc/a10/verify.py` (U603 0.05 mm at its maximum height, the PSRAM 0.30 mm). Earlier: **Rev 1.31: parts on both sides** (`hw/watch1/README.md`): top-side parts within the 1.1 mm under the display (L101 is 1.2 mm, 0.2 mm left), battery-side parts clear of the case's features (`gen/fit.py`). Was: one-sided, every part ≤ 1.0 mm. |
 | D-22 | RAM size | **64 MB, decided (rev 1.8, was 128 MB in rev 1.2):** one 512 Mbit OPI PSRAM (AP Memory APS512XXN class, exact part TBC) on an 8-bit DDR bus, about 12 FPGA pins. Enough for Zephyr, the apps, frame buffers and the largest (8 MB) Game Boy Color cartridge. The window stays 128 MB; addresses above 64 MB return `ERR`. The RAM is on the switched rail, so it costs nothing in Lite mode. |
 | D-23 | FPGA images for Mode 1 | **Decided (rev 1.15):** `HOME` (CPU with DOT4, framebuffer display, voice and AI) and `GAME` (CPU with the GFX engine) instead of one image, because both do not fit at 75 MHz; `GBC*` console images unchanged (§13.1). |
 
@@ -900,6 +907,32 @@ Console cores keep their own licences (most MiSTer cores are GPL), and the publi
 ---
 
 ## 17. Case and mechanical stack (added rev 1.1)
+
+**Case (rev 1.32): A10, our own CNC case** (`hw/watch1/cnc/a10/`, frozen
+2026-12-18; datasheet `docs/kut1/CASE_DATASHEET.md`). Ø44.8 mm body, 12.34 mm
+with the back, 22 mm quick-release lugs (49.9 mm span). Titanium Gr5
+mid-case, crown, axle and badge, anodised bronze-gold; natural PEEK caseback with a Ø18 × 0.75
+bonded sapphire window, held by 4 × M1.6 × 5 mm screws, sealed by a 1.0 mm FKM
+O-ring in a 1.40 × 0.77 mm gland; front Ø42.5 × 1.0 sapphire, bonded. The Ø39
+× 0.8 mm hole-free board is clamped at its rim (r 19.04–19.9); the display
+sits above it, the Ø35 × 4.8 cell below, the back flex and the Qi coil in the
+caseback. The crown turns a magnet ring in a blind bore (no stem through the
+wall) read by U603; there is no push button. Not water-rated.
+
+*Superseded, kept for the record:* **Case (rev 1.31): the Zeblaze GTR 3 Pro's.** The watch goes into the donor's
+own case, opened and measured by hand (`hw/watch1/fit/measure_2026-12-07.md`;
+the model is `hw/watch1/gen/shell.py`, its 3D view `hw/watch1/fit/`):
+42.1 mm outside, ≈40 mm inside where the board sits, the display's ledge
+0.4 mm under the steel rim, the floor 7.5–8.2 mm under the ledge and the
+heart-rate window's recess 9.3 mm. Inside: the speaker box, two magnetic
+charging pins with their magnets, two screws, the coin motor's pocket, two
+microphone ports and the side button's plunger. The stack, from the ledge
+down: the TOH143XRT-01CG2 display (with cover glass) on the ledge · 0.3
+air · top-side parts ≤ 1.1 · the Ø39 mm, 0.8 mm main board (its underside
+2.2 under the ledge) · the cell, 17.5 × 23.4 × 4.6 mm, beside the case's
+features · the back flex on the floor. The rest of this section (rev
+1.9–1.10) is the earlier plan for a Parnis pilot case and stays for its
+display and interface notes.
 
 **Case (rev 1.9, pending the seller's measurements):** Parnis 46 mm case for the Seagull ST3600 / ETA 6497 pocket movement. Solid 316L steel, 46 × 14 mm, fits 40–41.6 mm dials, see-through back, 22 mm lugs, about $60. The listing's title says sapphire but its description says mineral glass; if it is mineral, a flat sapphire crystal of the same size can be pressed in.
 
@@ -973,6 +1006,11 @@ uses it is built for an image that has it.
 | **1.0** | 2026-11-10 | **Interface freeze** of §4, §6, §8 and §10 (link protocol v1, `proto_version` added to `HELLO` / `HELLO_RSP`). Mode 2 locked to Game Boy Color (§13.5); GBA dropped (D-11). `LCD_TE` routed to the FPGA, so the isolation switch becomes octal (D-10, D-14). `TIME_SYNC` added to the console minimum profile for the MBC3 clock. |
 | 1.1 | 2026-11-11 | ESP32-C3 → **ESP32-S3-PICO-1**: pin list rewritten (26 of ≈30 used), display on SPI3, FPGA control lines back on direct GPIOs. Display → **1.43″ 466 × 466 AMOLED**: new DISP_QSPI block at `0x1000_7000`, PLIC source 6; DISP_DMA stays for the sandbox GC9A01. I2C devices added: FT3168, BQ25120A, MAXM86161, MAX30208, BMP581, BMM150, TMAG5273. Link messages added: `BIOMETRICS`, `ENVIRONMENT`, `ACTIVITY`, `CROWN`, `MUSIC`, `FIND_PHONE`; `BUTTONS` source 4 = crown. GBC at exact 2× on the AMOLED. New §17: case and mechanical stack. Decisions D-15 to D-21. |
 | 1.2 | 2026-11-11 | RAM fixed at 128 MB (two 512 Mbit PSRAMs, D-22); the RAM window becomes `0x8000_0000`–`0x87FF_FFFF`. This fills in the rev 1.0 "PSRAM size TBC", which the freeze rules allow. |
+| 1.32 | 2026-12-19 | Hardware follows the frozen design: board P127 in the CNC case A10 (D-16, §17); BMM150 at 0x12 (its straps on P127); TMAG5273 (U603) fitted for the turning crown, HALL_INT as its wake interrupt; IMU is the LSM6DSV16X; no push button; D-18 antenna and the speaker TBC; D-19 round Ø35 cell at 4.20 V; D-20 VG0415001W pocket; D-21 one-sided assembly. No interface, register or protocol change. |
+| 1.31 | 2026-12-07 | The compass (BMM150) is fitted, and four 47 µF capacitors on VBAT carry the short current peaks the 240 mAh cell is not rated for. The radio uses the donor's own FPC antenna through a spring contact (D-18). The cell is the PL471822GH (240 mAh, D-19): the board's cell keep-out becomes 18 × 24 mm turned 10°, where the user's card lay flat in the case, and the LRA is a 6 × 2.5 mm one on the floor below the button (DRV2605L: rated 27, clamp 39, drive time 14). |
+| 1.30 | 2026-12-07 | Case re-measured: the battery is a 4.5 × 18 × 20 mm, 200 mAh LiHV cell (D-19); the main board grows to Ø39 mm for the case's screws; the hall sensor (U603) is not fitted, as the case's button is a 0.8 mm push plunger; the button is a side switch at the plunger, wired to J103. |
+| 1.29 | 2026-12-06 | The NAND is a Winbond W25N04KV (512 MB; D-3): NAND_CTRL and the ESP32's driver pair its 128 KB blocks, so the page, block and partition layout is unchanged; bad-block marks at spare bytes 0 and 128 (§9.1); ID `EFh AAh`; `B0h` = `18h`. The case button is on P1_6 only, with a 100 kΩ pull-up; the charger's TS/MR has a 10 kΩ to ground. |
+| 1.28 | 2026-12-06 | LCSC stock: the charger is a BQ25180 (6Ah, set over I2C at start-up; INT on P0_4, the button on its TS/MR and on P1_6), so P0_5 and P1_5 are spare. |
 | 1.27 | 2026-12-06 | Pre-fab audit: the expander's P1_5 drives the charger's CD (tied low before, which left its I2C off on battery) and P1_6 reads the case button directly. The FPGA core rail is 0.95 V (VDDAM/VDDDM max 1.0 V). |
 | 1.26 | 2026-12-05 | First schematic (`hw/watch1`, generated by `hw/watch1/gen/gen_watch1.py`): the expander's P0_6 becomes the fuel gauge's alert, P1_2 the panel supply enable, P1_3 the PPG module's LDO, P1_4 the haptic driver's EN (§7.4). The PPG part is the MAXM86161A (single 3.0–5.5 V supply, 62h confirmed); the MAX30208 answers at 50h once its GPIO0 is the interrupt (51h before). |
 | 1.25 | 2026-11-14 | HOME moves to the ESP32 (§1, §11, §13.2): Lite mode is the home screen with the game list, the FPGA is powered only for games, and Mode 1 sits behind `CONFIG_W1_HOME_FPGA`. The game list is read with the NAND's rail raised and the FPGA left unconfigured. No format changes. |

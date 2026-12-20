@@ -16,6 +16,21 @@ properties:
   touch-int-gpios:
     type: phandle-array
     description: the touch chip's INT; without it the chip is polled
+  panel-gpios:
+    type: phandle-array
+    description: the panel's CS first, then its SPI clock and data pins, on a
+      board whose bus switch hands the panel to the FPGA while FPGA_PWR_EN is
+      high (KUT-1, contract §7.3, D-10). The ESP32 lets go of them (inputs)
+      before it powers the FPGA and takes them back after it powers it off.
+  button-gpios:
+    type: phandle-array
+    description: the case's side button (KUT-1, on the expander); without it
+      a board without the FPGA uses GPIO0, its boot button
+  crown-int-gpios:
+    type: phandle-array
+    description: the crown sensor's INT (KUT-1, TMAG5273 U603 on the
+      expander's P0_3, HALL_INT_N); low when a turn crosses the wake
+      threshold while the watch sleeps
   switched-gpios:
     type: phandle-array
     required: true
