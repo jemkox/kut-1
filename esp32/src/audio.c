@@ -106,6 +106,8 @@ int audio_play_tone(uint16_t freq_hz, uint16_t duration_ms)
 	}
 	if (started) {
 		(void)i2s_trigger(dev, I2S_DIR_TX, I2S_TRIGGER_DRAIN);
+		/* I2S_TRIGGER_DRAIN is non-blocking in Zephyr: wait for queued DMA blocks to finish before disabling amp */
+		k_msleep(duration_ms + 30);
 	}
 	amp_enable(false);
 	return r;

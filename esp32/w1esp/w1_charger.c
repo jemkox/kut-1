@@ -56,7 +56,7 @@ static const struct {
 	{R_IC_CTRL, 0x87},
 #endif
 	{R_VBAT_CTRL, 0x46},
-	{R_ICHG_CTRL, 0x25},
+	{R_ICHG_CTRL, 0x34}, /* 40 + (52 - 31)*10 = 250 mA (~0.47 C on 530 mAh cell; finishes inside 6 h safety timer) */
 	{R_CHARGECTRL0, 0x24},
 	{R_CHARGECTRL1, 0x53},
 	{R_SHIP_RST, 0x00},

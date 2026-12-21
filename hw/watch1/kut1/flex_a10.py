@@ -52,7 +52,7 @@ MIC_PORT_X = 9.2
 MIC_Y = (-10.0, 10.0)                             # north, south
 MIC_PAD = (4.55, 3.35)                            # flex under each microphone (features.py)
 TAIL_FOLD = -17.7                                 # the floor ends at r 18.1 (a10.py): the tail lies flat to here, x +-3.5
-TAIL_UP = 14.5                                    # unfolded: up beside the cell 3.9, out 1.8, up the board's edge gap 3.0, in 1.75, into J603 2.0, bends 2 (a10.py tail_* envelopes)
+TAIL_UP = 11.6                                    # exact unfolded 19.6 mm path matching a10.py (no +2.87 mm buckling slack)
 TAIL = (-3.5, TAIL_FOLD - TAIL_UP, 3.5, -8.0)
 WALL = 19.7
 
@@ -214,9 +214,14 @@ def main():
                 pos = q.GetPosition()
                 px, py = pos.x / 1e6 - CX, pos.y / 1e6 - CY
                 via_keepout(f"{r} pad {q.GetNumber()} no-via", px - 0.4, py - 0.45, px + 0.4, py + 0.45)
+    # Keep ALL bends, stiffener hinge, and stepped mic arms 100% free of vias (P0.5)
+    via_keepout("tail_bend_and_stiffener_no_via", -3.6, TAIL_FOLD - TAIL_UP - 0.5, 3.6, -16.2)
+    via_keepout("mic_arm_north_no_via", 4.8, -9.7, 8.6, -4.3)
+    via_keepout("mic_arm_south_no_via", 4.8, 4.3, 8.6, 9.7)
+    # Do NOT place open unfilled vias directly inside SMT pads on 2-layer flex (P0.5)
     for p in [q for r in ("U702",) for q in fps[r].Pads() if q.GetNumber() in ("8", "9")] + \
             [q for r in ("U703", "U704") for q in fps[r].Pads() if q.GetNumber() in ("5", "6")]:
-        if True:
+        if False:
             v = pcbnew.PCB_VIA(board)
             v.SetPosition(p.GetPosition())
             v.SetWidth(MM(0.35))

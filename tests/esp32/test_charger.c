@@ -119,8 +119,8 @@ int main(void)
 	CHECK((M.r[0x07] & 0x80) == 0x80);       /* TS function on: the cell's NTC */
 	CHECK(M.r[0x03] == 0x46);                /* 4.20 V, the A10 Li-Po */
 	CHECK((M.r[0x07] & 3) == 3);             /* watchdog off */
-	CHECK(M.r[0x04] == 0x25);                /* 100 mA, charging enabled */
-	CHECK(40 + ((M.r[0x04] & 0x7F) - 31) * 10 == 100);
+	CHECK(M.r[0x04] == 0x34);                /* 250 mA, charging enabled */
+	CHECK(40 + ((M.r[0x04] & 0x7F) - 31) * 10 == 250);
 	CHECK(350 + (M.r[0x03] & 0x7F) == 420);  /* 4.20 V, in 10 mV */
 	CHECK(((M.r[0x05] >> 4) & 3) == 2);      /* termination 10 % */
 	CHECK(((M.r[0x05] >> 2) & 3) == 1);      /* VINDPM 4.5 V */
@@ -131,7 +131,7 @@ int main(void)
 
 	/* settings survive more than 160 s without I2C */
 	tick(600);
-	CHECK(M.r[0x04] == 0x25);
+	CHECK(M.r[0x04] == 0x34);
 
 	/* charging in constant current, VINDPM, TS_FAULT, and the safety timer */
 	M.r[0x00] = 0x21;                        /* CHG_STAT 01, VIN_PGOOD */
@@ -154,7 +154,7 @@ int main(void)
 	defaults();
 	CHECK(w1_charger_poll(&c, &s) == 0);
 	CHECK(s.restored);
-	CHECK(M.r[0x04] == 0x25 && (M.r[0x07] & 3) == 3);
+	CHECK(M.r[0x04] == 0x34 && (M.r[0x07] & 3) == 3);
 	CHECK(w1_charger_poll(&c, &s) == 0 && !s.restored);
 
 	/* the I2C goes away */

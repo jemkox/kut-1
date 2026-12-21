@@ -98,7 +98,7 @@ int main(void)
 {
 	struct fake_bmm f;
 	struct w1_compass m;
-	struct w1_compass_ops ops = { &f, fake_write, fake_read };
+	struct w1_compass_ops ops = { &f, fake_write, fake_read, NULL };
 
 	memset(&f, 0, sizeof(f));
 	memset(&m, 0, sizeof(m));

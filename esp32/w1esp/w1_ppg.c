@@ -175,7 +175,7 @@ int w1_ppg_start(struct w1_ppg *p, enum w1_ppg_mode mode, uint8_t led_ma)
 	    wr(p, R_LED2_PA, pa2) != 0 ||
 	    wr(p, R_LED3_PA, pa3) != 0 ||
 	    wr(p, R_FIFO_CONFIG2, 0x12) != 0 ||
-	    wr(p, R_INT_ENABLE1, 0x80) != 0 ||
+	    wr(p, R_INT_ENABLE1, 0x00) != 0 || /* polled mode: leave PPG_INT_N masked so EXP_INT_N doesn't latch low */
 	    wr(p, R_SYSTEM_CTRL, SYS_LP_MODE) != 0) {
 		return -EIO;
 	}

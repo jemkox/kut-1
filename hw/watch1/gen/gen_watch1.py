@@ -130,55 +130,44 @@ def new_sheet(d, name, file, paper, base, title):
 
 def power(d):
     s, lay = new_sheet(d, "Power", "power.kicad_sch", "A2", 100, "Charger, battery, rails")
-    lay.ic(p.BQ25120A, {
-        "A2": "VCHG", "A3": "BQ_PMID", "B3": "BQ_PMID", "B1": "VBAT", "B2": "VBAT",
-        "C3": "BQ_TS", "C1": "BQ_ISET", "C2": "BQ_ILIM", "D1": "BQ_IPRETERM",
-        "E2": "CHG_CD", "E3": "GND", "E1": "BTN_N", "A1": "GND", "D5": "GND", "A5": "GND",
-        "A4": "BQ_SW", "B5": "BQ_SYS", "B4": "BQ_SYS", "C4": "BQ_SYS", "C5": "BQ_LSLDO",
-        "E4": "I2C_SDA", "E5": "I2C_SCL", "D2": "CHG_INT_N", "D4": "CHG_PG_N", "D3": None},
-        notes="Charges only (POWER_PLAN.md): its 1.8 V buck (SYS) and LS/LDO carry no load. CD from the expander (P1_5): low = Hi-Z on battery / charge on the charger, high = active battery (I2C up), table 1")
+    lay.ic(p.BQ25180, {"A2": "VCHG", "B2": "BQ_SYS", "C2": "VBAT", "D2": "GND",
+                       "B1": "I2C_SCL", "C1": "I2C_SDA", "A1": "CHG_INT_N", "D1": "CHG_TS"},
+           notes="Full power-path (P128): all system rails draw from BQ_SYS so charge termination is accurate "
+                 "and SHIP mode isolates the cell. Charge current (250 mA), termination, TS and watchdog are "
+                 "configured over I2C at start-up (6Ah).")
     lay.ic(p.MAX17048, {"3": "VBAT", "2": "VBAT", "4": "GND", "9": "GND", "8": "I2C_SDA",
                         "7": "I2C_SCL", "5": "FG_ALRT_N", "1": "GND", "6": "GND"})
-    lay.ic(p.TPS63900, {"10": "VBAT", "1": "VBAT", "2": "VBAT", "3": "BB_CFG1", "4": "BB_CFG2",
+    lay.ic(p.TPS63900, {"10": "BQ_SYS", "1": "BQ_SYS", "2": "BQ_SYS", "3": "BB_CFG1", "4": "BB_CFG2",
                         "5": "BB_CFG3", "8": "GND", "11": "GND", "9": "BB_LX1", "7": "BB_LX2",
                         "6": "3V3_AO"},
            notes="3.3 V both ways: SEL high with CFG1 36.5k / CFG2 0 (table 7-2), and CFG3 16.2k for SEL low (table 7-3)")
     lay.ic(p.TPS22916, {"A2": "3V3_AO", "B2": "FPGA_PWR_EN", "B1": "GND", "A1": "3V3_SW"},
            value="TPS22916CYFPR", notes="C: quick output discharge")
-    lay.ic(p.TPS6284, {"2": "VBAT", "4": "FPGA_PWR_EN", "3": "GND", "6": "GND", "1": "GND",
+    lay.ic(p.TPS6284, {"2": "BQ_SYS", "4": "FPGA_PWR_EN", "3": "GND", "6": "GND", "1": "BQ_SYS",
                        "7": "B10_SW", "8": "1V0_SW", "5": "B10_VSET"},
-           value="TPS62841DLC", notes="0.8-1.55 V version: 0.95 V with VSET 2.87k (table 1), inside GW5A VCC 0.87-1.03 V and VDDAM/VDDDM 0.87-1.0 V (UG985 'Power'); the TPS62840 cannot go below 1.8 V")
-    lay.ic(p.TPS6284, {"2": "VBAT", "4": "FPGA_PWR_EN", "3": "GND", "6": "GND", "1": "GND",
-                       "7": "B18_SW", "8": "1V8_SW", "5": "GND"},
-           value="TPS62840DLC", notes="1.8 V: VSET to GND (table 1)")
+           value="TPS62841DLC", notes="0.8-1.55 V version: 0.95 V with VSET 2.87k (table 1), MODE high (forced-PWM for <10 mV FPGA PLL ripple)")
+    lay.ic(p.TPS62840_YBG, {"B1": "BQ_SYS", "C1": "FPGA_PWR_EN", "A1": "GND", "B2": "B18_SW",
+                            "A2": "1V8_SW", "C2": "GND"},
+           notes="1.8 V: VSET to GND (table 1); the WCSP-6, as the SON-8 is out of stock at LCSC (2026-12-06)")
     lay.ic(p.TLV741P, {"4": "1V8_SW", "3": "1V8_SW", "2": "GND", "5": "GND", "1": "1V2_SW"},
            value="TLV74112PDQNR", notes="FPGA VDD12M; DNP if Gowin says it may stay off with MIPI unused")
-    lay.ic(p.PADS2, {"1": "VBAT", "2": "GND"}, value="LPR323535 305mAh (wired)", ref="J101", no_bom=True,
-           notes="Ø35 × 3.2 mm round Li-Po, 305 mAh (D-19)")
+    lay.ic(p.PADS3, {"1": "VBAT", "2": "GND", "3": "CHG_TS"}, value="PL471822GH 240mAh (wired)", ref="J101", no_bom=True,
+           notes="3.8 V LiHV, 4.5 x 18 x 20 mm, wired; any cell within 4.5 x 18 x 22 mm with its PCM fits (fit/measure_2026-12-07.md)")
     lay.ic(p.PADS2, {"1": "VCHG", "2": "GND"}, value="CHARGE_PINS", ref="J102", no_bom=True,
            notes="the case's two magnetic charging pins")
     lay.ic(p.PADS2, {"1": "BTN_N", "2": "GND"}, value="SIDE_BUTTON", ref="J103", no_bom=True,
-           notes="the case button: the charger's MR (ship mode wake, long-press reset) and the expander's P1_6, so it reads with the charger in Hi-Z")
+           notes="the case button: an Omron B3U-3000P side switch at the case pin, wired here; the expander's P1_6 (pulled up; it interrupts the ESP32 through EXP_INT_N)")
 
     lay.passives()
-    # bq25120A (SLUSD08A section 10): caps, programming resistors, TS without NTC
+    # BQ25180 (SLUSE99C table 6-1): 1 µF on IN and on BAT, 10 µF on SYS
     C(lay, "VCHG", "1u", fp=FP_C0402, mpn=("Murata", "GRM155R61E105KA12D"))   # 25 V: the pins are exposed
-    lay.two(p.TVS, "VCHG", "GND", "PESD5V0S1BL", "Diode_SMD:D_SOD-882",
-            notes="ESD on the exposed charging pins (5 V working, bidirectional)")
-    C(lay, "BQ_PMID", "4.7u", fp=FP_C0402)
+    lay.two(p.TVS, "VCHG", "GND", "PESD5V0S1BL", "Diode_SMD:D_SOD-882", dnp=True,
+            notes="DNP in A10 (no exposed J102 pins; avoids 5.0 V clamp leakage on BQ51003 VCHG)")
     C(lay, "VBAT", "1u", fp=FP_C0402)
     C(lay, "VBAT", "10u", fp=FP_C0603)
-    L(lay, "BQ_SW", "BQ_SYS", "2.2u")
-    C(lay, "BQ_SYS", "10u", fp=FP_C0402)
-    C(lay, "BQ_SYS", "1u", fp=FP_C0402)
-    C(lay, "BQ_LSLDO", "1u", fp=FP_C0402)
-    R(lay, "BQ_ISET", "GND", "1.33k", notes="150 mA charge: KISET 200 AΩ / 0.15 A")
-    R(lay, "BQ_ILIM", "GND", "499", notes="400 mA input limit (datasheet example)")
-    R(lay, "BQ_IPRETERM", "GND", "4.99k", notes="10 % termination")
-    R(lay, "VCHG", "BQ_TS", "14k", notes="TS without an NTC: the datasheet's 14k / 14.3k divider from IN")
-    R(lay, "BQ_TS", "GND", "14.3k")
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)
     # TPS63900 (SLVSET3D fig. 8-1, table 8-5)
-    C(lay, "VBAT", "10u", fp=FP_C0603)
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)
     L(lay, "BB_LX1", "BB_LX2", "2.2u", fp=FP_L2520, notes="DFE252012F-2R2M class")
     C(lay, "3V3_AO", "22u", fp=FP_C0603)
     R(lay, "BB_CFG1", "GND", "36.5k")
@@ -189,11 +178,11 @@ def power(d):
     C(lay, "3V3_SW", "1u", fp=FP_C0402)
     R(lay, "FPGA_PWR_EN", "GND", "10k", notes="FPGA off from reset; also GPIO45's strap (3.3 V flash)")
     # bucks (SLVSEC6D: 4.7 µF in, 2.2 µH, 10 µF out)
-    C(lay, "VBAT", "4.7u", fp=FP_C0402)
+    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
     L(lay, "B10_SW", "1V0_SW", "2.2u")
     C(lay, "1V0_SW", "10u", fp=FP_C0402)
     R(lay, "B10_VSET", "GND", "2.87k", notes="1 %: 0.95 V (±2 %: 0.931-0.969 V)")
-    C(lay, "VBAT", "4.7u", fp=FP_C0402)
+    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
     L(lay, "B18_SW", "1V8_SW", "2.2u")
     C(lay, "1V8_SW", "10u", fp=FP_C0402)
     # LDOs
@@ -201,6 +190,14 @@ def power(d):
     C(lay, "1V2_SW", "1u", fp=FP_C0402)
     # fuel gauge
     C(lay, "VBAT", "100n")
+    # BQ25180 TS/MR: the cell's 10k NTC on J101's third pad; this resistor
+    # stands in for it only with a cell that has none (SLUSE99C 8.3.13.1)
+    R(lay, "CHG_TS", "GND", "10k", dnp=True,
+      notes="TS/MR: fitted only for a cell without an NTC (the cell's 10k NTC is on J101.3)")
+    # bulk on BQ_SYS (P128): buffers short FPGA/radio/display current peaks
+    for _ in range(4):
+        C(lay, "BQ_SYS", "47u", fp=FP_C0603, mpn=("Samsung", "CL10A476MQ8NRNC"),
+          notes="bulk on BQ_SYS for short peaks (6.3 V X5R)")
     lay.passives()
     for net in ("VCHG", "VBAT", "GND", "BQ_SYS", "3V3_AO", "3V3_SW", "1V0_SW", "1V8_SW", "1V2_SW"):
         FLAG(lay, net)
@@ -226,14 +223,14 @@ def esp32(d):
         "23": "I2S_BCLK", "24": "I2S_WS", "25": "USB_DN", "26": "USB_DP", "27": "I2S_DIN",
         "43": "LCD_CLK", "44": "LCD_D0", "45": "LCD_D1", "47": "LCD_D2", "48": "LCD_D3",
         "49": "UART0_TX", "50": "UART0_RX", "51": "FPGA_PWR_EN", "52": "I2S_DOUT",
-        "37": "LCD_TE", "36": "ESP_IO48"},
-        notes="GPIOs: PCB_PLAN.md 'The ESP32-S3-PICO-1's pins'")
-    lay.ic(p.XTAL, {"1": "XTAL32_P", "2": "XTAL32_N"}, value="FC-12M 32.768kHz 7pF",
+        "37": "LCD_TE", "36": "EXP_RST_N"},
+        notes="GPIOs: PCB_PLAN.md 'The ESP32-S3-PICO-1's pins' (P128: GPIO48 drives EXP_RST_N)")
+    lay.ic(p.XTAL, {"1": "XTAL32_P", "2": "XTAL32_N"}, value="7RC32768F09UC 32.768kHz 9pF",
            footprint="Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm",
-           notes="Epson FC-12M, CL 7 pF: 10 pF each side with ~1.5 pF stray")
-    lay.ic(p.ANT, {"1": "ESP_ANT", "2": None}, value="2450AT18A100",
-           footprint="RF_Antenna:Johanson_2450AT18x100",
-           notes="Johanson 2.4 GHz chip antenna, 3.2 x 1.6 mm, at the board edge away from the case's steel (D-18: position to be simulated)")
+           notes="SJK 7RC, CL 9 pF, ESR 90k max: 15 pF each side with ~1.5 pF stray. Was the Epson "
+                 "FC-12M 7 pF (10 pF caps), out of stock at LCSC (2026-12-06)")
+    lay.ic(p.PADS2, {"1": "ESP_ANT", "2": "GND"}, value="ANT_COAX (50R)", ref="AE201", no_bom=True,
+           notes="50 ohm micro-coax feed to Taoglas FXP75/FXP74 FPC antenna: pad 1 core (ESP_ANT), pad 2 adjacent GND shield")
     lay.passives()
     # supply (datasheet fig. 5-1: 22 µF + 0.1 µF at VDD3P3, 0.1 µF per supply pin)
     C(lay, "3V3_AO", "22u", fp=FP_C0603)
@@ -242,8 +239,8 @@ def esp32(d):
     C(lay, "ESP_VDD_SPI", "1u", fp=FP_C0402)
     R(lay, "3V3_AO", "ESP_EN", "10k")
     C(lay, "ESP_EN", "1u", fp=FP_C0402, notes="CHIP_PU delay (fig. 5-1)")
-    C(lay, "XTAL32_P", "10p")
-    C(lay, "XTAL32_N", "10p")
+    C(lay, "XTAL32_P", "15p")
+    C(lay, "XTAL32_N", "15p")
     # RF: pi network, values from the antenna's matching (fig. 5-1 leaves them TBD)
     C(lay, "ESP_RF", "DNP (match)", dnp=True, notes="shunt, fitted only if the VNA match asks for it")
     L(lay, "ESP_RF", "ESP_ANT", "0R", fp="Inductor_SMD:L_0201_0603Metric",
@@ -255,7 +252,7 @@ def esp32(d):
     R(lay, "ESP_SPI2_MOSI", "SPI2_MOSI", "33")
     R(lay, "ESP_NAND_CS_N", "NAND_CS_N", "33")
     lay.passives()
-    for net in ("USB_DN", "USB_DP", "UART0_TX", "UART0_RX", "ESP_EN", "LCD_CS_N", "ESP_IO48"):
+    for net in ("USB_DN", "USB_DP", "UART0_TX", "UART0_RX", "ESP_EN", "LCD_CS_N", "EXP_RST_N"):
         TP(lay, net)
     lay.text("Test pads: USB (flashing, console), UART0 (boot log), EN, and GPIO0 (hold low at "
              "reset for download mode).\nGPIO26 and 33-37 are the N8R8's octal PSRAM inside the package.")
@@ -299,9 +296,9 @@ def fpga(d):
                     "1V2_SW" if nm == "VDD12M" else "GND")
     lay.ic(p.FPGA, pw, ref="U301", unit=u["power"])
     lay.ic(p.FPGA, {}, ref="U301", unit=u["mipi"])
-    lay.ic(p.OSC, {"1": "3V3_SW", "4": "3V3_SW", "2": "GND", "3": "OSC_25M"}, value="SiT1602 25MHz 3.3V 2016",
+    lay.ic(p.OSC, {"1": "3V3_SW", "4": "3V3_SW", "2": "GND", "3": "OSC_25M"}, value="SiT8008 25MHz 3.3V 2016",
            footprint="Oscillator:Oscillator_SMD_SiT_PQFN-4Pin_2.0x1.6mm",
-           notes="any 2016 CMOS oscillator with pin 1 OE, 2 GND, 3 OUT, 4 VDD")
+           notes="SiT8008BC-73-33E (LCSC stock; the SiT1602 had none, 2026-12-06): pin 1 OE, 2 GND, 3 OUT, 4 VDD")
     lay.passives()
     # decoupling (one per supply ball, a bulk per rail)
     C(lay, "1V0_SW", "10u", fp=FP_C0402)
@@ -363,10 +360,12 @@ def display(d):
     s, lay = new_sheet(d, "Display", "display.kicad_sch", "A3", 500, "AMOLED, touch and bus switch")
     fpc = {"1": "GND", "7": "GND", "12": "GND", "22": "GND", "25": "GND", "28": "GND", "31": "GND",
            "2": "TOUCH_INT", "3": "TOUCH_RST_N", "4": "I2C_SDA", "5": "I2C_SCL", "6": "3V3_AO",
-           "8": "3V3_AO", "9": "3V3_AO", "10": "VBAT", "11": "LCD_VCI_EN", "13": None,
+           "8": "3V3_AO", "9": "3V3_AO", "10": "BQ_SYS", "11": "LCD_VCI_EN", "13": None,
            "14": "LCD_RST_N", "15": "LCD_CS_N", "16": "LCD_D0", "17": "LCD_D1", "18": "LCD_CLK",
            "19": "LCD_D3", "20": "LCD_D2", "21": "LCD_TE"}
-    fpc.update({k: None for k in ("23", "24", "26", "27", "29", "30")})
+    # the MIPI lanes are unused: the maker's QSPI diagram ties pins 23-31 to
+    # ground (2026-12-07 audit: they were left open)
+    fpc.update({k: "GND" for k in ("23", "24", "26", "27", "29", "30")})
     lay.ic(p.DISPLAY_FPC, fpc, ref="J501")
     sw = {"19": "DISP_OE_N", "20": "3V3_AO", "10": "GND", "21": "GND"}
     for i, (a, b) in enumerate([("FPGA_DISP_SCLK", "LCD_CLK"), ("FPGA_DISP_CS_N", "LCD_CS_N"),
@@ -375,11 +374,13 @@ def display(d):
                                 ("FPGA_DISP_TE", "LCD_TE"), (None, None)], 1):
         sw[str(i + 1)] = a
         sw[str(19 - i)] = b
-    lay.ic(p.CBTLV3245, sw, notes="closed only while the FPGA is powered (contract §7.3, D-10)")
+    lay.ic(p.CBTLV3245, sw, value="SN74CB3Q3245RGYR",
+           notes="closed only while the FPGA is powered (contract §7.3, D-10). SN74CB3Q3245: the CBTLV3245's "
+                 "RGY pinout (table 3-1) and 3.3 V supply, stocked at LCSC (2026-12-06)")
     lay.ic(p.INV, {"2": "FPGA_PWR_EN", "5": "3V3_AO", "3": "GND", "4": "DISP_OE_N"},
            value="74LVC1G04", footprint="Package_TO_SOT_SMD:SOT-353_SC-70-5")
     lay.passives()
-    C(lay, "VBAT", "4.7u", fp=FP_C0402)
+    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
     C(lay, "3V3_AO", "1u", fp=FP_C0402)
     C(lay, "3V3_AO", "100n")
     C(lay, "3V3_AO", "100n")
@@ -389,7 +390,7 @@ def display(d):
     R(lay, "TOUCH_RST_N", "GND", "100k")
     R(lay, "LCD_VCI_EN", "GND", "100k", notes="panel supply off until enabled")
     lay.text("FPC pins: Tailor Pixels TOH143XRT-01CG2 'Module Interface'. QSPI: SDI = D0, DCX = D1, "
-             "D(0) = D2, D(1) = D3. MIPI pins unused.")
+             "D(0) = D2, D(1) = D3. MIPI pins unused, grounded as the maker's QSPI diagram shows.")
 
 
 # ===================================================================== sensors, audio, haptics
@@ -400,50 +401,57 @@ def sensors(d):
     lay.ic(p.TCA6416A, {"21": "3V3_AO", "23": "3V3_AO", "9": "GND", "20": "I2C_SDA",
                         "19": "I2C_SCL", "22": "EXP_INT_N", "24": "EXP_RST_N", "18": "GND", "25": "GND",
                         "1": "LCD_RST_N", "2": "TOUCH_RST_N", "3": "PPG_INT_N", "4": "HALL_INT_N",
-                        "5": "CHG_INT_N", "6": "CHG_PG_N", "7": "FG_ALRT_N", "8": "MAG_DRDY",
+                        "5": "CHG_INT_N", "6": None, "7": "FG_ALRT_N", "8": "MAG_DRDY",
                         "10": "TEMP_INT_N", "11": "AMP_EN", "12": "LCD_VCI_EN", "13": "PPG_LDO_EN",
-                        "14": "HAPTIC_EN", "15": "CHG_CD", "16": "BTN_N", "17": None},
-           notes="address 20h; P0_6 is the fuel gauge's alert (no barometer is fitted), P1_2 the panel supply, P1_3 the PPG module's LDO, P1_4 the haptic driver, P1_5 the charger's CD, P1_6 the button (5 V tolerant: MR pulls up to BAT)")
+                        "14": "HAPTIC_EN", "15": None, "16": "BTN_N", "17": None},
+           notes="address 20h; P0_6 is the fuel gauge's alert (no barometer is fitted), P1_2 the panel supply, P1_3 the PPG module's LDO, P1_4 the haptic driver, P1_6 the button (5 V tolerant)")
     lay.ic(p.LSM6DSO, {"8": "3V3_AO", "5": "3V3_AO", "6": "GND", "7": "GND", "14": "I2C_SDA",
                        "13": "I2C_SCL", "1": "3V3_AO", "12": "3V3_AO", "4": "IMU_INT1",
                        "9": None, "2": "GND", "3": "GND", "10": None, "11": None},
            notes="SA0 high: 6Bh; CS high: I2C")
     lay.ic(p.TMAG5273, {"4": "3V3_AO", "2": "GND", "3": "GND", "6": "I2C_SDA", "1": "I2C_SCL",
-                        "5": "HALL_INT_N"}, notes="crown angle; A1 version: 35h")
+                        "5": "HALL_INT_N"}, ref="U603", dnp=False,
+           notes="crown angle; A1 version: 35h. Fitted 2026-12-19 for the A10 turning crown (diametric magnet on the axle); it was left out for the Zeblaze case's push plunger (2026-12-07)")
     lay.ic(p.BMM150, {"B4": "I2C_SDA", "C1": "GND", "A3": "I2C_SCL", "A5": "3V3_AO",
                       "B2": "3V3_AO", "E5": "3V3_AO", "C5": "GND", "D4": "MAG_DRDY", "D2": None,
-                      "A1": "3V3_AO"}, ref="U606", dnp=True, notes="optional compass (rev 1.8): not fitted")
+                      "A1": "3V3_AO"}, ref="U606",
+           notes="compass (rev 1.31: fitted), at 1 o'clock, away from the LRA (3 o'clock) and the magnets; hard-iron offsets are calibrated out in firmware")
     lay.ic(p.DRV2605L, {"3": "I2C_SDA", "2": "I2C_SCL", "4": "GND", "5": "HAPTIC_EN",
-                        "6": "VBAT", "10": "VBAT", "8": "GND", "7": "LRA_P", "9": "LRA_N",
-                        "1": "DRV_REG"}, ref="U607", value="DRV2605LDGSR")
+                        "6": "3V3_AO", "10": "3V3_AO", "8": "GND", "7": "LRA_P", "9": "LRA_N",
+                        "1": "DRV_REG"}, ref="U607", value="DRV2605LDGSR",
+           notes="P128: VDD on 3V3_AO (not VBAT) so I2C VIH (0.7*VDD) never exceeds 3.3 V bus")
     lay.ic(p.FLEX_SOCKET, FLEX_NETS, ref="J603")
-    lay.ic(p.PADS2, {"1": "LRA_P", "2": "LRA_N"}, value="LRA 0825 (wired)", ref="J601", no_bom=True,
-           notes="8 × 2.5 mm coin LRA")
-    lay.ic(p.MAX98357A, {"1": "I2S_DOUT", "16": "I2S_BCLK", "14": "I2S_WS", "4": "AMP_EN",
-                         "2": None, "3": "GND", "7": "VBAT", "17": "GND", "9": "SPK_P",
-                         "10": "SPK_N"}, ref="U608", value="MAX98357AETE+T", notes="GAIN_SLOT open: 9 dB")
-    lay.ic(p.PADS2, {"1": "SPK_P", "2": "SPK_N"}, value="AS01508MS-SC11-WP-R (wired)", ref="J602", no_bom=True,
-           notes="PUI Audio 15 x 11 x 3 mm, 8 ohm, 0.7 W, 600 Hz-20 kHz, IP67: fits the case's 15 x 11 x 4.9 mm pocket (2026-12-05)")
+    lay.ic(p.PADS2, {"1": "LRA_P", "2": "LRA_N"}, value="LRA 0625 (wired)", ref="J601", no_bom=True,
+           notes="6 × 2.5 mm coin LRA (VG0625002U), glued to carrier floor at (-9.5, -12.0)")
+    lay.ic(p.MAX98357A, {"1": "I2S_DOUT", "16": "I2S_BCLK", "14": "I2S_WS", "4": "AMP_SD",
+                         "2": "AMP_GAIN", "3": "GND", "7": "BQ_SYS", "17": "GND", "9": "SPK_P",
+                         "10": "SPK_N"}, ref="U608", value="MAX98357AETE+T",
+           notes="P128: VDD on BQ_SYS, SD_MODE divided 100k/100k (~1.65 V left mono), GAIN_SLOT 100k to BQ_SYS (3 dB)")
+    lay.ic(p.PADS2, {"1": "SPK_P", "2": "SPK_N"}, value="SP-1308 (wired)", ref="J602", no_bom=True,
+           notes="Soberton SP-1308 13 x 8 x 2.5 mm 6 ohm micro-speaker in A10 acoustic cavity")
     lay.passives()
     R(lay, "3V3_AO", "I2C_SDA", "2.2k")
     R(lay, "3V3_AO", "I2C_SCL", "2.2k")
     R(lay, "3V3_AO", "EXP_RST_N", "10k")
     R(lay, "3V3_AO", "EXP_INT_N", "10k")
-    for net in ("PPG_INT_N", "HALL_INT_N", "CHG_INT_N", "CHG_PG_N", "FG_ALRT_N", "TEMP_INT_N"):
+    for net in ("PPG_INT_N", "HALL_INT_N", "CHG_INT_N", "FG_ALRT_N", "TEMP_INT_N"):
         R(lay, "3V3_AO", net, "100k")
     R(lay, "HAPTIC_EN", "GND", "100k")
-    R(lay, "AMP_EN", "GND", "100k", notes="amplifier off from reset")
+    R(lay, "AMP_SD", "GND", "100k", notes="SD_MODE divider bottom (100k to GND; off from reset)")
     R(lay, "I2S_DIN", "GND", "100k")
     C(lay, "3V3_AO", "100n")       # expander
     C(lay, "3V3_AO", "100n")       # IMU VDD
     C(lay, "3V3_AO", "100n")       # IMU VDDIO
     C(lay, "3V3_AO", "100n")       # hall
     R(lay, "PPG_LDO_EN", "GND", "100k", notes="PPG module off from reset")
-    C(lay, "3V3_AO", "100n", dnp=True)     # compass
-    C(lay, "VBAT", "1u", fp=FP_C0402)      # haptic driver
+    C(lay, "3V3_AO", "100n")     # compass (fitted with it, rev 1.31)
+    C(lay, "3V3_AO", "1u", fp=FP_C0402)    # haptic driver (P128: 3V3_AO)
     C(lay, "DRV_REG", "1u", fp=FP_C0402)
-    C(lay, "VBAT", "10u", fp=FP_C0402)     # amplifier
-    C(lay, "VBAT", "100n")
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)   # amplifier (P128: BQ_SYS, 10 V 0603)
+    C(lay, "BQ_SYS", "100n")
+    R(lay, "3V3_AO", "BTN_N", "100k", notes="the case button's pull-up (the TCA6416A has none): 33 uA while pressed")
+    R(lay, "AMP_EN", "AMP_SD", "100k", notes="SD_MODE divider top (100k): ~1.65 V left mono, safe below VDD+0.3 V AMR")
+    R(lay, "AMP_GAIN", "BQ_SYS", "100k", notes="GAIN_SLOT 100k to BQ_SYS: 3 dB max gain, protects SP-1308")
 
 
 # ===================================================================== back flex
@@ -494,6 +502,7 @@ def backflex(d):
 CAPS = {
     ("100n", FP_C): "GRM033R61A104KE15D",        # 0201 X5R 10 V
     ("10p", FP_C): "GRM0335C1H100JA01D",         # 0201 C0G 50 V
+    ("15p", FP_C): "GRM0335C1H150JA01D",         # 0201 C0G 50 V
     ("1u", FP_C0402): "GRM155R61A105KE15D",      # 0402 X5R 10 V
     ("4.7u", FP_C0402): "GRM155R60J475ME47D",    # 0402 X5R 6.3 V
     ("10u", FP_C0402): "GRM155R60J106ME15D",     # 0402 X5R 6.3 V
@@ -502,7 +511,9 @@ CAPS = {
 }
 INDUCTORS = {FP_L: "DFE201610E-2R2M=P2", FP_L2520: "DFE252012F-2R2M=P2"}
 PARTS = {   # value: (maker, part number)
-    "BQ25120AYFPR": ("Texas Instruments", "BQ25120AYFPR"),
+    "BQ25180YBGR": ("Texas Instruments", "BQ25180YBGR"),
+    "TPS62840YBGR": ("Texas Instruments", "TPS62840YBGR"),
+    "SN74CB3Q3245RGYR": ("Texas Instruments", "SN74CB3Q3245RGYR"),
     "MAX17048G+T10": ("Analog Devices", "MAX17048G+T10"),
     "TPS63900DSKR": ("Texas Instruments", "TPS63900DSKR"),
     "TPS22916CYFPR": ("Texas Instruments", "TPS22916CYFPT"),   # the small reel: LCSC has these (2026-12-06)
@@ -511,9 +522,9 @@ PARTS = {   # value: (maker, part number)
     "TLV74112PDQNR": ("Texas Instruments", "TLV74112PDQNR"),
     "ESP32-S3-PICO-1-N8R8": ("Espressif", "ESP32-S3-PICO-1-N8R8"),
     "2450AT18A100": ("Johanson Technology", "2450AT18A100E"),
-    "FC-12M 32.768kHz 7pF": ("Epson", "FC-12M 32.768kHz 7pF 20ppm"),
+    "7RC32768F09UC 32.768kHz 9pF": ("SJK", "7RC32768F09UC"),
     "GW5A-LV25MG121NC1/I0": ("Gowin", "GW5A-LV25MG121NC1/I0"),
-    "SiT1602 25MHz 3.3V 2016": ("SiTime", "SiT1602BI-13-33E-25.000000"),
+    "SiT8008 25MHz 3.3V 2016": ("SiTime", "SIT8008BC-73-33E-25.000000"),
     "APS512XXN-OBR-BG": ("AP Memory", "APS512XXN-OBR-BG"),
     "W25N04KVZEIR": ("Winbond", "W25N04KVZEIR"),
     "SN74CBTLV3245ARGYR": ("Texas Instruments", "SN74CBTLV3245ARGYR"),
@@ -524,7 +535,7 @@ PARTS = {   # value: (maker, part number)
     "BMM150": ("Bosch", "BMM150"),
     "DRV2605LDGSR": ("Texas Instruments", "DRV2605LDGSR"),
     "MAX98357AETE+T": ("Analog Devices", "MAX98357AETE+T"),
-    "F32Q-1A7H1-11012": ("Amphenol", "F32Q-1A7H1-11012"),
+    "FH34SRJ-12S-0.5SH(50)": ("Hirose", "FH34SRJ-12S-0.5SH(50)"),
     "OK-F302-31115": ("OCN", "OK-F302-31115"),
     "MAXM86161AEFD+": ("Analog Devices", "MAXM86161AEFD+T"),
     "MAX30208CLB+": ("Analog Devices", "MAX30208CLB+T"),

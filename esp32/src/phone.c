@@ -177,6 +177,9 @@ bool phone_find_phone(bool on)
 
 static void to_fpga(uint8_t type, const uint8_t *p, uint16_t len)
 {
+	if (len > sizeof(q[0].p)) {
+		return;
+	}
 	if (esp->st == W1_RUN && w1_esp_send(esp, type, p, len) == 0) {
 		return;
 	}

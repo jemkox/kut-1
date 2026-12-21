@@ -138,7 +138,9 @@ def main():
             raise SystemExit(f"no LCSC code for {mpn} ({r['Designator']})")
         r["LCSC Part #"] = LCSC[mpn]
         keep.append(r)
-    fields = list(rows[0].keys()) + ["LCSC Part #"]
+    fields = list(rows[0].keys())
+    if "LCSC Part #" not in fields:
+        fields.append("LCSC Part #")
     with open(os.path.join(out, "watch1-bom.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

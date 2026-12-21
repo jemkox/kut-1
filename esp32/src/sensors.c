@@ -78,7 +78,8 @@ static void imu_setup(void)
 	    gpio_pin_interrupt_configure(imu_gpio, IMU_INT1_PIN, GPIO_INT_EDGE_RISING) == 0) {
 		gpio_init_callback(&imu_cb, imu_isr, BIT(IMU_INT1_PIN));
 		gpio_add_callback(imu_gpio, &imu_cb);
-		w1_sleep_wake_pin(IMU_INT1_PIN);
+		/* LSM6DSV16X INT1 (GPIO3) is active-HIGH (rests LOW when idle) */
+		w1_sleep_wake_pin_level(IMU_INT1_PIN, true);
 	}
 	imu_next_step_ms = k_uptime_get() + 5000;
 	LOG_INF("LSM6DSV16X ready (30 Hz LP1 pedometer + double-tap + wrist-tilt)");
@@ -203,7 +204,13 @@ static int mag_rd(void *ctx, uint8_t reg, uint8_t *b, uint8_t n)
 	return i2c_burst_read_dt(&mag_dev, reg, b, n);
 }
 
-static const struct w1_compass_ops mag_ops = {NULL, mag_wr, mag_rd};
+static void mag_sleep(void *ctx, uint32_t ms)
+{
+	ARG_UNUSED(ctx);
+	k_msleep(ms);
+}
+
+static const struct w1_compass_ops mag_ops = {NULL, mag_wr, mag_rd, mag_sleep};
 
 static void mag_setup(void)
 {

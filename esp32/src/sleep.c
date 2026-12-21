@@ -67,14 +67,13 @@ bool w1_sleep_idle(void)
 	return atomic_get(&awake) == 0;
 }
 
-/* GPIO wake-up from light sleep is level triggered: the line must be an
- * active-low interrupt output (the touch chip's INT, the expander's INT).
- * While the line stays low, light sleep returns at once: the main loop must
- * read the device that holds it (touch_poll(), the expander) before the next
- * sleep. Written 2026-12-17; builds with Zephyr 4.2 (2026-12-18), not run on hardware. */
-void w1_sleep_wake_pin(int gpio_num)
+/* GPIO wake-up from light sleep is level triggered: match the pin's active
+ * polarity (active_high=true for LSM6DSV16X INT1 on GPIO3, false for active-low
+ * touch/expander lines) so idle pins never trigger a boot-time ISR storm. */
+void w1_sleep_wake_pin_level(int gpio_num, bool active_high)
 {
-	gpio_ll_set_intr_type(&GPIO, gpio_num, GPIO_INTR_LOW_LEVEL);
+	gpio_ll_set_intr_type(&GPIO, gpio_num,
+			      active_high ? GPIO_INTR_HIGH_LEVEL : GPIO_INTR_LOW_LEVEL);
 	gpio_ll_wakeup_enable(&GPIO, gpio_num);
 	esp_sleep_enable_gpio_wakeup();
 }

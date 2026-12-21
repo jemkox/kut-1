@@ -42,19 +42,22 @@ for s,t in product((-1,1),repeat=2):
     lid=lid.union(box(s*13.35,t*18.55,-2,4.5,8.2,2).edges('|Z').fillet(1))
     body=body.cut(W('YZ',origin=(s*11,t*23.87,1.72)).circle(.55).extrude(s*1.5))
     x,y=s*13.3,t*20.5
-    body=body.cut(d(.625,-.1,3.65,x,y))
+    body=body.cut(d(.625,-.1,3.90,x,y))
     lid=lid.cut(d(.9,-3,4,x,y)).cut(d(1.55,-3,1.75,x,y))
 # O-ring gland r 20.365..21.765 (1.40 wide, 0.77 deep): worst-case fill 82.5 % (1.05 cord, 0.75 deep, 1.38 wide); 1.25 wide hit 93.9 %
 GROOVE_RI,GROOVE_RO,GROOVE_DEPTH=20.365,21.765,.77
 body=body.cut(ring(GROOVE_RO,GROOVE_RI,-.1,GROOVE_DEPTH+.1))
-# Flex tail relief: the board's hole-free rim is clamped by the shoulder lip (r 19.04..19.9, z pcb+.8..pcb+1.12);
-# 7.6 mm of the lip at 12 o'clock is cut away so the back flex's tail can come up the 0.4 mm gap beside the board
-# and turn inward onto its front face toward J603.
+# Flex tail relief (12 o'clock) + 4 dedicated wire-routing reliefs in Ti PCB rim clamp (J101, J601, J602, J801/802)
 body=body.cut(box(0,19.30,pcb+.78,7.6,1.50,.38))
+for ang_deg in (40, -35, -125, 130):
+    wcut=box(0,19.30,pcb+.76,3.6,1.60,.44).rotate((0,0,0),(0,0,1),ang_deg)
+    body=body.cut(wcut)
 # Offset toward twelve and the crown to clear the offset coil and speaker.
 cx,cy=.70,1.60
 lid=lid.cut(d(7.6,-3-drop-bd,4+bd,cx,cy)).cut(d(9.10,-3-drop-bd,1.68,cx,cy)).cut(d(8.3,-drop-bd,bd+.2,cx,cy))
-lid=lid.cut(d(3.35,-1.85-drop-bd,3.3+bd,14))
+# VG0625002U LRA relocated to (-9.5, -12.0) (29 mm from U603 crown sensor -> zero magnetic interference!)
+lra_x,lra_y=-9.5,-12.0
+lid=lid.cut(d(3.35,-1.85-drop-bd,3.3+bd,lra_x,lra_y))
 # Open vertical channels in carrier for flex and cell wiring
 carrier=ring(19.8,18.9,0,pcb-.2)
 pad=ring(19.7,18.96,pcb-.2,.2)
@@ -66,15 +69,17 @@ for t in [-1,1]:
 def axial(r,x,end):
     return W('YZ',origin=(x,0,3.45)).circle(r).extrude(end-x)
 body=body.cut(axial(1.72,22.30,23)).cut(axial(.50,20.80,23))
-axle=axial(.49,21.0,22.31).union(axial(.8,22.30,24.81))
-head=axial(1.26,24.8,25.28).edges('>X').fillet(.14)
-axle=axle.union(head).cut(box(25.23,0,3.30,.38,3,.30))
+axle=axial(.49,21.0,22.31).union(axial(.8,22.30,24.63))
+head=axial(1.26,24.62,25.10).edges('>X').fillet(.14)
+axle=axle.union(head).cut(box(25.05,0,3.30,.38,3,.30))
 washer=axial(1.28,22.30,22.50).cut(axial(.84,22,23))
+# Thin PTFE/PEEK anti-galling sleeve bushing between Ti axle (r=0.80) and Ti crown bore (r=1.01), ±0.10 mm axial clearance
+crown_bushing=axial(0.98,22.66,24.42).cut(axial(.82,22,25))
 crown=axial(3.10,22.56,25.30).edges().fillet(.25)
 # Concave flutes with rounded lands. Flank cuts run parallel to the axle.
 flutes=[(3.21*cos(i*pi/14),3.21*sin(i*pi/14)) for i in range(28)]
 tool=W('YZ',origin=(22,0,3.45)).pushPoints(flutes).circle(.265).extrude(4,combine=False)
-crown=crown.cut(tool).cut(axial(.86,22,26)).cut(axial(1.38,24.72,26))
+crown=crown.cut(tool).cut(axial(1.01,22,26)).cut(axial(1.38,24.54,26))
 crown=crown.cut(axial(2.52,22,23.52).cut(axial(1.35,21,24)))
 magnet=axial(2.45,22.62,23.44).cut(axial(1.42,22,24))
 from features import features
@@ -85,13 +90,13 @@ parts=dict(midcase=body,back=lid,crown=crown,
            seal_proxy=ring(21.065+pi/(8*.77),21.065-pi/(8*.77),0,.77),
            board=d(19.5,pcb,.8),screen=d(19.615,seat-.82,.82),
            socket=box(0,-11.75,seat-2.02,11,2.3,1.2),
-           cell=d(17.5 if drop else 18.5,.25,4.3+drop),VG0625002U_proxy=d(3.0,-1.80-bd,2.60,14),
+           cell=d(17.5 if drop else 18.5,.25,4.3+drop),VG0625002U_proxy=d(3.0,-1.80-bd,2.60,lra_x,lra_y),
            sensor=box(cx,cy,-1.37-bd,2.9,4.3,1.4),flex=d(8.1,.03-bd,.12,cx,cy))
 for key in ['window','rear_bond','cell','VG0625002U_proxy','sensor','flex']:
     parts[key]=parts[key].translate((0,0,-drop))
 for name,obj in [('carrier',carrier),('pad',pad)]:
     for i,p in enumerate(obj.solids().vals()):parts[name+str(i)]=W(obj=p)
-parts.update(axle=axle,washer=washer,magnet=magnet)
+parts.update(axle=axle,washer=washer,crown_bushing=crown_bushing,magnet=magnet)
 # Low head screw envelopes, axial length includes 1.25 mm of caseback.
 for i,(s,t) in enumerate(product((-1,1),repeat=2)):
     x,y=13.3*s,20.5*t
@@ -143,9 +148,9 @@ parts['tail_top']=tailpiece(c4,(0,1),(-1,0)).intersect(box(0,18.25+6,5,20,12,3))
 
 for name,x,y,w,l,h in [('C701',-2.1,3.85,1,.5,.55),('C702',0,3.85,1,.5,.55),('C703',2.1,3.85,1,.5,.55),('C704',-4.65,-1.65,.6,.3,.33)]:
     parts[name]=box(cx+x,cy+y,-.47-bd-h,w,l,h)
-# Outboard badge removable to reach the service slot.
-parts['badge']=axial(1.21,25.31,25.48).edges('>X').fillet(.055)
-parts['badge_bond']=axial(1.06,25.28,25.31).cut(box(25.3,0,3.45,1,3,.40)).union(axial(1.06,25.30,25.31))
+# Outboard badge thickened to 0.35 mm (25.13..25.48) so it won't dish/warp during Ti CNC turning.
+parts['badge']=axial(1.21,25.13,25.48).edges('>X').fillet(.06)
+parts['badge_bond']=axial(1.06,25.10,25.13).cut(box(25.12,0,3.45,1,3,.40)).union(axial(1.06,25.12,25.13))
 a=cq.Assembly(name='KUT1_A10')
 for k,v in parts.items():
     assert v.val().isValid() and v.solids().size()==1,k

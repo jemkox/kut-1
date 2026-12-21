@@ -2332,7 +2332,12 @@ watch_timing:
 watch_timing_run:
 	$(OSS_BIN)/yosys -q -l $(WTB)/syn.log -p 'read_verilog -sv -Irtl -DGOWIN_DSP -DW1_NO_HPM -DW1_HOME -DW1_RAM_PSRAM $(WTB)/rom.vh $(PS_RTL) fpga/watch/watch_top.sv; synth_gowin -family gw5a -top watch_top -json $(WTB)/watch.json' > /dev/null
 	python3 tools/soc_timing.py $(WTB)/watch.json $(WTB) --seeds $(TIMING_SEEDS) --cst fpga/watch/watch.cst \
-	  --device GW5A-LV25MG121NC1/I0 --max-bsram 52 --max-lut-pct 80 | tee $(WTB)/summary.txt
+	  --sdc fpga/watch/watch.sdc --device GW5A-LV25MG121NC1/I0 --max-bsram 52 --max-lut-pct 80 | tee $(WTB)/summary.txt
+
+.PHONY: watch_bitstream
+watch_bitstream: watch_timing
+	$(OSS_BIN)/gowin_pack -d GW5A-25 -o $(WTB)/watch.fs $(WTB)/seed1.pnr.json
+	@ls -lh $(WTB)/watch.fs
 
 soc_timing_home:
 	@$(MAKE) --no-print-directory B=$(B)/home TIMING_DEFS="-DW1_NO_HPM -DW1_HOME" soc_timing

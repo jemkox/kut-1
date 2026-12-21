@@ -9,7 +9,7 @@ drop=.5
 bd=.8
 os.chdir(Path(__file__).resolve().parent)
 s=cq.importers.importStep('KUT1_A10.step').solids().vals()
-assert len(s)==57 and all(p.isValid() for p in s)
+assert len(s)==56 and all(p.isValid() for p in s)
 print('Valid STEP solids:',len(s))
 for i,p in enumerate(s):
  b=p.BoundingBox()
@@ -48,9 +48,9 @@ def readpart(r):
     x,y,w,l,h=map(float,[r[i] for i in ('x','y','width','length','height')])
     z=6.05 if r['side']=='F' else 5.25-h
     return cq.Workplane('XY',origin=(x,-y,z)).box(w,l,h,centered=(True,True,False)).val()
-# Board P127: every footprint (188, DNP included) from its KiCad courtyards, not the old 166-part donor layout.csv
+# Board P128: every footprint (191, DNP included) from its KiCad courtyards
 rows=list(csv.DictReader(open('../../kut1/courtyards.csv')))
-assert len(rows)==188
+assert len(rows)==191
 boxes={r['ref']:readpart(r) for r in rows if not int(r['dnp'])}
 dnp={r['ref']:readpart(r) for r in rows if int(r['dnp'])}
 for name,x in boxes.items():
@@ -65,7 +65,7 @@ for name,x in boxes.items():
 for (k,x),(j,y) in combinations(boxes.items(),2):assert not intersects(x,y),(k,j)
 screen_z=min(bb(x).zmin for x in s if abs(bb(x).zmin-7.55)<.01)
 print('U603 top %.2f, display underside %.2f: clearance %.2f mm at max package height'%(bb(boxes['U603']).zmax,screen_z,screen_z-bb(boxes['U603']).zmax))
-print('Checked',len(boxes),'fitted P127 courtyard boxes against all',len(s),'solids and each other')
+print('Checked',len(boxes),'fitted P128 courtyard boxes against all',len(s),'solids and each other')
 # DNP footprints are reported, not asserted: fitting one later must pass this list first.
 for name,x in dnp.items():
     b=bb(x)
@@ -87,10 +87,10 @@ print(len(s)+len(boxes),'solids read back from mechanical packing study')
 # Entire revolution of the rotor. Conservative annulus with the counterbore.
 def cylinder(r,start,end):
     return cq.Workplane('YZ',origin=(start,0,3.45)).circle(r).extrude(end-start).val()
-sweep=cylinder(3.1,22.56,25.30).cut(cylinder(.86,22,26)).cut(cylinder(1.38,24.72,26))
+sweep=cylinder(3.1,22.56,25.30).cut(cylinder(1.01,22,26)).cut(cylinder(1.38,24.54,26))
 for shift in [-.06,0,.08]:
     rot=sweep.translate((shift,0,0))
-    for i in [0,1,19,20]:
+    for i in [0,1,19,20,21]:
         assert not intersects(rot,s[i]),(shift,i)
     print('Crown full rotational envelope clear at axial displacement',shift)
 print('Blind axle hole to case interior, nominal mm',round(20.80-19.90,2))
@@ -106,12 +106,12 @@ for side in (-1,1):
 print('Both Ø0.8 tips and strap stubs clear at 0–90 degrees in 15 degree steps')
 # Probe the drilled airways from the exterior up to the wet face of the membrane.
 for y in [-10,10]:
-    channel=cq.Workplane("YZ",origin=(9.2,y,-2.18-bd)).circle(.20).extrude(15)
-    neck=cq.Workplane("XY",origin=(9.2,y,-2.2-bd)).circle(.2).extrude(.4)
+    channel=cq.Workplane("YZ",origin=(9.2,y,-2.05-bd)).circle(.30).extrude(15)
+    neck=cq.Workplane("XY",origin=(9.2,y,-2.10-bd)).circle(.30).extrude(.4)
     assert channel.union(neck).val().intersect(s[1]).Volume()<1e-6
-for y in [-3.8,-1.8,0.2]:
-    channel=cq.Workplane("YZ",origin=(-24,y,-1.54-bd*.5)).circle(.38).extrude(6.0)
-    neck=cq.Workplane("XY",origin=(-18.2,y,-1.6-bd*.5)).circle(.38).extrude(.75)
+for y in [-4.0,-2.0,0.0]:
+    channel=cq.Workplane("YZ",origin=(-24,y,-1.54-bd*.5)).circle(.38).extrude(5.6)
+    neck=cq.Workplane("XY",origin=(-18.6,y,-1.6-bd*.5)).circle(.38).extrude(1.0)
     assert channel.union(neck).val().intersect(s[1]).Volume()<1e-6
 print("Both microphone paths and three Ø0.85 mm speaker paths clear to vent seats")
 rx_coil=cq.importers.importStep('RX_coil.step').val()

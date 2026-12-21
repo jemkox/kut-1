@@ -4,7 +4,7 @@ Run: PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/check_des
 import csv, re, subprocess, json, tempfile, collections, pathlib, sys
 import pcbnew
 root = pathlib.Path(__file__).resolve().parents[2]
-P = root/'hw/watch1/kut1/dfm/P127'
+P = root/'hw/watch1/kut1/dfm/P128'
 res = []
 def ok(name, cond, info=''): res.append((name, cond, info)); print(('PASS ' if cond else 'FAIL ') + name + (f'  {info}' if info else ''))
 b = pcbnew.LoadBoard(str(P/'watch1.kicad_pcb'))
@@ -16,7 +16,7 @@ for r in csv.DictReader(open(P/'order/watch1-bom.csv')):
 cpl = {r['Designator'] for r in csv.DictReader(open(P/'order/watch1-cpl.csv'))}
 ok('BOM and CPL list the same parts', bom == cpl, f'{len(bom)} vs {len(cpl)}')
 placed = {r for r, f in fps.items() if not f.IsDNP() and not r.startswith(('TP', 'AE', 'H', 'FID'))}
-HAND = {'C801', 'C802', 'J101', 'J103', 'J601', 'J602', 'J801', 'J802'}  # soldered by hand: coil caps, cell, button, LRA, speaker, coil
+HAND = {'C801', 'C802', 'C814', 'C815', 'J101', 'J103', 'J601', 'J602', 'J801', 'J802'}  # soldered by hand: coil caps, cell, button, LRA, speaker, coil
 ok('every fitted board part is in the BOM except the known hand-soldered ones', (placed - bom) == HAND, str(sorted((placed - bom) ^ HAND)))
 ok('no BOM part is missing from the board', not (bom - set(fps)), str(sorted(bom - set(fps))[:10]))
 # nets

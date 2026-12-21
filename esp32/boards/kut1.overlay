@@ -52,10 +52,10 @@
 			output-enable;
 		};
 	};
-	/* the microphones' clocks and data in, and the amplifier's data out */
+	/* Shared I2S0 clocks: map both TX (I2S0_O_BCK/WS for MAX98357A speaker) & RX data */
 	w1_i2s0: w1_i2s0 {
 		group1 {
-			pinmux = <I2S0_I_BCK_GPIO17>, <I2S0_I_WS_GPIO18>;
+			pinmux = <I2S0_O_BCK_GPIO17>, <I2S0_O_WS_GPIO18>;
 			output-enable;
 		};
 		group2 {
@@ -93,6 +93,17 @@
 			gpios = <9 GPIO_ACTIVE_HIGH>;			/* P1_1 AMP_EN: off until used */
 			output-low;
 		};
+		unused-exp-hog {
+			gpio-hog;
+			gpios = <5 GPIO_ACTIVE_HIGH>, <13 GPIO_ACTIVE_HIGH>, <15 GPIO_ACTIVE_HIGH>; /* P0_5, P1_5, P1_7 */
+			output-low;
+		};
+	};
+
+	/* KUT-1 TOH143XRT-01CG2 uses Chipsemi CHSC6540 at 0x2E (overrides devkit CST820 0x15) */
+	w1_touch: touch@2e {
+		compatible = "watch1,i2c-raw";
+		reg = <0x2e>;
 	};
 
 	w1_imu: imu@6b {
@@ -149,7 +160,7 @@
 		width = <466>;
 		height = <466>;
 		column-offset = <6>;
-		single-line;
+		/* QSPI 4-lane mode enabled (removed single-line for 4x faster redraws) */
 		reset-gpios = <&w1_exp 0 GPIO_ACTIVE_LOW>;		/* P0_0 LCD_RST_N */
 		power-gpios = <&w1_exp 10 GPIO_ACTIVE_HIGH>;	/* P1_2 LCD_VCI_EN */
 	};

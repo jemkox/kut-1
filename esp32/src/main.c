@@ -266,7 +266,7 @@ static const struct {
 	{"golden", W1_PART_BIT_GOLDEN, W1_PART_SIZE}, {"bit_a", W1_PART_BIT_A, W1_PART_SIZE},
 	{"bit_b", W1_PART_BIT_B, W1_PART_SIZE},       {"fw_a", W1_PART_FW_A, W1_PART_SIZE},
 	{"fw_b", W1_PART_FW_B, W1_PART_SIZE},
-	{"assets", W1_PART_ASSETS, 0x40000000u - W1_PART_ASSETS},
+	{"assets", W1_PART_ASSETS, 0x20000000u - W1_PART_ASSETS}, /* 512 MB W25N04KV */
 };
 
 static void img_stop(void)

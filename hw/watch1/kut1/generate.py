@@ -38,15 +38,18 @@ def receiver(design):
     l.passives()
     def cap(a,b,v,fp=g.FP_C0402):
         g.C(l,a,v,b,fp=fp)
-    cap('RX_L','RX_AC1','CS_TUNE',g.FP_C0603)
+    cap('RX_L','RX_AC1','47n 50V C0G',g.FP_C0603)
     cap('RX_AC1','RX_AC2','CD_TUNE')
     for i in ['1','2']:
         for port,val,package in [('BOOT','10n 25V',g.FP_C0402),('CLAMP','470n 25V',g.FP_C0603),('COMM','22n 25V',g.FP_C0402)]:
             cap('RX_'+port+i,'RX_AC'+i,val,package)
     for name in ('RECT','OUT'):
         for _ in range(2 if name=='RECT' else 1):
-            cap('RX_'+name,'GND','10u 16V',g.FP_C0603)
-        cap('RX_'+name,'GND','100n 16V')
+            cap('RX_'+name,'GND','10u 25V',g.FP_C0603)
+        cap('RX_'+name,'GND','100n 25V')
+    # P128: 2 more parallel 47n 50V C0G caps (C814-C815, total 141 nF C0G tank)
+    for _ in range(2):
+        cap('RX_L','RX_AC1','47n 50V C0G',g.FP_C0603)
     g.R(l,'RX_ILIM','RX_FOD','845')
     g.R(l,'RX_FOD','GND','196')
     g.R(l,'RX_RECT','RX_FOD','20k')
@@ -60,15 +63,15 @@ def schematic():
         build(design)
     g.order_numbers(design)
     for sheet in design.sheets:
-        sheet.parts=[c for c in sheet.parts if c['ref'] not in ('J102','R106')]
+        sheet.parts=[c for c in sheet.parts if c['ref'] not in ('J102','R106','D101')]
         for c in sheet.parts:
             ref=c['ref']
             if ref=='J101':
                 c.update(value='PACK_1S_NTC',notes='Protected pack with validated thermistor required. Confirm pinout, voltage and peak load before use.')
             if ref=='U101':
                 c.update(notes='TS/MR to real cell NTC. No fixed bypass. Verify power-on defaults before attachment. R804 open.')
-            if ref=='D101':c.update(notes='Recheck clamp versus receiver maximum output.')
-            if ref=='U603':c.update(notes='Legacy DNP Hall footprint. A10 remote TMAG3001 flex interface pending.')
+            if ref=='D101':c.update(notes='DNP in A10 (no external J102 pins; avoids 5.0 V clamp leakage on BQ51003 VCHG).')
+            if ref=='U603':c.update(notes='Crown angle sensor (TMAG5273A1QDBVR, 0x35), reads diametric magnet on A10 crown axle.')
             if ref=='J103':c.update(value='BTN_LAB',notes='Internal commissioning input, no opening in case.')
         sheet.title=sheet.name
     receiver(design)

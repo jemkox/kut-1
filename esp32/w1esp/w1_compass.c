@@ -123,9 +123,12 @@ int w1_compass_init(struct w1_compass *m, const struct w1_compass_ops *ops)
 	m->ops = ops;
 	m->ready = false;
 
-	/* Exit suspend -> sleep so CHIP_ID and NVM trim registers respond */
+	/* Exit suspend -> sleep so CHIP_ID and NVM trim registers respond (t_w,up = 3.0 ms per BST-BMM150-DS001) */
 	if (wr(m, R_POWER_CTRL, 0x01) != 0) {
 		return -EIO;
+	}
+	if (ops->sleep_ms) {
+		ops->sleep_ms(ops->ctx, 5u);
 	}
 	if (rd(m, R_CHIP_ID, &id, 1) != 0) {
 		return -EIO;

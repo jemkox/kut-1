@@ -23,15 +23,14 @@ SCH = os.path.join(HERE, "backflex.kicad_sch")
 OUT = os.path.join(HERE, "order")
 
 MPN_OVERRIDE = {
-    # MAXM86161AEFD+T had 0 stock at JLCPCB (2026-12-20); MAXM86161EFD+T (C3178309) is same OLGA-14 pinout & 0x62 address
-    "MAXM86161AEFD+T": ("Analog Devices", "MAXM86161EFD+T"),
+    # Keep active MAXM86161AEFD+T (do NOT downgrade to EOL MAXM86161EFD+T); consign from Mouser/DigiKey if JLC stock=0
 }
 
 LCSC = {
     "GRM155R60J106ME15D": "C412251",
     "GRM155R61A105KE15D": "C76999",
     "GRM033R61A104KE15D": "C76934",
-    "MAXM86161EFD+T": "C3178309",
+    "MAXM86161AEFD+T": "C3178309",  # verify active AEFD+T stock or consign from DigiKey/Mouser
     "MAX30208CLB+T": "C2874216",
     "ICS-43434": "C5656610",
 }
@@ -44,15 +43,15 @@ Base stackup: 0.12 mm polyimide (2-layer flex, ENIG, black coverlay, white silks
 FINGER STIFFENER (REQUIRED for Hirose FH34SRJ-12S-0.5SH(50) ZIF connector):
 - Location: J701 12-pin gold-finger tip at the top of the tail
   Coordinates (KiCad absolute): X = 96.50 .. 103.50 mm (width 7.00 mm),
-                                Y = 67.78 .. 71.28 mm (length 3.50 mm from tip edge)
+                                Y = 67.78 .. 70.18 mm (length 2.40 mm from tip edge)
 - Side: TOP side (F.Cu side, OPPOSITE the bottom-side B.Cu gold contact fingers)
 - Material: Polyimide (PI) stiffener, ~0.18 mm thick (PSA/thermoset bonded)
 - Target total thickness at the gold fingers: 0.30 +/- 0.03 mm (Hirose FH34SRJ spec)
-- Exposed contact tip length: 1.5 mm minimum; stiffener must end cleanly BEFORE the first bend
+- Exposed contact tip length: 1.5 mm minimum; 2.40 mm stiffener ends strictly BEFORE bend4 (R0.75 mm)
 
 ENGINEERING QUESTIONS FOR FLEX FAB:
-1. Static bend radius: four 90-deg bends in the A10 case have an inner radius of 0.75 mm (6.2x the 0.12 mm base thickness), with a 0.64 mm straight lead-in into J603. Please confirm this is acceptable for 2-layer 0.12 mm PI flex (stiffener ends before the bends).
-2. Via-in-pad on 2-layer flex: U702 (MAX30208) pads 8 & 9 and microphone pads (U703/U704 pads 5 & 6) contain open vias (no filled vias on 2-layer flex). Please confirm acceptable solder-mask / coverlay dam or tenting.
+1. Static bend radius: four 90-deg bends in the A10 case have an inner radius of 0.75 mm (6.2x the 0.12 mm base thickness). Stiffener is capped at 2.40 mm so it ends cleanly inside/at J603 mouth before bend4.
+2. Jan 10 panelized revision will move all tail/arm vias onto the flat disc, widen 3V3_AO/VLED/GND to >=0.35 mm, widen mic ports to 0.75 mm, and trim tail slack before fabrication.
 """
 
 ORDER_NOTES = """# KUT-1 A10 Back Flex — Order Settings (STATUS A4)
@@ -62,12 +61,12 @@ ORDER_NOTES = """# KUT-1 A10 Back Flex — Order Settings (STATUS A4)
 - **Layers & thickness:** 2-layer FPC, **0.12 mm** polyimide
 - **Coverlay & silkscreen:** **Black coverlay**, white silkscreen
 - **Surface finish:** **ENIG** (gold-plated contact fingers at J701)
-- **Stiffener:** **Polyimide (PI) stiffener (~0.18 mm)** on the **top (F.Cu) side behind J701's bottom-side gold fingers** (`7.0 × 3.5 mm`, `X = 96.50..103.50, Y = 67.78..71.28`) bringing total thickness at the fingers to **`0.30 ± 0.03 mm`** (required by Hirose `FH34SRJ-12S-0.5SH(50)`).
+- **Stiffener:** **Polyimide (PI) stiffener (~0.18 mm)** on the **top (F.Cu) side behind J701's bottom-side gold fingers** (`7.0 × 2.40 mm`, `X = 96.50..103.50, Y = 67.78..70.18`) bringing total thickness at the fingers to **`0.30 ± 0.03 mm`** (required by Hirose `FH34SRJ-12S-0.5SH(50)`) while ending cleanly BEFORE `bend4`.
 - **Quantity:** 5 bare flexes (assemble 2 by PCBA or hand-solder — only `U702` MAX30208 LGA-10 and `U701` MAXM86161 OLGA-14 need hot-air/reflow).
 
 ## Assembly BOM (`backflex-bom.csv`, 6 lines / 10 placements)
 - All 6 lines carry live-verified LCSC codes (`2026-12-20`):
-  - `U701`: `MAXM86161EFD+T` (`C3178309` — check stock before ordering; 4 in stock on 2026-12-20, else consign `MAXM86161AEFD+T`)
+  - `U701`: `MAXM86161AEFD+T` (active part; consign from DigiKey/Mouser if JLCPCB has 0 stock — do not use EOL `EFD+T`)
   - `U702`: `MAX30208CLB+T` (`C2874216`, 81 in stock)
   - `U703, U704`: `ICS-43434` (`C5656610`, 4,809 in stock)
   - Capacitors (`C701..C706`): Murata `C412251`, `C76999`, `C76934` (all high stock)

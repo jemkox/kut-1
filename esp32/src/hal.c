@@ -249,7 +249,8 @@ static void fpga_power(void *c, bool on)
 	if (on) {
 		panel_release();                /* before the bus switch closes */
 		gpio_pin_set_dt(&pwr_en, 1);
-		k_msleep(1);
+		/* TPS22916CN t_ON (~2.5 ms) + W25N04KV t_VSL (1-5 ms) before driving SPI2/CS */
+		k_msleep(10);
 		/* only now may switched-domain pins be driven */
 		gpio_pin_configure_dt(&done, GPIO_INPUT);
 		/* RECONFIG_N held low: the FPGA stays in reset (I/Os high-Z) while
@@ -272,7 +273,7 @@ static void fpga_power(void *c, bool on)
 	}
 	switched_hiz();
 	gpio_pin_set_dt(&pwr_en, 0);
-	k_msleep(1);                            /* the bus switch opens */
+	k_msleep(20);                           /* allow switched rail discharge (TPS22916CN has no QOD) */
 	panel_take();
 }
 

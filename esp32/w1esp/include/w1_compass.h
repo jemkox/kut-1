@@ -21,6 +21,7 @@ struct w1_compass_ops {
 	void *ctx;
 	int (*write)(void *ctx, uint8_t reg, uint8_t val);            /* 0 or <0 */
 	int (*read)(void *ctx, uint8_t reg, uint8_t *buf, uint8_t n); /* auto-increment */
+	void (*sleep_ms)(void *ctx, uint32_t ms);                     /* optional: >=3 ms BMM150 wakeup */
 };
 
 struct w1_compass_trim {

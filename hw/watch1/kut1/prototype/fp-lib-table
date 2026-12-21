@@ -3,7 +3,6 @@
   (lib (name "watch1")(type "KiCad")(uri "${KIPRJMOD}/watch1.pretty")(options "")(descr "Watch 1 footprints"))
   (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Capacitor_SMD.pretty")(options "")(descr ""))
   (lib (name "Crystal")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Crystal.pretty")(options "")(descr ""))
-  (lib (name "Diode_SMD")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Diode_SMD.pretty")(options "")(descr ""))
   (lib (name "Inductor_SMD")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Inductor_SMD.pretty")(options "")(descr ""))
   (lib (name "Oscillator")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Oscillator.pretty")(options "")(descr ""))
   (lib (name "Package_BGA")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/Package_BGA.pretty")(options "")(descr ""))

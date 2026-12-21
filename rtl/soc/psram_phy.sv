@@ -50,7 +50,7 @@ module psram_phy (
   /* verilator lint_off UNUSEDSIGNAL */
   logic ce_q1, ck_q1;
   /* verilator lint_on UNUSEDSIGNAL */
-  w1_oddr CE(.clk(clk), .d0(ce_n), .d1(ce_n), .tx(1'b0), .q0(ps_ce_n), .q1(ce_q1));
+  w1_oddr #(.INIT(1'b1)) CE(.clk(clk), .d0(ce_n), .d1(ce_n), .tx(1'b0), .q0(ps_ce_n), .q1(ce_q1));
   w1_oddr CK(.clk(clk90), .d0(ck_en_d), .d1(1'b0), .tx(1'b0), .q0(ps_ck), .q1(ck_q1));
   for (genvar i = 0; i < 8; i++) begin : g_dq
     w1_oddr DQ(.clk(clk), .d0(dq0[i]), .d1(dq1[i]), .tx(!dq_oe), .q0(ps_dq_o[i]), .q1(ps_dq_oen[i]));
@@ -74,14 +74,16 @@ endmodule
 // simulation (d0 / d1 registered on the rising edge, d0 driven while the
 // clock is high, d1 while it is low; q1 is tx registered: 1 = high-Z)
 /* verilator lint_off DECLFILENAME */
-module w1_oddr (
+module w1_oddr #(
+  parameter bit INIT = 1'b0
+) (
   input  logic clk, d0, d1, tx,
   output logic q0, q1
 );
 `ifdef SYNTHESIS
-  ODDR #(.TXCLK_POL(0), .INIT(0)) U(.D0(d0), .D1(d1), .TX(tx), .CLK(clk), .Q0(q0), .Q1(q1));
+  ODDR #(.TXCLK_POL(0), .INIT(INIT)) U(.D0(d0), .D1(d1), .TX(tx), .CLK(clk), .Q0(q0), .Q1(q1));
 `else
-  logic r0 = 1'b0, r1 = 1'b0, rt = 1'b1;
+  logic r0 = INIT, r1 = INIT, rt = 1'b1;
   always_ff @(posedge clk) begin r0 <= d0; r1 <= d1; rt <= tx; end
   assign q0 = clk ? r0 : r1;
   assign q1 = rt;

@@ -18,8 +18,12 @@ enum w1_awake {
 void w1_sleep_hold(enum w1_awake why, bool on);
 /* true while nothing holds the chip awake: poll slowly */
 bool w1_sleep_idle(void);
-/* light sleep ends when this GPIO (an active-low interrupt line) goes low */
-void w1_sleep_wake_pin(int gpio_num);
+/* light sleep ends when this GPIO reaches its active level (active_high=false -> LOW, true -> HIGH) */
+void w1_sleep_wake_pin_level(int gpio_num, bool active_high);
+static inline void w1_sleep_wake_pin(int gpio_num)
+{
+	w1_sleep_wake_pin_level(gpio_num, false);
+}
 #else
 static inline void w1_sleep_hold(enum w1_awake why, bool on)
 {
@@ -29,6 +33,11 @@ static inline void w1_sleep_hold(enum w1_awake why, bool on)
 static inline bool w1_sleep_idle(void)
 {
 	return false;
+}
+static inline void w1_sleep_wake_pin_level(int gpio_num, bool active_high)
+{
+	(void)gpio_num;
+	(void)active_high;
 }
 static inline void w1_sleep_wake_pin(int gpio_num)
 {
