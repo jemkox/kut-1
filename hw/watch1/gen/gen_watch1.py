@@ -143,9 +143,9 @@ def power(d):
            notes="3.3 V both ways: SEL high with CFG1 36.5k / CFG2 0 (table 7-2), and CFG3 16.2k for SEL low (table 7-3)")
     lay.ic(p.TPS22916, {"A2": "3V3_AO", "B2": "FPGA_PWR_EN", "B1": "GND", "A1": "3V3_SW"},
            value="TPS22916CYFPR", notes="C: quick output discharge")
-    lay.ic(p.TPS6284, {"2": "BQ_SYS", "4": "FPGA_PWR_EN", "3": "GND", "6": "GND", "1": "BQ_SYS",
+    lay.ic(p.TPS6284, {"2": "BQ_SYS", "4": "FPGA_PWR_EN", "3": "FPGA_PWR_EN", "6": "GND", "1": "GND",
                        "7": "B10_SW", "8": "1V0_SW", "5": "B10_VSET"},
-           value="TPS62841DLC", notes="0.8-1.55 V version: 0.95 V with VSET 2.87k (table 1), MODE high (forced-PWM for <10 mV FPGA PLL ripple)")
+           value="TPS62841DLC", notes="0.8-1.55 V version: 0.95 V with VSET 2.87k (table 1), pin 1 GND, pin 3 MODE=FPGA_PWR_EN (forced-PWM when enabled for <10 mV FPGA PLL ripple)")
     lay.ic(p.TPS62840_YBG, {"B1": "BQ_SYS", "C1": "FPGA_PWR_EN", "A1": "GND", "B2": "B18_SW",
                             "A2": "1V8_SW", "C2": "GND"},
            notes="1.8 V: VSET to GND (table 1); the WCSP-6, as the SON-8 is out of stock at LCSC (2026-12-06)")
@@ -177,12 +177,12 @@ def power(d):
     C(lay, "3V3_AO", "1u", fp=FP_C0402)
     C(lay, "3V3_SW", "1u", fp=FP_C0402)
     R(lay, "FPGA_PWR_EN", "GND", "10k", notes="FPGA off from reset; also GPIO45's strap (3.3 V flash)")
-    # bucks (SLVSEC6D: 4.7 µF in, 2.2 µH, 10 µF out)
-    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
+    # bucks (SLVSEC6D: >=4.7 µF effective in, 2.2 µH, 10 µF out; 10 µF 10 V 0603 retains >5.5 µF at 4.5 V)
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)
     L(lay, "B10_SW", "1V0_SW", "2.2u")
     C(lay, "1V0_SW", "10u", fp=FP_C0402)
     R(lay, "B10_VSET", "GND", "2.87k", notes="1 %: 0.95 V (±2 %: 0.931-0.969 V)")
-    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)
     L(lay, "B18_SW", "1V8_SW", "2.2u")
     C(lay, "1V8_SW", "10u", fp=FP_C0402)
     # LDOs
@@ -194,10 +194,12 @@ def power(d):
     # stands in for it only with a cell that has none (SLUSE99C 8.3.13.1)
     R(lay, "CHG_TS", "GND", "10k", dnp=True,
       notes="TS/MR: fitted only for a cell without an NTC (the cell's 10k NTC is on J101.3)")
-    # bulk on BQ_SYS (P128): buffers short FPGA/radio/display current peaks
-    for _ in range(4):
-        C(lay, "BQ_SYS", "47u", fp=FP_C0603, mpn=("Samsung", "CL10A476MQ8NRNC"),
-          notes="bulk on BQ_SYS for short peaks (6.3 V X5R)")
+    # bulk caps (P129): keep total BQ_SYS <= 85 uF (< 100 uF BQ25180 C_SYS max), put 2x47 uF on VBAT for bursts
+    C(lay, "BQ_SYS", "22u", fp=FP_C0603,
+      notes="bulk on BQ_SYS (total BQ_SYS = 83.1 uF nominal, safely below 100 uF BQ25180 C_SYS max)")
+    for _ in range(2):
+        C(lay, "VBAT", "47u", fp=FP_C0603, mpn=("Samsung", "CL10A476MQ8NRNC"),
+          notes="bulk on VBAT for short FPGA/radio/haptic/audio current peaks (6.3 V X5R)")
     lay.passives()
     for net in ("VCHG", "VBAT", "GND", "BQ_SYS", "3V3_AO", "3V3_SW", "1V0_SW", "1V8_SW", "1V2_SW"):
         FLAG(lay, net)
@@ -380,7 +382,7 @@ def display(d):
     lay.ic(p.INV, {"2": "FPGA_PWR_EN", "5": "3V3_AO", "3": "GND", "4": "DISP_OE_N"},
            value="74LVC1G04", footprint="Package_TO_SOT_SMD:SOT-353_SC-70-5")
     lay.passives()
-    C(lay, "BQ_SYS", "4.7u", fp=FP_C0402)
+    C(lay, "BQ_SYS", "10u", fp=FP_C0603)
     C(lay, "3V3_AO", "1u", fp=FP_C0402)
     C(lay, "3V3_AO", "100n")
     C(lay, "3V3_AO", "100n")
@@ -417,16 +419,16 @@ def sensors(d):
                       "A1": "3V3_AO"}, ref="U606",
            notes="compass (rev 1.31: fitted), at 1 o'clock, away from the LRA (3 o'clock) and the magnets; hard-iron offsets are calibrated out in firmware")
     lay.ic(p.DRV2605L, {"3": "I2C_SDA", "2": "I2C_SCL", "4": "GND", "5": "HAPTIC_EN",
-                        "6": "3V3_AO", "10": "3V3_AO", "8": "GND", "7": "LRA_P", "9": "LRA_N",
+                        "6": "BQ_SYS", "10": "BQ_SYS", "8": "GND", "7": "LRA_P", "9": "LRA_N",
                         "1": "DRV_REG"}, ref="U607", value="DRV2605LDGSR",
-           notes="P128: VDD on 3V3_AO (not VBAT) so I2C VIH (0.7*VDD) never exceeds 3.3 V bus")
+           notes="P129: VDD on BQ_SYS (keeps 250 mA LRA peaks off 400 mA 3V3_AO; DRV2605L VIH=1.3 V min is 3.3 V I2C safe)")
     lay.ic(p.FLEX_SOCKET, FLEX_NETS, ref="J603")
     lay.ic(p.PADS2, {"1": "LRA_P", "2": "LRA_N"}, value="LRA 0625 (wired)", ref="J601", no_bom=True,
            notes="6 × 2.5 mm coin LRA (VG0625002U), glued to carrier floor at (-9.5, -12.0)")
     lay.ic(p.MAX98357A, {"1": "I2S_DOUT", "16": "I2S_BCLK", "14": "I2S_WS", "4": "AMP_SD",
                          "2": "AMP_GAIN", "3": "GND", "7": "BQ_SYS", "17": "GND", "9": "SPK_P",
                          "10": "SPK_N"}, ref="U608", value="MAX98357AETE+T",
-           notes="P128: VDD on BQ_SYS, SD_MODE divided 100k/100k (~1.65 V left mono), GAIN_SLOT 100k to BQ_SYS (3 dB)")
+           notes="P129: VDD on BQ_SYS, SD_MODE 36.5k series against internal 100k pulldown (~2.4 V left mono), GAIN_SLOT 100k to BQ_SYS (3 dB)")
     lay.ic(p.PADS2, {"1": "SPK_P", "2": "SPK_N"}, value="SP-1308 (wired)", ref="J602", no_bom=True,
            notes="Soberton SP-1308 13 x 8 x 2.5 mm 6 ohm micro-speaker in A10 acoustic cavity")
     lay.passives()
@@ -437,7 +439,7 @@ def sensors(d):
     for net in ("PPG_INT_N", "HALL_INT_N", "CHG_INT_N", "FG_ALRT_N", "TEMP_INT_N"):
         R(lay, "3V3_AO", net, "100k")
     R(lay, "HAPTIC_EN", "GND", "100k")
-    R(lay, "AMP_SD", "GND", "100k", notes="SD_MODE divider bottom (100k to GND; off from reset)")
+    R(lay, "AMP_SD", "GND", "100k", dnp=True, notes="DNP in P129: MAX98357A has internal 100k pulldown on SD_MODE")
     R(lay, "I2S_DIN", "GND", "100k")
     C(lay, "3V3_AO", "100n")       # expander
     C(lay, "3V3_AO", "100n")       # IMU VDD
@@ -445,12 +447,12 @@ def sensors(d):
     C(lay, "3V3_AO", "100n")       # hall
     R(lay, "PPG_LDO_EN", "GND", "100k", notes="PPG module off from reset")
     C(lay, "3V3_AO", "100n")     # compass (fitted with it, rev 1.31)
-    C(lay, "3V3_AO", "1u", fp=FP_C0402)    # haptic driver (P128: 3V3_AO)
+    C(lay, "BQ_SYS", "1u", fp=FP_C0402)    # haptic driver (P129: BQ_SYS, 10 V 0402)
     C(lay, "DRV_REG", "1u", fp=FP_C0402)
     C(lay, "BQ_SYS", "10u", fp=FP_C0603)   # amplifier (P128: BQ_SYS, 10 V 0603)
     C(lay, "BQ_SYS", "100n")
     R(lay, "3V3_AO", "BTN_N", "100k", notes="the case button's pull-up (the TCA6416A has none): 33 uA while pressed")
-    R(lay, "AMP_EN", "AMP_SD", "100k", notes="SD_MODE divider top (100k): ~1.65 V left mono, safe below VDD+0.3 V AMR")
+    R(lay, "AMP_EN", "AMP_SD", "36.5k", notes="P129: SD_MODE series into internal 100k pulldown (~2.4 V left mono, safe below VDD+0.3 V AMR)")
     R(lay, "AMP_GAIN", "BQ_SYS", "100k", notes="GAIN_SLOT 100k to BQ_SYS: 3 dB max gain, protects SP-1308")
 
 

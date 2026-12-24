@@ -161,8 +161,23 @@ int main(void)
 	setup_field(-3000, 700, 1640, 900, 25);
 	CHECK(w1_crown_init(&c, &ops) == 0);
 	CHECK(c.ready && !c.asleep);
-	CHECK(M.r[0x00] == 0x30 && M.r[0x01] == 0x12 && M.r[0x02] == 0x67 && M.r[0x08] == 0x00);
+	CHECK(M.r[0x00] == 0x10 && M.r[0x01] == 0x12 && M.r[0x02] == 0x67 && M.r[0x08] == 0x00);
 	CHECK((M.r[0x18] & 0x10) == 0);  /* POR cleared */
+	{
+		/* the field in uT, for the compass; the turning is not touched */
+		struct w1_crown was = c;
+		float y, z;
+
+		CHECK(w1_crown_field(&c, &y, &z) == 0 && memcmp(&was, &c, sizeof(c)) == 0);
+		CHECK(fabsf(y - (int16_t)(M.r[0x14] << 8 | M.r[0x15]) * 1.220703f) < 0.01f);
+		CHECK(fabsf(z - (int16_t)(M.r[0x16] << 8 | M.r[0x17]) * 1.220703f) < 0.01f);
+		M.r[0x18] |= 0x10;
+		CHECK(w1_crown_field(&c, &y, &z) == -EAGAIN);
+		M.r[0x18] &= (uint8_t)~0x10;
+		M.present = false;
+		CHECK(w1_crown_field(&c, &y, &z) == -EIO);
+		M.present = true;
+	}
 
 	/* nothing until the magnet has swung through enough field */
 	CHECK(!w1_crown_calibrated(&c));

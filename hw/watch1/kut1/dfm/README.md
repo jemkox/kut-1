@@ -1,6 +1,6 @@
-# KUT-1 • board fabrication files (P125, P126, P127)
+# KUT-1 • board fabrication files (P129)
 
-> **Current board: P127, frozen 2026-12-18** (`P127/`: Gerbers `KUT1_P127_JLCPCB.zip`, BOM/CPL in `order/`, made by `p127_order.py`; U603 crown sensor fitted 2026-12-19). It is P126 with J603 on Hirose's land pattern and a 0.12 mm antenna feed. Everything about P125/P126 and the six-layer and routing checkpoints below is history. Open items: `docs/watch1/STATUS.md`.
+> **Current board: P129 (audit-remediated 2026-12-21)** (`P129/`: Gerbers `KUT1_P129_JLCPCB.zip`, BOM/CPL in `order/`, made by `p129_order.py` and `p129_gerbers.sh`). Supersedes P127/P128 (archived to Google Drive `KUT-1/archive-2026-12-21/`) with all critical electrical & layout fixes (`U105` pin-1/3 fix, `U607` on `BQ_SYS`, `R611` DNP + `R615 = 36.5k` Left Mono, `R801 = 390 Ω` `I_MAX = 447 mA`, `BQ_SYS` ≤ 85 µF + 2×47 µF `VBAT`, 10 µF 10 V 0603 `C109/C111/C501`, `J601` relocated >26 mm from `U606`, `ESP_ANT` on `B.Cu` over `In6` GND with 0 stubs, wide `0.20–0.35 mm` power buses, zero fine-pad via overhangs). Open items: `docs/watch1/STATUS.md`.
 
 
 **P125 plus a copper-free clamp rim. Bare-board quotation and engineering review only; do not power.**

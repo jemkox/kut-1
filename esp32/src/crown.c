@@ -125,9 +125,21 @@ void crown_poll(bool idle, bool to_face)
 		lite_crown(steps);
 	}
 }
+
+int crown_field(float *y_ut, float *z_ut)
+{
+	return w1_crown_field(&c, y_ut, z_ut);
+}
 #else
 int crown_init(void)
 {
+	return -ENODEV;
+}
+
+int crown_field(float *y_ut, float *z_ut)
+{
+	ARG_UNUSED(y_ut);
+	ARG_UNUSED(z_ut);
 	return -ENODEV;
 }
 

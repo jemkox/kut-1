@@ -3,13 +3,12 @@ from generate import *
 
 boardfile=out/'watch1.kicad_pcb'
 board=k.LoadBoard(str(boardfile))
-old=k.LoadBoard(str(hw/'watch1.kicad_pcb'))
-donor={f.GetReference():f for f in old.GetFootprints()}
+donor_angles={'C102':90,'C103':90,'C104':90,'C105':90,'C108':90,'C109':90,'C113':90,'C114':90,'C117':90,'C118':90,'C202':90,'C203':90,'C206':90,'C207':90,'C208':90,'C211':90,'C302':90,'C304':90,'C306':90,'C308':90,'C311':90,'C312':90,'C313':90,'C314':90,'C315':90,'C317':90,'C319':90,'C320':90,'C403':90,'C404':90,'C405':90,'C502':90,'C504':90,'C601':90,'C602':90,'C604':90,'C605':90,'C606':90,'C609':90,'D101':90,'J103':90,'J601':90,'J602':90,'L101':90,'L103':90,'L201':90,'R101':90,'R103':90,'R204':90,'R205':90,'R306':90,'R401':90,'R402':90,'R403':90,'R501':90,'R502':90,'R503':90,'R604':90,'R607':90,'R608':90,'R611':90,'R612':90,'R614':90,'U106':180,'U401':90,'U402':90,'U501':90,'U602':90,'Y201':90}
 fps={f.GetReference():f for f in board.GetFootprints()}
-target={r['ref']:(float(r['x']),float(r['y'])) for r in csv.DictReader(open(hw/'cnc/a10/layout.csv'))}
-target.update(U801=(-9.65,9.05),J801=(-8.35,14.55),J802=(-12.2,12.2),U603=(16.6,0.0),U606=(10.5,-12.0),AE201=(10.0,13.5),J603=(0.0,-15.85))
+target={r['ref']:(float(r['x']),float(r['y'])) for r in csv.DictReader(open(here/'layout.csv'))}
+target.update(U801=(-9.65,9.05),J801=(-8.35,14.55),J802=(-12.2,12.2),J601=(-10.8,14.2),U603=(16.6,0.0),U606=(10.5,-12.0),AE201=(10.0,13.5),J603=(0.0,-15.85))
 fixed=['U201','U301','U401','U402','J501','J603','U606','U801','U603']
-anchors={**place.ANCHOR,'D101':('U101','A2'),'C211':('L201','2'),'Y201':('U201','21'),'R615':('U608','4'),'R616':('U608','2')}
+anchors={**place.ANCHOR,'D101':('U101','A2'),'C211':('L201','2'),'Y201':('U201','21'),'R615':('U608','4'),'R616':('U608','2'),'C604':('U603','4'),'C601':('U601','21'),'C602':('U602','8'),'C603':('U602','5'),'C501':('J501','10'),'C116':('U103','10'),'C117':('U101','C2'),'C118':('J101','1')}
 for i,pad in enumerate(['B4','B3','C4','E3','E4','C1','E2','E1','C2','C3','C2','D2','D3','B3','B3'],1):
     anchors['C8%02d'%i]=('U801',pad)
 for i,pad in enumerate(['G1','F2','F2','D4'],1):anchors['R8%02d'%i]=('U801',pad)
@@ -25,9 +24,10 @@ def area(r):
 def priority(r):
     if r in fixed:return 0,fixed.index(r)
     if r.startswith("C3") and r in anchors:return 1,10+int(r[1:])
-    if r in ['J801','J101','J802','Y201','C208','C209','U103','U101','U105','U106','U107','U104']:return 1,['J801','J101','J802','Y201','C208','C209','U103','U101','U105','U106','U107','U104'].index(r)
-    if r[1]=='8':return 2,['C803','C806','C804','C807','C809','C812','C801','C814','C815','C802','C805','C808','C810','C811','C813','R801','R802','R803','R804'].index(r)
-    if r in ['U501','U601','U607','U608','U602','U102']:return 3,-area(r)
+    if r in ['J801','J101','J802','J601','Y201','C208','C209','U103','U101','U105','U106','U107','U104','U607','U608']:return 1,['J801','J101','J802','J601','Y201','C208','C209','U103','U101','U105','U106','U107','U104','U607','U608'].index(r)
+    if r in ['C105','C109','C111','C104','C106','C110','C112','C604','C606','C607','C608','C501']:return 2,['C105','C109','C111','C104','C106','C110','C112','C604','C606','C607','C608','C501'].index(r)
+    if r[1]=='8':return 2,20+['C803','C806','C804','C807','C809','C812','C801','C814','C815','C802','C805','C808','C810','C811','C813','R801','R802','R803','R804'].index(r)
+    if r in ['U501','U601','U602','U102']:return 3,-area(r)
     if r in anchors and r[0]=='L':return 3,-area(r)
     if r[0]=='C' and r[1]=='8' and area(r)>3:return 4,-area(r)
     if r.startswith(('J','U','Y','X','AE')):return 5,-area(r)
@@ -41,7 +41,7 @@ seen=set()
 for r in sorted(fps,key=lambda r:(*priority(r),r)):
     f=fps[r]
     side='B' if r.startswith(('AE','TP')) else 'F'
-    angle=donor[r].GetOrientationDegrees() if r in donor else 0
+    angle=donor_angles.get(r,0)
     if r=='J603':angle=180
     if r in ('U103','U601'):angle=180
     if r=='U801':angle=180
@@ -102,6 +102,8 @@ for layer,name,kind in [(k.In1_Cu,"In1.GND",k.LT_POWER),(k.In4_Cu,"In4.GND",k.LT
     board.SetLayerName(layer,name)
     board.SetLayerType(layer,kind)
 board.GetDesignSettings().SetBoardThickness(k.FromMM(.8))
+import placefix
+placefix.apply(board)   # L103, C107 back beside their chips
 k.SaveBoard(str(boardfile),board)
 stackup.PCB=str(boardfile)
 stackup.MASK='Black'

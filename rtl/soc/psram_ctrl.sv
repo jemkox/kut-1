@@ -87,7 +87,7 @@ module psram_ctrl #(
   endfunction
 
   typedef enum logic [3:0] {S_PU, S_TRST, S_MR4, S_MR8, S_CALW, S_CALR,
-                            S_IDLE, S_OP, S_GAP} st_t;
+                            S_IDLE, S_OP, S_GAP, S_FAIL} st_t;
   st_t s, s_after;
   logic [16:0] t;
 
@@ -268,17 +268,26 @@ module psram_ctrl #(
             if (k == K_RESET) begin t <= 17'(T_RST); s <= S_TRST; end
           end
         end
+        S_FAIL: begin
+          // Calibration failed on both phases: never expose uncalibrated RAM
+          if (stb && !(ack || err)) err <= 1'b1;
+        end
         S_GAP: if (t == '0) begin         // CE# high for 2 cycles (tCPH)
           if (from_wb || s_after == S_IDLE) s <= S_IDLE;
           else if (s_after == S_CALR && k == K_READ) begin
             // a calibration read has finished: score it
-            cal_ok[cal_i[0]] <= !cal_pass_bad && !rd_timeout;
+            logic p_ok;
+            p_ok = !cal_pass_bad && !rd_timeout;
+            cal_ok[cal_i[0]] <= p_ok;
             if (cal_i == 2'd1) begin
-              // both phases tried: keep CAP_PREF if it worked, else the other
-              // one if that worked (neither: CAP_PREF, the self-test will tell)
-              if (CAP_PREF) phase <= (!cal_pass_bad && !rd_timeout) || !cal_ok[0];
-              else          phase <= !cal_ok[0] && !cal_pass_bad && !rd_timeout;
-              s <= S_IDLE; ready <= 1'b1; s_after <= S_IDLE;
+              // both phases tried: only assert ready if at least one worked
+              if (CAP_PREF) phase <= p_ok || !cal_ok[0];
+              else          phase <= !cal_ok[0] && p_ok;
+              if (cal_ok[0] || p_ok) begin
+                s <= S_IDLE; ready <= 1'b1; s_after <= S_IDLE;
+              end else begin
+                s <= S_FAIL; ready <= 1'b0; s_after <= S_FAIL;
+              end
             end else begin
               cal_i <= 2'd1; s <= S_CALR;
             end
@@ -301,8 +310,12 @@ module psram_ctrl #(
             rd_w <= rd_w + 4'd1;
             if (from_wb) begin
               if (!done_rd && stb) begin
-                ack <= 1'b1; dat_r <= buf_n[31:0];
-                next_a <= a + {26'd0, rd_w, 2'b00} + 32'd4;
+                if (rd_bad || dqs_bad) begin
+                  err <= 1'b1; done_rd <= 1'b1; rd_on <= 1'b0;
+                end else begin
+                  ack <= 1'b1; dat_r <= buf_n[31:0];
+                  next_a <= a + {26'd0, rd_w, 2'b00} + 32'd4;
+                end
               end
             end else if (buf_n[31:0] != pat(rd_w[1:0]) || rd_bad || dqs_bad) begin
               cal_pass_bad <= 1'b1;

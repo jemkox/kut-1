@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the viewer's 3D assets from the real design files (run on the phone):
-  pcb.glb      KiCad export of board P127 (copper, mask, silk, pads, and every part whose stock 3D model is installed)
+  pcb.glb      KiCad export of board P129 (copper, mask, silk, pads, and every part whose stock 3D model is installed)
   bodies.glb   box bodies for the parts without a model, sized from courtyards.csv (width x length x height)
   strap.glb    from render/strap_export.py (run separately with Blender)
   case.glb     copy of cnc/a10/KUT1_A10.glb (the real A10 CAD assembly)
@@ -12,7 +12,7 @@ here = pathlib.Path(__file__).resolve().parent
 root = here.parents[2]
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 k3d = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/tools/kicad3d'))
-pcbf = root/'hw/watch1/kut1/dfm/P127/watch1.kicad_pcb'
+pcbf = root/'hw/watch1/kut1/dfm/P129/watch1.kicad_pcb'
 env = dict(os.environ, KICAD9_3DMODEL_DIR=str(k3d))
 if os.environ.get('SKIP_EXPORT'): shutil.copy(here/'assets/pcb.glb', out/'pcb.glb')
 else: subprocess.run(['kicad-cli', 'pcb', 'export', 'glb', '--subst-models', '--include-pads', '--include-zones', '--include-silkscreen', '--include-soldermask',

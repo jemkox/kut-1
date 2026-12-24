@@ -1,0 +1,3584 @@
+{
+  "sha": "e16eb187100149a315ad92c3c9968f1d5baa6c7d",
+  "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e16eb187100149a315ad92c3c9968f1d5baa6c7d",
+  "tree": [
+    {
+      "path": "Avatar_Orion.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9116aaf596cf3ce0ae433951a96155171fef633",
+      "size": 6148340,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f9116aaf596cf3ce0ae433951a96155171fef633"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3526e07eb071418cbc1649dcc92cd59d0f1dc9f",
+      "size": 1263,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e3526e07eb071418cbc1649dcc92cd59d0f1dc9f"
+    },
+    {
+      "path": "Seed-san",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "21d2c327fa21572de2b1ba04e6dc5b7cb43db0be",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/21d2c327fa21572de2b1ba04e6dc5b7cb43db0be"
+    },
+    {
+      "path": "Seed-san/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "808e1e87c18545dd37326a6e2ca2c664aef8dcbc",
+      "size": 194,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/808e1e87c18545dd37326a6e2ca2c664aef8dcbc"
+    },
+    {
+      "path": "Seed-san/screenshot",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "488147805220a05af29a124ab10b06dbdc66d6a2",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/488147805220a05af29a124ab10b06dbdc66d6a2"
+    },
+    {
+      "path": "Seed-san/screenshot/screenshot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "275bbc3337cf3997f533f8ae253cbaeb406dbb9e",
+      "size": 51693,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/275bbc3337cf3997f533f8ae253cbaeb406dbb9e"
+    },
+    {
+      "path": "Seed-san/vrm",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba0b4201ff39c46b22ec2c12657955d44547506e",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/ba0b4201ff39c46b22ec2c12657955d44547506e"
+    },
+    {
+      "path": "Seed-san/vrm/Seed-san.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99d7d9f0117cbd73bfcc41ddbdcd197959e5baee",
+      "size": 10745680,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/99d7d9f0117cbd73bfcc41ddbdcd197959e5baee"
+    },
+    {
+      "path": "cryptovoxels.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "985c917c1823c4235c4b617b64e7ead27236948d",
+      "size": 238284,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/985c917c1823c4235c4b617b64e7ead27236948d"
+    },
+    {
+      "path": "meebits",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c6a60bd2a4ec8948a48ab395c6db2a1623ccacef",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/c6a60bd2a4ec8948a48ab395c6db2a1623ccacef"
+    },
+    {
+      "path": "meebits/meebit_09842.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4fe9350e8f90ca9e189e271736100929018f11c",
+      "size": 725512,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a4fe9350e8f90ca9e189e271736100929018f11c"
+    },
+    {
+      "path": "vroid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "263e32fa28ee07262f5edb99c1d3219d5d34bef6",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/263e32fa28ee07262f5edb99c1d3219d5d34bef6"
+    },
+    {
+      "path": "vroid/beta",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "af6219fe3ffa81b10e1ced56214e62c3388a0d90",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/af6219fe3ffa81b10e1ced56214e62c3388a0d90"
+    },
+    {
+      "path": "vroid/beta/Darkness_Shibu.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ad516e5f7a3b1f72937eaa33f22b59e90bd0041",
+      "size": 20423112,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2ad516e5f7a3b1f72937eaa33f22b59e90bd0041"
+    },
+    {
+      "path": "vroid/beta/HairSample_Female.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e5235f9a7972fbcbceb74960479b208c27a8707",
+      "size": 17518216,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0e5235f9a7972fbcbceb74960479b208c27a8707"
+    },
+    {
+      "path": "vroid/beta/HairSample_Male.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46e8c583ce5df3b8ee167141b59ba3ad583a2687",
+      "size": 18481892,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/46e8c583ce5df3b8ee167141b59ba3ad583a2687"
+    },
+    {
+      "path": "vroid/beta/Sakurada_Fumiriya.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99839f8daf465bab05ac0ca7959373468bb9ce35",
+      "size": 19342280,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/99839f8daf465bab05ac0ca7959373468bb9ce35"
+    },
+    {
+      "path": "vroid/beta/Sendagaya_Shibu.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "233c9070f7bc3e13d2e162774dacccf72baaf566",
+      "size": 17049284,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/233c9070f7bc3e13d2e162774dacccf72baaf566"
+    },
+    {
+      "path": "vroid/beta/Sendagaya_Shino.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91f7c9e9ec990efb9de305e4c1d0e32a46498830",
+      "size": 15074328,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/91f7c9e9ec990efb9de305e4c1d0e32a46498830"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8db28ef0f42b8282645dd01e21c36e4785228147",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8db28ef0f42b8282645dd01e21c36e4785228147"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f62d1652c2e4b46335f75d5588702904e732ff17",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/f62d1652c2e4b46335f75d5588702904e732ff17"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "23d8f71f595a9dc88dca57a634ec9b29bf92e001",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/23d8f71f595a9dc88dca57a634ec9b29bf92e001"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/EyeHighlightGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71aa661215e9d455e1c68462527d64e24463a72c",
+      "size": 31633,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/71aa661215e9d455e1c68462527d64e24463a72c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/EyebrowGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c801c00dd80e37dfccc83dbd5ffb54208e264fa",
+      "size": 5884,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5c801c00dd80e37dfccc83dbd5ffb54208e264fa"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/EyelashGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f3f093e1eac215a68147c4ecc655b6c24033f20",
+      "size": 10504,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5f3f093e1eac215a68147c4ecc655b6c24033f20"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/EyelineGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb",
+      "size": 11883,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/FaceSkinGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1793c33f4889fdf3cddf936c5b5876326beea24f",
+      "size": 83146,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1793c33f4889fdf3cddf936c5b5876326beea24f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/IrisGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d11a88463cde3961ab2332301f5e03548d13c0e3",
+      "size": 31952,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d11a88463cde3961ab2332301f5e03548d13c0e3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/MouthGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8680d05926938f1ef1e2f1428c7a954166ec2ffd",
+      "size": 14830,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8680d05926938f1ef1e2f1428c7a954166ec2ffd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/1 - Face Editor Guide Layers/ScleraGuide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9459f9324861d6c55627a77ecbb540c25087a1a2",
+      "size": 37018,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9459f9324861d6c55627a77ecbb540c25087a1a2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/2 - Hair Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5fa06fccf89311fab15ea1b1731053ebb1c56f01",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/5fa06fccf89311fab15ea1b1731053ebb1c56f01"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/2 - Hair Editor Guide Layers/Default Hair Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/3 - Body Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f1899c058118245cf806ec6e9ed4e882ea5f7a09",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/f1899c058118245cf806ec6e9ed4e882ea5f7a09"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/3 - Body Editor Guide Layers/Body Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8386ba0ebf9a2ae517d38ca690e6366e559c5dbd",
+      "size": 338787,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8386ba0ebf9a2ae517d38ca690e6366e559c5dbd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/3 - Body Editor Guide Layers/NipPaint2Test.psd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12de1758c00f11944b58dde05a5256913aecd283",
+      "size": 3229283,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/12de1758c00f11944b58dde05a5256913aecd283"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d5221e97b44428c77208583ce86c62ad4628b539",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d5221e97b44428c77208583ce86c62ad4628b539"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Accessories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "210b162d59f5316de8a7a3ffb08c525210bd8bee",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/210b162d59f5316de8a7a3ffb08c525210bd8bee"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Accessories/Uniform Ribbon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab344785d97b25043dbebd01ec9445d8948465d",
+      "size": 6812,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/dab344785d97b25043dbebd01ec9445d8948465d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Accessories/Uniform Tie.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ba007b9b03b4f3b38893cc4ad182064c4264953",
+      "size": 5863,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5ba007b9b03b4f3b38893cc4ad182064c4264953"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ae4a35109324a4a29cdc42f695a9022b3de1967",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/2ae4a35109324a4a29cdc42f695a9022b3de1967"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Pants (Long Coat).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Pants (No Crease).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Pencil Skirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02d0b6225a10480d719321939825ba60494a7101",
+      "size": 32483,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/02d0b6225a10480d719321939825ba60494a7101"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Uniform Pants.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Uniform Skirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25e25494ff682f5a1af5a21de13d6fd90a2976fb",
+      "size": 23069,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/25e25494ff682f5a1af5a21de13d6fd90a2976fb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3565d616a1b2628e2692edb27e632238f66b0259",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/3565d616a1b2628e2692edb27e632238f66b0259"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Basketball Shoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794790f80d21e7206a99f69e5a853540b9966268",
+      "size": 24854,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/794790f80d21e7206a99f69e5a853540b9966268"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Highcut Shoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d2feb45383c6cfba17ccd83229f2b773789f06",
+      "size": 24465,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/60d2feb45383c6cfba17ccd83229f2b773789f06"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Loafers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed2ab3d354e86fee9e11da130e529b47e474311",
+      "size": 23349,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6ed2ab3d354e86fee9e11da130e529b47e474311"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Pumps.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82627a9f1994afb5fec481fc8bd1c223bc3d23a4",
+      "size": 22222,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/82627a9f1994afb5fec481fc8bd1c223bc3d23a4"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Shoes (Onepiece).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d09b26bb4a51000758ab4af849f64aa8a9fcb673",
+      "size": 25436,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d09b26bb4a51000758ab4af849f64aa8a9fcb673"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Sneaker.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d87b3a009b24a566ce87ee0aa369f2fc3990ba9a",
+      "size": 23651,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d87b3a009b24a566ce87ee0aa369f2fc3990ba9a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Uniform Shoes (Pants).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed2ab3d354e86fee9e11da130e529b47e474311",
+      "size": 23349,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6ed2ab3d354e86fee9e11da130e529b47e474311"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e119b0287e33ad9dbeef492767b54d5189a8a65",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/9e119b0287e33ad9dbeef492767b54d5189a8a65"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/HoodedSweatsuit.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19761fe428ea00e35506a028940104d20c4f3868",
+      "size": 312395,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19761fe428ea00e35506a028940104d20c4f3868"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Long Coat (Stand Away Collar).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a871e1eb62a3c85b99b0cd5e0f40bf914c55a7d8",
+      "size": 125787,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a871e1eb62a3c85b99b0cd5e0f40bf914c55a7d8"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/LongCoatHighNeck.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19ead14d3fd597228869f897ba27871feef70a4f",
+      "size": 120676,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19ead14d3fd597228869f897ba27871feef70a4f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/LongCoatShirtCollar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1e04a5c4caaf457f61c798754ff062a37488077",
+      "size": 127086,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b1e04a5c4caaf457f61c798754ff062a37488077"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/MiniT-Shirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "316d581a019c15fa8bf88198680ec632fc60cbe2",
+      "size": 61177,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/316d581a019c15fa8bf88198680ec632fc60cbe2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/OnepieceHalfSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0b9c67097e5b353d0198dd1bad4dcf707d065fa",
+      "size": 138890,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b0b9c67097e5b353d0198dd1bad4dcf707d065fa"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/OnepieceLongSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c1fe69026d25969c43a0af87a96fc5c3d595b8e",
+      "size": 150831,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5c1fe69026d25969c43a0af87a96fc5c3d595b8e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/OnepiecePencilSkirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7639276b0f78c8ea6b1a77f0902eb019c16faa16",
+      "size": 152976,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7639276b0f78c8ea6b1a77f0902eb019c16faa16"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/OnepieceShortSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb8e495cd8218d94f05aafd2194940322bf6a700",
+      "size": 132432,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/eb8e495cd8218d94f05aafd2194940322bf6a700"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/T-Shirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af37dc1ffdc5612855c35064fe2294f1ca0da085",
+      "size": 122421,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/af37dc1ffdc5612855c35064fe2294f1ca0da085"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/UniformVestLongSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad05e97f75ba6b4f0b3a3a6eaf53287927c9cada",
+      "size": 183946,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ad05e97f75ba6b4f0b3a3a6eaf53287927c9cada"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/UniformVestPants-LongSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad05e97f75ba6b4f0b3a3a6eaf53287927c9cada",
+      "size": 183946,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ad05e97f75ba6b4f0b3a3a6eaf53287927c9cada"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/UniformVestPants-ShortSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "319616ed6056e8c238bde230b7f53748751d2ff6",
+      "size": 228882,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/319616ed6056e8c238bde230b7f53748751d2ff6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/UniformVestShortSleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "319616ed6056e8c238bde230b7f53748751d2ff6",
+      "size": 228882,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/319616ed6056e8c238bde230b7f53748751d2ff6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cf2b143b72b79f1757968bafa3357b23793572e0",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/cf2b143b72b79f1757968bafa3357b23793572e0"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "be373186f78e6bbbbb5c7165f05ba596ab2f631c",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/be373186f78e6bbbbb5c7165f05ba596ab2f631c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Eye Highlights (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deb306f894ca5f74208a39feb82db885100fd77b",
+      "size": 18574,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/deb306f894ca5f74208a39feb82db885100fd77b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Eyebrows (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf2e1ce94d51c5c8e6ec81b0e1b157fdc64cebe2",
+      "size": 26687,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/cf2e1ce94d51c5c8e6ec81b0e1b157fdc64cebe2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Eyelashes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dc989410d0d6c72c6796293b74b2211057b879d",
+      "size": 71650,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5dc989410d0d6c72c6796293b74b2211057b879d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Eyeline (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c296a23bfcfcf4b8114f4ada7183f7a640b114c3",
+      "size": 52548,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c296a23bfcfcf4b8114f4ada7183f7a640b114c3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Face Skin (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bce31b069ce6adb6a407832027977f7fd36534c5",
+      "size": 683020,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/bce31b069ce6adb6a407832027977f7fd36534c5"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Irises (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c775dda54f639f160c8e72076e5d94ea5fa498",
+      "size": 178040,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/39c775dda54f639f160c8e72076e5d94ea5fa498"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Mouth (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9991309b685c3f4e7244e6b9ffa7a0ebb387f77",
+      "size": 120973,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d9991309b685c3f4e7244e6b9ffa7a0ebb387f77"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/1 - Face Editor Textures/Scleras (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2baac89494843c71cefba0590883071264dbe068",
+      "size": 237570,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2baac89494843c71cefba0590883071264dbe068"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/2 - Hair Editor  Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1c928bd5c9073af911cfb3af252ee04b0fe22fe4",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/1c928bd5c9073af911cfb3af252ee04b0fe22fe4"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/2 - Hair Editor  Textures/Hair (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b63bfd84662d722f68e2dd12d776a69c4f44791b",
+      "size": 11660349,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b63bfd84662d722f68e2dd12d776a69c4f44791b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b292c01e2d0aa7ed12fc739f71f1c87be3fec064",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b292c01e2d0aa7ed12fc739f71f1c87be3fec064"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures/Body  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83aa31e95c3614f0e412664d7f6dddc8d5133a19",
+      "size": 3206564,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/83aa31e95c3614f0e412664d7f6dddc8d5133a19"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures/Body (Long Coat) (Removed Upper Body, Long Socks).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47738a5d8a23c35916143179ce1f480bf22cbcc3",
+      "size": 2239040,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/47738a5d8a23c35916143179ce1f480bf22cbcc3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures/Body (Onepiece) (Lower Underwear, No Socks).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "685f5467ae601005eba0f6e631f40f59b41af66d",
+      "size": 3248558,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/685f5467ae601005eba0f6e631f40f59b41af66d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/3 - Body Editor Textures/Body (Uniform Skirt) (Long Socks, Full Underwear).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb1c09412b4360d59234338ea864c1d80db054c9",
+      "size": 2982493,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fb1c09412b4360d59234338ea864c1d80db054c9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9335ccf1c299db47dbab8c25e826e00194d3e03d",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/9335ccf1c299db47dbab8c25e826e00194d3e03d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "102e8a3cfe6529a7e473bc066a45049c8898936c",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/102e8a3cfe6529a7e473bc066a45049c8898936c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Hooded Sweatshirt (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1479455c553b61665d666a0e9ab94e39e33f7e5d",
+      "size": 2430555,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1479455c553b61665d666a0e9ab94e39e33f7e5d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Long Coat (High Neck) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90634df90842c7da00e15e2d3ed852ec90bf6641",
+      "size": 1558145,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/90634df90842c7da00e15e2d3ed852ec90bf6641"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Long Coat (Shirt Collar) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6d245c9bc085725a827d7e76ae78df70b686ca2",
+      "size": 1571513,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c6d245c9bc085725a827d7e76ae78df70b686ca2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Long Coat (Stand Away Collar) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3e66896002f2324e86b3fb72ac62dd58a591127",
+      "size": 1590085,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f3e66896002f2324e86b3fb72ac62dd58a591127"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Mini T-Shirt (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb3bac74c4ca51317a3e5235fdc74385fb5654a7",
+      "size": 664820,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/bb3bac74c4ca51317a3e5235fdc74385fb5654a7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Onepiece (Half Sleeve) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3be41c6b89ea57f57882325104b0576fcbcbe730",
+      "size": 2242988,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3be41c6b89ea57f57882325104b0576fcbcbe730"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Onepiece (Long Sleeve) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d000b0aa8dad836da164b8978e6f32c23070104",
+      "size": 2506726,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d000b0aa8dad836da164b8978e6f32c23070104"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Onepiece (Pencil Skirt) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d000b0aa8dad836da164b8978e6f32c23070104",
+      "size": 2506726,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d000b0aa8dad836da164b8978e6f32c23070104"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Onepiece (Short Sleeve) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce77ba443af02fb5201f4838ab654be59c97cadc",
+      "size": 1957863,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ce77ba443af02fb5201f4838ab654be59c97cadc"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/T-Shirt (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "542d409cd8407aa91ed65103ed3e76a68a48d3e8",
+      "size": 778019,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/542d409cd8407aa91ed65103ed3e76a68a48d3e8"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Uniform Vest (Long Sleeve) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf697f686b20348158dd76cd3c3b93b92447162",
+      "size": 2096414,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3bf697f686b20348158dd76cd3c3b93b92447162"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/1 - Tops/Uniform Vest (Short Sleeve) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81b864e7a95feab5d9b8d24168829983fd82f33d",
+      "size": 2503466,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/81b864e7a95feab5d9b8d24168829983fd82f33d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e7498d83a14069b7b9c5248e8695b72326ffd24",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/9e7498d83a14069b7b9c5248e8695b72326ffd24"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms/Pants (Long Coat) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb7a399ef23420f3810c0a51edfe732418373c1",
+      "size": 837207,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/afb7a399ef23420f3810c0a51edfe732418373c1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms/Pants (No Crease) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb7a399ef23420f3810c0a51edfe732418373c1",
+      "size": 837207,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/afb7a399ef23420f3810c0a51edfe732418373c1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms/Pencil Skirt (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23736a5cf3fe4ef3cacd87cf4b6096212a56d9cd",
+      "size": 604938,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/23736a5cf3fe4ef3cacd87cf4b6096212a56d9cd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms/Uniform Pants (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299d5404af276a48b97f888fb9dda969edfe0f59",
+      "size": 735659,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/299d5404af276a48b97f888fb9dda969edfe0f59"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/2 - Bottoms/Uniform Skirt (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7bb1a3f317a5cc04d231041918339a892e0c6b6",
+      "size": 308782,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f7bb1a3f317a5cc04d231041918339a892e0c6b6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/3 - Accessories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5b8b1e88bdaa169394a66da36bc80ed48dfed2d7",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/5b8b1e88bdaa169394a66da36bc80ed48dfed2d7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/3 - Accessories/Uniform Ribbon (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621e6bc148c46c58167fd81eea93c9d88ea590ff",
+      "size": 65421,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/621e6bc148c46c58167fd81eea93c9d88ea590ff"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/3 - Accessories/Uniform Tie (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4be366710bbe17fe3c28a1e2d099360a519bfff",
+      "size": 46655,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c4be366710bbe17fe3c28a1e2d099360a519bfff"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "605502f5ff4ee24b6793a54ffd5aa73a6c428bd1",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/605502f5ff4ee24b6793a54ffd5aa73a6c428bd1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Basketball Shoes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61441c4940a5a4fc871234882ac8cb212d4ebd7",
+      "size": 194864,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e61441c4940a5a4fc871234882ac8cb212d4ebd7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Highcut Shoes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f6cf49f3c5f4c8cf5e7c63a8f81a8932c84597a",
+      "size": 187951,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0f6cf49f3c5f4c8cf5e7c63a8f81a8932c84597a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Loafers (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14167a6542e7dfca59968a1c8e9a63fcf3a2c05b",
+      "size": 147087,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/14167a6542e7dfca59968a1c8e9a63fcf3a2c05b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Pumps (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "420f8e5a3f6052c8090ae8bb81020a72b3107acc",
+      "size": 171340,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/420f8e5a3f6052c8090ae8bb81020a72b3107acc"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Shoes (Onepiece) (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31b2bac32b6103d3928d0bc6a063814e6fa9b62",
+      "size": 181853,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e31b2bac32b6103d3928d0bc6a063814e6fa9b62"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Sneaker (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74d434347b300e92780f6480399abf37c7005e3c",
+      "size": 179081,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/74d434347b300e92780f6480399abf37c7005e3c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Default Textures/4 - Clothing Editor Textures/4 - Shoes/Uniform Shoes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502d2f56202cbaef14500d301d5e9159f028e999",
+      "size": 114662,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/502d2f56202cbaef14500d301d5e9159f028e999"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Defaults)/Overview.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c7724d94569711949252849725e3b6feab8fbfe",
+      "size": 684,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4c7724d94569711949252849725e3b6feab8fbfe"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d07fe063af8261563d721aa5fb7de59376e837c5",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d07fe063af8261563d721aa5fb7de59376e837c5"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e2e8cca0b7819d2caeb2b73c6b78066d9ed23827",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e2e8cca0b7819d2caeb2b73c6b78066d9ed23827"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9225810f5fbcd0ec25a9e4c4569fd0c3bf6554e6",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/9225810f5fbcd0ec25a9e4c4569fd0c3bf6554e6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Eye Highlights (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Eyelashes Texture ((Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d736acbe6af57a84beebe8ee5e86a5fd6bd2559",
+      "size": 4654,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d736acbe6af57a84beebe8ee5e86a5fd6bd2559"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Face Skin (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "662b99fa2f8559e371d04808f5ffc166bcf4173a",
+      "size": 18397,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/662b99fa2f8559e371d04808f5ffc166bcf4173a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Irises (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Mouth Texture (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "887f1da8eb5e953d52592aa873c001327ac98a8e",
+      "size": 74828,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/887f1da8eb5e953d52592aa873c001327ac98a8e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/1 - Face Editor/Scleras Texture (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "74a6d3c6e9726468cf32e94bb4ede0474a1b8097",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/74a6d3c6e9726468cf32e94bb4ede0474a1b8097"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/2 - Hair Editor/Hair Ribbon (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bc4f24d25cd1231251e910455b4d0da881d25aa",
+      "size": 74656,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9bc4f24d25cd1231251e910455b4d0da881d25aa"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/3 - Body Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "418879d8538b07e0a94f2a2b97359ae0e77bdfd4",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/418879d8538b07e0a94f2a2b97359ae0e77bdfd4"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/3 - Body Editor/Body Texture (Long Socks) (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c0b52ead18ea05b172b48c2b82b3c211d71167e",
+      "size": 2895973,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8c0b52ead18ea05b172b48c2b82b3c211d71167e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/4 - Clothing Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6eef755e66494a51e300d31bc0ed170d58798e1a",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/6eef755e66494a51e300d31bc0ed170d58798e1a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/4 - Clothing Editor/Edited Onepiece (Long Sleeve) (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "278d20176086237e4ec3a3ee98f59720eed8d82e",
+      "size": 5456737,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/278d20176086237e4ec3a3ee98f59720eed8d82e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Darkness_Shibu/4 - Clothing Editor/Edited Shoes (Onepiece) (Darkness_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cb8c77339947426e2e7f804e1a3792e22cd8534",
+      "size": 221981,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1cb8c77339947426e2e7f804e1a3792e22cd8534"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Overview VROID STUDIO Female (Presets).txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e92a2ceef460d3238538e6e8d40fbf887d11674c",
+      "size": 456,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e92a2ceef460d3238538e6e8d40fbf887d11674c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d559a79205a2f8fa0c3cf328522403c77640991d",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d559a79205a2f8fa0c3cf328522403c77640991d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "666133dcfa87a07db10c56b4d48a5f8fb9342eb7",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/666133dcfa87a07db10c56b4d48a5f8fb9342eb7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/1 - Face Editor/Face Skin (Sendagaya_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bce31b069ce6adb6a407832027977f7fd36534c5",
+      "size": 683020,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/bce31b069ce6adb6a407832027977f7fd36534c5"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c28853cafcf7b2f9935e51f2ace3dd5c03e7da53",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/c28853cafcf7b2f9935e51f2ace3dd5c03e7da53"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/Hair Ribbon Texture  (Sendagaya_Shibu).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04b4dc7f69873cbef5787dd148e0b65abaec613f",
+      "size": 217835,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/04b4dc7f69873cbef5787dd148e0b65abaec613f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "465ccb5cf248ffb476f5f54070a7b1cd770af31d",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/465ccb5cf248ffb476f5f54070a7b1cd770af31d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b903c8e499c9fdb810c487fc63a27f1e140060cb",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b903c8e499c9fdb810c487fc63a27f1e140060cb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5cbd1e04b1aebe0393258a07bf5cbb2483224313",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/5cbd1e04b1aebe0393258a07bf5cbb2483224313"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004/materials/rendered_textures/2529266a-5d7c-4d24-b35e-b581932af88c.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee07d44e91eaf292efb36c91e502a04ca455dcd",
+      "size": 184189,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/aee07d44e91eaf292efb36c91e502a04ca455dcd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004/materials/rendered_textures/64692772-f454-4f4f-b7fd-e0bd7f563ae0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04b4dc7f69873cbef5787dd148e0b65abaec613f",
+      "size": 217835,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/04b4dc7f69873cbef5787dd148e0b65abaec613f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shibu/2 - Hair Editor/preset7004/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5ec2411a3d454f8a2cb42f103e546d3918a1be3",
+      "size": 423103,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a5ec2411a3d454f8a2cb42f103e546d3918a1be3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5fcc6b91c68c22187a9ded2300651e2b2e8ca572",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/5fcc6b91c68c22187a9ded2300651e2b2e8ca572"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8eb41511a0a2bb23640022192ac50471da8dc83a",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8eb41511a0a2bb23640022192ac50471da8dc83a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/1 - Face Editor/Eye Highlights (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/1 - Face Editor/Irises (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/1 - Face Editor/Mouth Texture (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b6b13fdb86187c7df5b306d578298b1b6253dfa",
+      "size": 55137,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1b6b13fdb86187c7df5b306d578298b1b6253dfa"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/1 - Face Editor/Scleras (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ddebe9cc607458b6275949ec6b8c9576444ef6",
+      "size": 9239,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e5ddebe9cc607458b6275949ec6b8c9576444ef6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "60200bab2520caae203b41ebde3c6d7035d8cbfc",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/60200bab2520caae203b41ebde3c6d7035d8cbfc"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/Hair Ribbon Texture (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "434ce17edec770575546d8ca3fc89cb054407d9c",
+      "size": 185597,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/434ce17edec770575546d8ca3fc89cb054407d9c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/README!.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5291510c8daafb1dfa501fc4cc9711ef794edc43",
+      "size": 635,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5291510c8daafb1dfa501fc4cc9711ef794edc43"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2c1b73b985bc2482cddc8b2ce98f48753be51a4e",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/2c1b73b985bc2482cddc8b2ce98f48753be51a4e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e47c4153eb618eeb784f41b37c278e0a449acdf3",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e47c4153eb618eeb784f41b37c278e0a449acdf3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d2eca590a5697cea0feac892dc715de3dd63530b",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d2eca590a5697cea0feac892dc715de3dd63530b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003/materials/rendered_textures/2f1c1eb8-da3d-4820-ab4b-91abf225ae73.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee07d44e91eaf292efb36c91e502a04ca455dcd",
+      "size": 184189,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/aee07d44e91eaf292efb36c91e502a04ca455dcd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003/materials/rendered_textures/8bf80575-3940-420f-b294-afc7e1899d0e.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "434ce17edec770575546d8ca3fc89cb054407d9c",
+      "size": 185597,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/434ce17edec770575546d8ca3fc89cb054407d9c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/2 - Hair Editor/preset7003/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62415fa11c95aaa54b0f8331fe41db5f32f8775d",
+      "size": 451532,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/62415fa11c95aaa54b0f8331fe41db5f32f8775d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/4 - Clothing Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b17aeb4b1f0aaea0660ca290f8b5ebf921dd48e2",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b17aeb4b1f0aaea0660ca290f8b5ebf921dd48e2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Sendagaya_Shino/4 - Clothing Editor/Edited Ribbon (Sendagaya_Shino).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9263e203882badb0075e87023a62e5a6382baf22",
+      "size": 53733,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9263e203882badb0075e87023a62e5a6382baf22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "09b81665823d4c1300aab424da7b4b5b89954bdc",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/09b81665823d4c1300aab424da7b4b5b89954bdc"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b3173e30df97a3a3158f0f55928b127c84544ffb",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b3173e30df97a3a3158f0f55928b127c84544ffb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Eye Highlights (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2e963ffeb6d227832ec78cc337d5f8dbd9d3f21",
+      "size": 26266,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b2e963ffeb6d227832ec78cc337d5f8dbd9d3f21"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Eyebrow Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef82fa0b0c2cd704381e286379ccf27c63c1af78",
+      "size": 46995,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ef82fa0b0c2cd704381e286379ccf27c63c1af78"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Eyelash Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fd2d0d2fa22eba819a036ef2b40c4692f6df771",
+      "size": 67274,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9fd2d0d2fa22eba819a036ef2b40c4692f6df771"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Eyeline Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a8de7e16513f5752bbbfd75fd142bedf4e279ef",
+      "size": 80320,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5a8de7e16513f5752bbbfd75fd142bedf4e279ef"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Face Skin (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d51747db118854969c6376e056b3a8ddb5ecf25",
+      "size": 374771,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d51747db118854969c6376e056b3a8ddb5ecf25"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Irises (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "319f83905048fdf807db38eddbc57f79f8b25c9c",
+      "size": 142180,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/319f83905048fdf807db38eddbc57f79f8b25c9c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/1 - Face Editor/Scleras Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c52e767121e043fa43ba84fdcdf7c18479bb27e",
+      "size": 122520,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1c52e767121e043fa43ba84fdcdf7c18479bb27e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8487d8323a226481706716bd0f49ec0fde78e3ae",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8487d8323a226481706716bd0f49ec0fde78e3ae"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/Hair Ribbon Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee07d44e91eaf292efb36c91e502a04ca455dcd",
+      "size": 184189,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/aee07d44e91eaf292efb36c91e502a04ca455dcd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/Main Hair Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7824c7b5b97d485ea0e54da73966794209587d59",
+      "size": 132167,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7824c7b5b97d485ea0e54da73966794209587d59"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/README!.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f637fca7ba9593fd12e77dbddef9c0d85c87b10d",
+      "size": 822,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f637fca7ba9593fd12e77dbddef9c0d85c87b10d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/Secondary Hair Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fe74e6800ba7db792ff67597fe5cbbd94a59900",
+      "size": 114819,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4fe74e6800ba7db792ff67597fe5cbbd94a59900"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/Tertiary (Unused) Hair Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "709043bfeae97e1280929547772a023ef086c9be",
+      "size": 171893,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/709043bfeae97e1280929547772a023ef086c9be"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0bf0452872b8c3aa91a0538afe0ba685df79a4da",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/0bf0452872b8c3aa91a0538afe0ba685df79a4da"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ff3dade9acdcbbaf73d0ffe96ad3f9798ccff43d",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/ff3dade9acdcbbaf73d0ffe96ad3f9798ccff43d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "552d84e17f2247ceca8eb9db3060505abee2f169",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/552d84e17f2247ceca8eb9db3060505abee2f169"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/materials/rendered_textures/2515c648-ea08-4177-a441-9485e9a1c6c4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe685b3c30d2c9e3288a3c5f243c89999e9d9f6",
+      "size": 11891,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1fe685b3c30d2c9e3288a3c5f243c89999e9d9f6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/materials/rendered_textures/2529266a-5d7c-4d24-b35e-b581932af88c.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7824c7b5b97d485ea0e54da73966794209587d59",
+      "size": 132167,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7824c7b5b97d485ea0e54da73966794209587d59"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/materials/rendered_textures/64692772-f454-4f4f-b7fd-e0bd7f563ae0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fe74e6800ba7db792ff67597fe5cbbd94a59900",
+      "size": 114819,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4fe74e6800ba7db792ff67597fe5cbbd94a59900"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/2 - Hair Editor/preset7002/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da552c3b70ccdd8c9635b41f50408b6da877b37b",
+      "size": 520734,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/da552c3b70ccdd8c9635b41f50408b6da877b37b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/3 - Body Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "324a355ce215c0c093f75bccb3b178ecd1be8aa9",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/324a355ce215c0c093f75bccb3b178ecd1be8aa9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/3 - Body Editor/Body Shading (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c5f5e13c8106d5fc4bd4acb1ebc7ad423d0dc49",
+      "size": 2055745,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4c5f5e13c8106d5fc4bd4acb1ebc7ad423d0dc49"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/3 - Body Editor/Body Texture (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68ada1be6113d05ecc44bc84fec2be622f4cf770",
+      "size": 3183678,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/68ada1be6113d05ecc44bc84fec2be622f4cf770"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/3 - Body Editor/High Socks (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d28226971c36f8616f833c4234d59eedb20a8b2e",
+      "size": 520096,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d28226971c36f8616f833c4234d59eedb20a8b2e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/4 - Clothing Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b8915c09f13c8e4cf96a078e4a1709e00b818225",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b8915c09f13c8e4cf96a078e4a1709e00b818225"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/4 - Clothing Editor/Edited Onepiece (Long Sleeve) (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "471acc871ef1b97ff83ebc27f9e8649692d88cdf",
+      "size": 2436749,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/471acc871ef1b97ff83ebc27f9e8649692d88cdf"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Victoria Rubin/4 - Clothing Editor/Edited Shoes (Onepiece) (Victoria Rubin).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a64ad6ad3b7e33c299cd7162f0e56e54cb57fbbc",
+      "size": 127310,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a64ad6ad3b7e33c299cd7162f0e56e54cb57fbbc"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "af1c9f1dd1cc97915619b9ab50675259601cc6bb",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/af1c9f1dd1cc97915619b9ab50675259601cc6bb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d07ca98cd540dffeac8d741873ac60df30654295",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d07ca98cd540dffeac8d741873ac60df30654295"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Eye Highlights (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0bee260a1546b89043fe0ab269d408afb8d16eb",
+      "size": 30402,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d0bee260a1546b89043fe0ab269d408afb8d16eb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Eyebrows (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97b0e86a49eff1c5d148fdb30e4d49b8f66268ee",
+      "size": 22300,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/97b0e86a49eff1c5d148fdb30e4d49b8f66268ee"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Eyelashes (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da7a6aab7776612619b31d8b156b39b8fec072ef",
+      "size": 33481,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/da7a6aab7776612619b31d8b156b39b8fec072ef"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Eyeline (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1fcf88617942be98faf5a7fa6e00d695f8de5eb",
+      "size": 41665,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d1fcf88617942be98faf5a7fa6e00d695f8de5eb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Face Skin (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a17e98461825d4c8558c3f2713dbff9c6d067b6",
+      "size": 407802,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3a17e98461825d4c8558c3f2713dbff9c6d067b6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Irises (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dbc38a14db85fb7ce04fb2c024ff61d4c2ea6b2",
+      "size": 93189,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1dbc38a14db85fb7ce04fb2c024ff61d4c2ea6b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/1 - Face Editor/Scleras (Vita Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dd810a183d29123654716196265c9c2524e2bb9",
+      "size": 155888,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9dd810a183d29123654716196265c9c2524e2bb9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8b6c41bc7b408409afe1c21e25f860cb1b4ca819",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8b6c41bc7b408409afe1c21e25f860cb1b4ca819"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/Hair Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "face9a7f0621a2f14de96e326fa16cf1265af963",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/face9a7f0621a2f14de96e326fa16cf1265af963"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/Hair Textures/Ears Hair Texture (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04b4dc7f69873cbef5787dd148e0b65abaec613f",
+      "size": 217835,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/04b4dc7f69873cbef5787dd148e0b65abaec613f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/Hair Textures/Main Hair Texture (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/Hair Textures/Secondary Hair Texture (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee07d44e91eaf292efb36c91e502a04ca455dcd",
+      "size": 184189,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/aee07d44e91eaf292efb36c91e502a04ca455dcd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/README!.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e371227eaa6618591354313e9272e98397c6856",
+      "size": 787,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5e371227eaa6618591354313e9272e98397c6856"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "23848ea1cf763003008392d707881788f6af5e02",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/23848ea1cf763003008392d707881788f6af5e02"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9f7adafb31daa52bee157b2dfa7a417ca6cf5e28",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/9f7adafb31daa52bee157b2dfa7a417ca6cf5e28"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae29688d310c1ef25679d8dca918b18840bb3cba",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/ae29688d310c1ef25679d8dca918b18840bb3cba"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/materials/rendered_textures/2529266a-5d7c-4d24-b35e-b581932af88c.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9de6ba8dcd96b695a5b4925870999e792735815c",
+      "size": 127218,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9de6ba8dcd96b695a5b4925870999e792735815c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/materials/rendered_textures/368ee9eb-9fb9-41a4-a4b4-e35176f630ff.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9de6ba8dcd96b695a5b4925870999e792735815c",
+      "size": 127218,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9de6ba8dcd96b695a5b4925870999e792735815c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/materials/rendered_textures/64692772-f454-4f4f-b7fd-e0bd7f563ae0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5b105fcff3b1d8925e8772a792337ba812b4a5b",
+      "size": 138291,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a5b105fcff3b1d8925e8772a792337ba812b4a5b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/2 - Hair Editor/preset7001/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f30b4b8c0ab43356e5262e9d477a3c961ba6ab0",
+      "size": 575753,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1f30b4b8c0ab43356e5262e9d477a3c961ba6ab0"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/3 - Body Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c8553ebfb28e0031268ccf4a9ed52406a06d97df",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/c8553ebfb28e0031268ccf4a9ed52406a06d97df"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/3 - Body Editor/Body Texture (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68ada1be6113d05ecc44bc84fec2be622f4cf770",
+      "size": 3183678,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/68ada1be6113d05ecc44bc84fec2be622f4cf770"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/3 - Body Editor/Body Texture Shading (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0349a58012648693ccb9131dc8b3ff13986cfbbd",
+      "size": 1739413,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0349a58012648693ccb9131dc8b3ff13986cfbbd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/3 - Body Editor/Boots and Underlayer Clothing (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9a5182fc34bea00cb89b43aeb46db42a41d7ff",
+      "size": 1423579,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8b9a5182fc34bea00cb89b43aeb46db42a41d7ff"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/4 - Clothing Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "777c7da1cb92ab04f028f5c744d22a6078b530c2",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/777c7da1cb92ab04f028f5c744d22a6078b530c2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/4 - Clothing Editor/Edited Onepiece (Long Sleeve) (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76b9d3deb3d36b1125d9e5bd08dba747c531c6f2",
+      "size": 1167396,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/76b9d3deb3d36b1125d9e5bd08dba747c531c6f2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vita/4 - Clothing Editor/Edited Shoes (Onepiece) (Vita).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5df3226fad716096d72deb28f06845822c96afba",
+      "size": 154104,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5df3226fad716096d72deb28f06845822c96afba"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e93bd127ca93de6346c81bd0e6fc6c829ca78d2",
+      "size": 7952432,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5e93bd127ca93de6346c81bd0e6fc6c829ca78d2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d0de5a48433a5c6f78d5e26e739c2d1ca0fe8559",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d0de5a48433a5c6f78d5e26e739c2d1ca0fe8559"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed801f8125f005e4e01c24156b3305e3985497a4",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/ed801f8125f005e4e01c24156b3305e3985497a4"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Eye Highlights (Vivi Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae9e9bcf902c413683ec5bcddcc37e31bc300d06",
+      "size": 29812,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ae9e9bcf902c413683ec5bcddcc37e31bc300d06"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Eyebrows (vivi TExture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea05510326dd77839fc2e09cc2c3b689c51a19ae",
+      "size": 32726,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ea05510326dd77839fc2e09cc2c3b689c51a19ae"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Eyelashes (Vivi Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "debe27b1bfc3e89b0eaaf98d6687bbab3eb5e0e3",
+      "size": 19924,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/debe27b1bfc3e89b0eaaf98d6687bbab3eb5e0e3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Eyeliner (Vivi Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37bb601a3c8c450e31bc8c5e5a0c7f2b25ee9330",
+      "size": 63857,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/37bb601a3c8c450e31bc8c5e5a0c7f2b25ee9330"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Face Skin (Vivi Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d79f5a625129a4e68001e0d17f45496b3d858142",
+      "size": 562185,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d79f5a625129a4e68001e0d17f45496b3d858142"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/1 - Face Editor/Irises (Vivi Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a9570bb31a2bdd588b374421f15b1da09db11e3",
+      "size": 128660,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7a9570bb31a2bdd588b374421f15b1da09db11e3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2a76cc7ae9103a6dc86dbadafb8a6654a66df60c",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/2a76cc7ae9103a6dc86dbadafb8a6654a66df60c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/README!.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5291510c8daafb1dfa501fc4cc9711ef794edc43",
+      "size": 635,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5291510c8daafb1dfa501fc4cc9711ef794edc43"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d5b9e00b9f8cc97fe54f040867ff8b3f46619abd",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/d5b9e00b9f8cc97fe54f040867ff8b3f46619abd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "712b386f7c903663da7580b501267f7ed0b38c27",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/712b386f7c903663da7580b501267f7ed0b38c27"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c10caab84a8cfebb2b516f06b034d58a763774a3",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/c10caab84a8cfebb2b516f06b034d58a763774a3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/materials/rendered_textures/2529266a-5d7c-4d24-b35e-b581932af88c.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed753342dc06aeb526dcff4e3473a7ba096e409",
+      "size": 229509,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6ed753342dc06aeb526dcff4e3473a7ba096e409"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/materials/rendered_textures/368ee9eb-9fb9-41a4-a4b4-e35176f630ff.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2bb3c40d85a92799e5e531aeaa983caba2b161d",
+      "size": 219176,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b2bb3c40d85a92799e5e531aeaa983caba2b161d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/materials/rendered_textures/64692772-f454-4f4f-b7fd-e0bd7f563ae0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ba447cbd136e84eea95900155f701502d24525",
+      "size": 202069,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f5ba447cbd136e84eea95900155f701502d24525"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/2 - Hair Editor/preset6999/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f63979eeaef0a7ba6f3f393cd4b4d982c8830405",
+      "size": 711585,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f63979eeaef0a7ba6f3f393cd4b4d982c8830405"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/3 - Body Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e4cc909fa0f30d2b79091d959d892485e847cea1",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e4cc909fa0f30d2b79091d959d892485e847cea1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/3 - Body Editor/Base Skin.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83aa31e95c3614f0e412664d7f6dddc8d5133a19",
+      "size": 3206564,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/83aa31e95c3614f0e412664d7f6dddc8d5133a19"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/3 - Body Editor/Vivi (Boots Layer for Leg).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8827cf471c1560b171ca1ba4034ada0b01db4482",
+      "size": 435575,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8827cf471c1560b171ca1ba4034ada0b01db4482"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/4 - Clothing Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fb2eda318f253e7401d098fb7c76a98f59f207d6",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/fb2eda318f253e7401d098fb7c76a98f59f207d6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/4 - Clothing Editor/Vivi Dress (Onepiece Long Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "385ebd8e08074079396433e0539330f224245195",
+      "size": 2658938,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/385ebd8e08074079396433e0539330f224245195"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Female (Presets)/Vivi/4 - Clothing Editor/Vivi Shoes (Shoes (Onepiece)).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07f497e41666d33f95c09b182ed0d49bdf428e2f",
+      "size": 164369,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/07f497e41666d33f95c09b182ed0d49bdf428e2f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97b2df676303db1e170f3d191b3c9d16b62c9af9",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/97b2df676303db1e170f3d191b3c9d16b62c9af9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c028571d783a56b15c906d90c29fc6808e5ce124",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/c028571d783a56b15c906d90c29fc6808e5ce124"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8a0a78456804cfd389fffd59896e296e98db15a3",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8a0a78456804cfd389fffd59896e296e98db15a3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Eye Highlights   (Default  Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45df89176a63530690c6f3fe4659b4ad8b20ad7a",
+      "size": 31707,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/45df89176a63530690c6f3fe4659b4ad8b20ad7a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Eyebrows Guide (Default).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c801c00dd80e37dfccc83dbd5ffb54208e264fa",
+      "size": 5884,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5c801c00dd80e37dfccc83dbd5ffb54208e264fa"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Eyelashes  (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f3f093e1eac215a68147c4ecc655b6c24033f20",
+      "size": 10504,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5f3f093e1eac215a68147c4ecc655b6c24033f20"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Eyeline  (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb",
+      "size": 11883,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Face Skin   (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc6136f8c53e0c7b4ac8fb0077e491a78d375898",
+      "size": 90388,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc6136f8c53e0c7b4ac8fb0077e491a78d375898"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Irises (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45df89176a63530690c6f3fe4659b4ad8b20ad7a",
+      "size": 31707,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/45df89176a63530690c6f3fe4659b4ad8b20ad7a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Mouth Guide (Default).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8680d05926938f1ef1e2f1428c7a954166ec2ffd",
+      "size": 14830,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/8680d05926938f1ef1e2f1428c7a954166ec2ffd"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/1- Face Editor Guide Layers/Scleras  (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9459f9324861d6c55627a77ecbb540c25087a1a2",
+      "size": 37018,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9459f9324861d6c55627a77ecbb540c25087a1a2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/3 - Body Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "349511b9420a927340795cac90a467dccc75fd12",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/349511b9420a927340795cac90a467dccc75fd12"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/3 - Body Editor Guide Layers/Body  (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1b02be5ee3adfea7037874b12bbf4894fb5446c",
+      "size": 324642,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a1b02be5ee3adfea7037874b12bbf4894fb5446c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "12e38168539df1261f4e2bc2b276d75cff1d1ac2",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/12e38168539df1261f4e2bc2b276d75cff1d1ac2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Accessories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "51a1b5144c06271dcd0688da6464c422ca3cc2b4",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/51a1b5144c06271dcd0688da6464c422ca3cc2b4"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Accessories/Uniform Tie Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ba007b9b03b4f3b38893cc4ad182064c4264953",
+      "size": 5863,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5ba007b9b03b4f3b38893cc4ad182064c4264953"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46477c47ae6a092f3b3d1c6d3e6fbca590f28970",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/46477c47ae6a092f3b3d1c6d3e6fbca590f28970"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Pants (Long Coat) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Pants (No Crease) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Bottoms/Uniform Pants Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2f0190b6323a6262c77b1c7a8e6391289275bb60",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/2f0190b6323a6262c77b1c7a8e6391289275bb60"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Basketball Shoes Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794790f80d21e7206a99f69e5a853540b9966268",
+      "size": 24854,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/794790f80d21e7206a99f69e5a853540b9966268"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Highcut Shoes (Default Guide).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d2feb45383c6cfba17ccd83229f2b773789f06",
+      "size": 24465,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/60d2feb45383c6cfba17ccd83229f2b773789f06"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Loafers Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed2ab3d354e86fee9e11da130e529b47e474311",
+      "size": 23349,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6ed2ab3d354e86fee9e11da130e529b47e474311"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Shoes (Onepiece) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d09b26bb4a51000758ab4af849f64aa8a9fcb673",
+      "size": 25436,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d09b26bb4a51000758ab4af849f64aa8a9fcb673"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Shoes/Sneakers Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d87b3a009b24a566ce87ee0aa369f2fc3990ba9a",
+      "size": 23651,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d87b3a009b24a566ce87ee0aa369f2fc3990ba9a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "75e90dcef4927e9106e647fe3f07d34c15205abe",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/75e90dcef4927e9106e647fe3f07d34c15205abe"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Hooded Sweatwear Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19761fe428ea00e35506a028940104d20c4f3868",
+      "size": 312395,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19761fe428ea00e35506a028940104d20c4f3868"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Long Coat (High Neck) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19ead14d3fd597228869f897ba27871feef70a4f",
+      "size": 120676,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19ead14d3fd597228869f897ba27871feef70a4f"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Long Coat (Shirt Collar) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1e04a5c4caaf457f61c798754ff062a37488077",
+      "size": 127086,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b1e04a5c4caaf457f61c798754ff062a37488077"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Long Coat (Stand Away Collar) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a871e1eb62a3c85b99b0cd5e0f40bf914c55a7d8",
+      "size": 125787,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a871e1eb62a3c85b99b0cd5e0f40bf914c55a7d8"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Onepiece (Half Sleeve) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9af9b3cb41975885916fc0109e7cd1662019fee",
+      "size": 137914,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e9af9b3cb41975885916fc0109e7cd1662019fee"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Onepiece (Pencil Skirt) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb87641f88d174b56d3abe111456241e8d2840d7",
+      "size": 152655,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/eb87641f88d174b56d3abe111456241e8d2840d7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Onepiece (Short Sleeve) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "397ebf715af180c28eaeb8cb4b8076a719935af9",
+      "size": 131370,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/397ebf715af180c28eaeb8cb4b8076a719935af9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Onpiece (Long Sleeve) Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9446455094763c450cbeb7ce0092641b63e7e49",
+      "size": 151044,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c9446455094763c450cbeb7ce0092641b63e7e49"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/T-Shirt Default Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af37dc1ffdc5612855c35064fe2294f1ca0da085",
+      "size": 122421,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/af37dc1ffdc5612855c35064fe2294f1ca0da085"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Uniform Vest (Long Sleeve) Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1164e13093736f4d3752d42d973b8bbd16aef2ec",
+      "size": 177669,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1164e13093736f4d3752d42d973b8bbd16aef2ec"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Guides/4 - Clothing Editor Guide Layers/Tops/Uniform Vest (Short Sleeve) Guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "319616ed6056e8c238bde230b7f53748751d2ff6",
+      "size": 228882,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/319616ed6056e8c238bde230b7f53748751d2ff6"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e1e13c61402faaedb1f3e76660f979b19fc36671",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e1e13c61402faaedb1f3e76660f979b19fc36671"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "437705c9041740a25e71146d1b503d2e8c9b666d",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/437705c9041740a25e71146d1b503d2e8c9b666d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Eye Highlights  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1111c84368071fc661cd13d8095d2c40b4e28744",
+      "size": 28314,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1111c84368071fc661cd13d8095d2c40b4e28744"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Eyebrows (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf2e1ce94d51c5c8e6ec81b0e1b157fdc64cebe2",
+      "size": 26687,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/cf2e1ce94d51c5c8e6ec81b0e1b157fdc64cebe2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Eyelashes  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d68213f0ff667ffdce3c6768e32e58a4f134b68",
+      "size": 30557,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2d68213f0ff667ffdce3c6768e32e58a4f134b68"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Eyeline  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c296a23bfcfcf4b8114f4ada7183f7a640b114c3",
+      "size": 52548,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c296a23bfcfcf4b8114f4ada7183f7a640b114c3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Face Skin  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dcaed0b3af69dd308c9f01bcc63b37376539fe9",
+      "size": 608935,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6dcaed0b3af69dd308c9f01bcc63b37376539fe9"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Irises  (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3476866132e0373c1f4af0fb29912c8bf8132b92",
+      "size": 190084,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3476866132e0373c1f4af0fb29912c8bf8132b92"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Mouth (Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c966796671adf5fc51f2d2dc47c972e2f96a725e",
+      "size": 120266,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c966796671adf5fc51f2d2dc47c972e2f96a725e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/1 - Face Editor Textures/Scleras   (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9db90d1d2bcef93f027af046b605ad1316f1ef0",
+      "size": 163303,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e9db90d1d2bcef93f027af046b605ad1316f1ef0"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/2 - Hair Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e0a8c5b8b256c51ffcdb2cdfe86b521fe861d796",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e0a8c5b8b256c51ffcdb2cdfe86b521fe861d796"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/2 - Hair Editor Textures/Hair   (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "def4e088665f6cc1ba78326d91ca9febc4b483f5",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/def4e088665f6cc1ba78326d91ca9febc4b483f5"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures/45Shirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "951cb9132fd9b219e8105a70378a154e3da55f04",
+      "size": 16784613,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/951cb9132fd9b219e8105a70378a154e3da55f04"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures/Body (Base Model, Naked).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86ecc4dd7a233db541f293db0e505acf2dd988c7",
+      "size": 2968795,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/86ecc4dd7a233db541f293db0e505acf2dd988c7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures/Body (Long Coat, Removed Upper, Underwear).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7915aa03ea1609f770ac978c1150ded7547c416",
+      "size": 2134624,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c7915aa03ea1609f770ac978c1150ded7547c416"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures/Body (Onepiece, White Socks + Underwear).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfb825af5628a9b85603d8d0bef6e322053c2264",
+      "size": 2955464,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/cfb825af5628a9b85603d8d0bef6e322053c2264"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/3 - Body Editor Textures/Body (Socks, Underwear).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dd231b7b01dc44eacb6f11a40dc1f955f5284ed",
+      "size": 2713614,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7dd231b7b01dc44eacb6f11a40dc1f955f5284ed"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "75a948e41a25b0a488bdb4e0e4d0d910d6065ff2",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/75a948e41a25b0a488bdb4e0e4d0d910d6065ff2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Accessories",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8214648dd89c8b4d906e9c184cef182fe2696977",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/8214648dd89c8b4d906e9c184cef182fe2696977"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Accessories/Uniform Tie Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4be366710bbe17fe3c28a1e2d099360a519bfff",
+      "size": 46655,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c4be366710bbe17fe3c28a1e2d099360a519bfff"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Bottoms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e028a3fd0871a93b08c60268606dd3a5703b2831",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e028a3fd0871a93b08c60268606dd3a5703b2831"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Bottoms/Pants (Long Coat) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb7a399ef23420f3810c0a51edfe732418373c1",
+      "size": 837207,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/afb7a399ef23420f3810c0a51edfe732418373c1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Bottoms/Pants (No Crease) Default TExture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb7a399ef23420f3810c0a51edfe732418373c1",
+      "size": 837207,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/afb7a399ef23420f3810c0a51edfe732418373c1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Bottoms/Uniform Pants Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97e3893506f2bea8ab5a0419970efb33f42bc22a",
+      "size": 734146,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/97e3893506f2bea8ab5a0419970efb33f42bc22a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "73c38149eb9bef4066c2538a999f506c86aa0f76",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/73c38149eb9bef4066c2538a999f506c86aa0f76"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes/Basketball Shoes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61441c4940a5a4fc871234882ac8cb212d4ebd7",
+      "size": 194864,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e61441c4940a5a4fc871234882ac8cb212d4ebd7"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes/Highcut Shoes (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f6cf49f3c5f4c8cf5e7c63a8f81a8932c84597a",
+      "size": 187951,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0f6cf49f3c5f4c8cf5e7c63a8f81a8932c84597a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes/Loafers (Default Texture).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502d2f56202cbaef14500d301d5e9159f028e999",
+      "size": 114662,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/502d2f56202cbaef14500d301d5e9159f028e999"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes/Shoes (Onepiece) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31b2bac32b6103d3928d0bc6a063814e6fa9b62",
+      "size": 181853,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e31b2bac32b6103d3928d0bc6a063814e6fa9b62"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Shoes/Sneakers Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74d434347b300e92780f6480399abf37c7005e3c",
+      "size": 179081,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/74d434347b300e92780f6480399abf37c7005e3c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "411ed5d6531104e532396b4d4a923476c573e78e",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/411ed5d6531104e532396b4d4a923476c573e78e"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Hooded Sweatwear Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83c4e6344724ed6ed82f4f6024022c3df1deff96",
+      "size": 2430073,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/83c4e6344724ed6ed82f4f6024022c3df1deff96"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Long Coat (High Neck) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64a8b84cac1056b4cadd19eb25396abad84d291a",
+      "size": 1527436,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/64a8b84cac1056b4cadd19eb25396abad84d291a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Long Coat (Shirt Collar).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7d9b7f90f41b67fa62ca3359575d76c36f41304",
+      "size": 1541228,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f7d9b7f90f41b67fa62ca3359575d76c36f41304"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Long Coat (Stand Away Collar).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef12a6167761529100224af20e81b8a501929c1a",
+      "size": 1565938,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ef12a6167761529100224af20e81b8a501929c1a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Onepiece (Half Sleeve) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5eb05aba5ff09f6fd2f0642a3b7f13064d1af386",
+      "size": 2250719,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5eb05aba5ff09f6fd2f0642a3b7f13064d1af386"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Onepiece (Long Sleeve) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7d15bfc35c42eaf37786d74dd2a9127e8398e3d",
+      "size": 2514069,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d7d15bfc35c42eaf37786d74dd2a9127e8398e3d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Onepiece (Pencil Skirt) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb68b26314c3a66a5c1b2bd813143d5004e804c",
+      "size": 2514044,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fbb68b26314c3a66a5c1b2bd813143d5004e804c"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Onepiece (Short Sleeve) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4c54858d53069871ed9b5d36d7e845a013668ff",
+      "size": 1965490,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c4c54858d53069871ed9b5d36d7e845a013668ff"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/T-Shirt Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e88f3ed0ba333ed8b7da1a88f90b6838b2ba56d3",
+      "size": 714186,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e88f3ed0ba333ed8b7da1a88f90b6838b2ba56d3"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Uniform Vest (Long Sleeve) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9797eb787893dd56f45e05ba6c1886f6c322b6d1",
+      "size": 2011774,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9797eb787893dd56f45e05ba6c1886f6c322b6d1"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Default Textures/4 - Clothing Editor Textures/Tops/Uniform Vest (Short Sleeve) Default Texture.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cf911c913a653817a356982299520999087ab8b",
+      "size": 2601557,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0cf911c913a653817a356982299520999087ab8b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Defaults)/Overview.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4590f1480b56c6df8db7058c168ecccafbf305a",
+      "size": 731,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b4590f1480b56c6df8db7058c168ecccafbf305a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7db200dd164a79ceb2868815e083c472760cdb75",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/7db200dd164a79ceb2868815e083c472760cdb75"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Overview VROID STUDIO Male (Presets).txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9807bf4127e6eda1380b4ed0c3db8ff7f5625b8d",
+      "size": 454,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9807bf4127e6eda1380b4ed0c3db8ff7f5625b8d"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "33b2a5519d35d7452663be00bed25c1a59004e4b",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/33b2a5519d35d7452663be00bed25c1a59004e4b"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/1 - Face Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b99f03ca08a0a0dc6d9614e2b0ce083c4613d46",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/4b99f03ca08a0a0dc6d9614e2b0ce083c4613d46"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/1 - Face Editor/Eye Highlights (Sakurada_Fumiriya).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1111c84368071fc661cd13d8095d2c40b4e28744",
+      "size": 28314,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1111c84368071fc661cd13d8095d2c40b4e28744"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "204bd162d6a6c9b1738d8f874a0ae7a807986813",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/204bd162d6a6c9b1738d8f874a0ae7a807986813"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e49d94ff69315d73bb57fa5bf16f87a2058c1a8a",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/e49d94ff69315d73bb57fa5bf16f87a2058c1a8a"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005/materials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1afe8bd40bfe7f0eccbaa239ed5c85548a1bb8ed",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/1afe8bd40bfe7f0eccbaa239ed5c85548a1bb8ed"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005/materials/rendered_textures",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "28379c84dde0f3d0862f11457ac64491a5a36010",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/28379c84dde0f3d0862f11457ac64491a5a36010"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005/materials/rendered_textures/ab450c11-6568-439d-bdca-1d8b559fa757.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005/materials/rendered_textures/f6f22d37-7f70-4322-9c4d-dfc57f01c85a.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2",
+      "size": 142238,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc5e45edbe7d9f8ed9942cac6ba3ddee0f67c2b2"
+    },
+    {
+      "path": "vroid/beta/VROID STUDIO Male (Presets)/Sakurada_Fumiriya/2 - Hair Editor/preset7005/preset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "745323440b83a9b18ded365b5239a59a0e6b33ee",
+      "size": 559890,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/745323440b83a9b18ded365b5239a59a0e6b33ee"
+    },
+    {
+      "path": "vroid/beta/Victoria_Rubin.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c59603eee2028756ed41ed4930dca6d99330f1e",
+      "size": 15479480,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3c59603eee2028756ed41ed4930dca6d99330f1e"
+    },
+    {
+      "path": "vroid/beta/Vita.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d0e68333e7cee8f3df13b036aa55dc00a63282a",
+      "size": 14359044,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1d0e68333e7cee8f3df13b036aa55dc00a63282a"
+    },
+    {
+      "path": "vroid/beta/Vivi.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bed294ca40452e8703b530f93db4c5fc015e307d",
+      "size": 18089136,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/bed294ca40452e8703b530f93db4c5fc015e307d"
+    },
+    {
+      "path": "vroid/beta/clothes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a61be26387e0777a52a317a9f8cd60177e96e5a7",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/a61be26387e0777a52a317a9f8cd60177e96e5a7"
+    },
+    {
+      "path": "vroid/beta/clothes/etc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef8ca8ff6b24ad2f2e30009885e8ee9715041fbf",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/ef8ca8ff6b24ad2f2e30009885e8ee9715041fbf"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/hoodie.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1479455c553b61665d666a0e9ab94e39e33f7e5d",
+      "size": 2430555,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1479455c553b61665d666a0e9ab94e39e33f7e5d"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/longcoat-highneck.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90634df90842c7da00e15e2d3ed852ec90bf6641",
+      "size": 1558145,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/90634df90842c7da00e15e2d3ed852ec90bf6641"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/longcoat-shirtcollar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6d245c9bc085725a827d7e76ae78df70b686ca2",
+      "size": 1571513,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c6d245c9bc085725a827d7e76ae78df70b686ca2"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/longcoat-standawaycollar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3e66896002f2324e86b3fb72ac62dd58a591127",
+      "size": 1590085,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f3e66896002f2324e86b3fb72ac62dd58a591127"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/mini-tshirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb3bac74c4ca51317a3e5235fdc74385fb5654a7",
+      "size": 664820,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/bb3bac74c4ca51317a3e5235fdc74385fb5654a7"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/onepiece-halfsleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3be41c6b89ea57f57882325104b0576fcbcbe730",
+      "size": 2242988,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3be41c6b89ea57f57882325104b0576fcbcbe730"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/onepiece-pencilskirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d000b0aa8dad836da164b8978e6f32c23070104",
+      "size": 2506726,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d000b0aa8dad836da164b8978e6f32c23070104"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/onepiece-shortsleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce77ba443af02fb5201f4838ab654be59c97cadc",
+      "size": 1957863,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ce77ba443af02fb5201f4838ab654be59c97cadc"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/tshirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "542d409cd8407aa91ed65103ed3e76a68a48d3e8",
+      "size": 778019,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/542d409cd8407aa91ed65103ed3e76a68a48d3e8"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/vest-longsleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf697f686b20348158dd76cd3c3b93b92447162",
+      "size": 2096414,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3bf697f686b20348158dd76cd3c3b93b92447162"
+    },
+    {
+      "path": "vroid/beta/clothes/etc/vest-shortsleeve.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd4598d2025723005fd64136110205cfbb929723",
+      "size": 1521578,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/dd4598d2025723005fd64136110205cfbb929723"
+    },
+    {
+      "path": "vroid/beta/clothes/longcoat",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7e59fac297259a1f42c4568dd3ae1b3bc0fb4ad1",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/7e59fac297259a1f42c4568dd3ae1b3bc0fb4ad1"
+    },
+    {
+      "path": "vroid/beta/clothes/longcoat/VRoidStudio_xy05ItxeSc.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83418b0ff734948ad93c6510035288e51c2fa928",
+      "size": 565924,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/83418b0ff734948ad93c6510035288e51c2fa928"
+    },
+    {
+      "path": "vroid/beta/clothes/longcoat/loafers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14167a6542e7dfca59968a1c8e9a63fcf3a2c05b",
+      "size": 147087,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/14167a6542e7dfca59968a1c8e9a63fcf3a2c05b"
+    },
+    {
+      "path": "vroid/beta/clothes/longcoat/longcoat.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90634df90842c7da00e15e2d3ed852ec90bf6641",
+      "size": 1558145,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/90634df90842c7da00e15e2d3ed852ec90bf6641"
+    },
+    {
+      "path": "vroid/beta/clothes/longcoat/pants_longcoat.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb7a399ef23420f3810c0a51edfe732418373c1",
+      "size": 837207,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/afb7a399ef23420f3810c0a51edfe732418373c1"
+    },
+    {
+      "path": "vroid/beta/clothes/longsleeve_apose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b389f738cbabc0f6cbb435eccf6ad769048808b",
+      "size": 573220,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0b389f738cbabc0f6cbb435eccf6ad769048808b"
+    },
+    {
+      "path": "vroid/beta/clothes/longsleeve_tpose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a96167575a05213304f70999ed4b6d17a82c0c8b",
+      "size": 573232,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/a96167575a05213304f70999ed4b6d17a82c0c8b"
+    },
+    {
+      "path": "vroid/beta/clothes/mini-tshirt_apose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7df17d7aeb516eab92bf869946de11acef37fa05",
+      "size": 681964,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7df17d7aeb516eab92bf869946de11acef37fa05"
+    },
+    {
+      "path": "vroid/beta/clothes/mini-tshirt_tpose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "194533decfd4971cdce08ce935dd6262207055e0",
+      "size": 681984,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/194533decfd4971cdce08ce935dd6262207055e0"
+    },
+    {
+      "path": "vroid/beta/clothes/onepiece",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6231797090b349705eb7cf4ff779e311b346879e",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/6231797090b349705eb7cf4ff779e311b346879e"
+    },
+    {
+      "path": "vroid/beta/clothes/onepiece/VRoidStudio_uGjb7Kgppj.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4d7334fd46b43f3e7ed28ffb3273cad22ef75e9",
+      "size": 560400,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d4d7334fd46b43f3e7ed28ffb3273cad22ef75e9"
+    },
+    {
+      "path": "vroid/beta/clothes/onepiece/onepiece.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d000b0aa8dad836da164b8978e6f32c23070104",
+      "size": 2506726,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0d000b0aa8dad836da164b8978e6f32c23070104"
+    },
+    {
+      "path": "vroid/beta/clothes/onepiece/onepiece_shoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31b2bac32b6103d3928d0bc6a063814e6fa9b62",
+      "size": 181853,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e31b2bac32b6103d3928d0bc6a063814e6fa9b62"
+    },
+    {
+      "path": "vroid/beta/clothes/tshirt_apose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dd1edefb29b5eb0d7d88e4065740ea13d31b70e",
+      "size": 233704,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4dd1edefb29b5eb0d7d88e4065740ea13d31b70e"
+    },
+    {
+      "path": "vroid/beta/clothes/tshirt_tpose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7108c4bde3fc2d5b3f40f54e5259de65d8b9cf9",
+      "size": 233660,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d7108c4bde3fc2d5b3f40f54e5259de65d8b9cf9"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1cc1e0a376377925f7ac1323d9cff08a2b6ee85c",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/1cc1e0a376377925f7ac1323d9cff08a2b6ee85c"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants/VRoidStudio_qe3WnCRitX.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "666e3503741b0a147c458e5a3d85825ff6392113",
+      "size": 582767,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/666e3503741b0a147c458e5a3d85825ff6392113"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants/pants.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299d5404af276a48b97f888fb9dda969edfe0f59",
+      "size": 735659,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/299d5404af276a48b97f888fb9dda969edfe0f59"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants/shoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502d2f56202cbaef14500d301d5e9159f028e999",
+      "size": 114662,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/502d2f56202cbaef14500d301d5e9159f028e999"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants/tie.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4be366710bbe17fe3c28a1e2d099360a519bfff",
+      "size": 46655,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c4be366710bbe17fe3c28a1e2d099360a519bfff"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-pants/vest.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81b864e7a95feab5d9b8d24168829983fd82f33d",
+      "size": 2503466,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/81b864e7a95feab5d9b8d24168829983fd82f33d"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0947e7a40d6e817f15544dc56df9bc1435a5161",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/f0947e7a40d6e817f15544dc56df9bc1435a5161"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt/VRoidStudio_4iVrQtqpYf.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ef3ea02ec6759b991dace235f310efe1f7d1494",
+      "size": 580504,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3ef3ea02ec6759b991dace235f310efe1f7d1494"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt/loafers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14167a6542e7dfca59968a1c8e9a63fcf3a2c05b",
+      "size": 147087,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/14167a6542e7dfca59968a1c8e9a63fcf3a2c05b"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt/ribbon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621e6bc148c46c58167fd81eea93c9d88ea590ff",
+      "size": 65421,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/621e6bc148c46c58167fd81eea93c9d88ea590ff"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt/skirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7bb1a3f317a5cc04d231041918339a892e0c6b6",
+      "size": 308782,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f7bb1a3f317a5cc04d231041918339a892e0c6b6"
+    },
+    {
+      "path": "vroid/beta/clothes/uniform-skirt/vest.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81b864e7a95feab5d9b8d24168829983fd82f33d",
+      "size": 2503466,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/81b864e7a95feab5d9b8d24168829983fd82f33d"
+    },
+    {
+      "path": "vroid/beta/clothes/whitehoodie_apose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c736afd1d118cab2b7ddfdfb46529d4f154d3bf2",
+      "size": 2137844,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c736afd1d118cab2b7ddfdfb46529d4f154d3bf2"
+    },
+    {
+      "path": "vroid/beta/clothes/whitehoodie_tpose.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7991d40a61cc9c8f7380e2445c314330bb8b6067",
+      "size": 2931360,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7991d40a61cc9c8f7380e2445c314330bb8b6067"
+    },
+    {
+      "path": "vroid/beta/clothes_ao",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0b3ffe26048b5834e4b82862ef516d6b053a5206",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/0b3ffe26048b5834e4b82862ef516d6b053a5206"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Hooded Sweatsurit.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36295027f5bd891996c13eb8c8166d43fe17f815",
+      "size": 177352,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/36295027f5bd891996c13eb8c8166d43fe17f815"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Loafers.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3e85f3d28d7faf98a6fc90f5edfb406d237f610",
+      "size": 106436,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e3e85f3d28d7faf98a6fc90f5edfb406d237f610"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Long Cort (High Neck).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67689502e2db0d103109205875e2e5885948ab61",
+      "size": 289125,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/67689502e2db0d103109205875e2e5885948ab61"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Long Cort (Shirt Callor).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e407434905d287b1d7a8b21257c2bdfadd6e91b8",
+      "size": 289319,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e407434905d287b1d7a8b21257c2bdfadd6e91b8"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Long Cort(Stand Away).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f6c917dd28b4fe5022d82a6f1475365bfe6aa6a",
+      "size": 296181,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3f6c917dd28b4fe5022d82a6f1475365bfe6aa6a"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Mini T-shirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2f5ee62dac833b9daae18cddefdca0e036a0c65",
+      "size": 85203,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c2f5ee62dac833b9daae18cddefdca0e036a0c65"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Onepiese (Half Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5279e812c47c107af60353d4847a19bce545244c",
+      "size": 369367,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5279e812c47c107af60353d4847a19bce545244c"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Onepiese (Long Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dffceb0833b010bf240d55a08fb3952b85d47417",
+      "size": 416456,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/dffceb0833b010bf240d55a08fb3952b85d47417"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Onepiese (Pencil skirt).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c285a062a625a1fbe2a9ee8df4fd6b6bf72c8f36",
+      "size": 397858,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c285a062a625a1fbe2a9ee8df4fd6b6bf72c8f36"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Onepiese (Short Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f0b9cb9f05bb679007291eae58b9946228bfdfe",
+      "size": 325565,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9f0b9cb9f05bb679007291eae58b9946228bfdfe"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Pants.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "400beaf1690bcd279e46c99ac0c7b7028a2f6fb7",
+      "size": 142071,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/400beaf1690bcd279e46c99ac0c7b7028a2f6fb7"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Pencil Skirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "380be7f6730b8a6790a1fd70e61a7e4006609c56",
+      "size": 59425,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/380be7f6730b8a6790a1fd70e61a7e4006609c56"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/T-shirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71df00e8d8e841dafbddc3ba48d1c7b865547f1e",
+      "size": 57765,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/71df00e8d8e841dafbddc3ba48d1c7b865547f1e"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Uniform Skirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18e96b1eabb5e21bbef6c143328d302d2372c405",
+      "size": 216061,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/18e96b1eabb5e21bbef6c143328d302d2372c405"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Uniform Vest(Long Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bbfc1eabdd11c002ef8e1c50a3c1d7ada83553a",
+      "size": 293373,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4bbfc1eabdd11c002ef8e1c50a3c1d7ada83553a"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/Uniform Vest(Short Sleeve).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93ae036f03d1cdfdf6a93018bf050c06b80071b0",
+      "size": 669942,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/93ae036f03d1cdfdf6a93018bf050c06b80071b0"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/basketball shoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76e36450cec174e4f1e266a3ebd51e3041b10158",
+      "size": 63479,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/76e36450cec174e4f1e266a3ebd51e3041b10158"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/highcutshoes.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab7edbcaa940f519ad631775f25033087fa79c50",
+      "size": 94707,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/ab7edbcaa940f519ad631775f25033087fa79c50"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/pamps.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d536b6c093d32a2768726a99805c09731ce09a4",
+      "size": 61959,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3d536b6c093d32a2768726a99805c09731ce09a4"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/readme.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5058558c5cac4d1990cc4883ade0fd3556a6d4c2",
+      "size": 2994,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5058558c5cac4d1990cc4883ade0fd3556a6d4c2"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/shoes(Onepiece).png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d49b287221d8a15f0fe7dca833e77404208c665",
+      "size": 104078,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2d49b287221d8a15f0fe7dca833e77404208c665"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/sneaker.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "472c665156f112447076eedeeea73f52997f5bec",
+      "size": 76640,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/472c665156f112447076eedeeea73f52997f5bec"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/uniform ribon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "338338233ac5ad6bbe7bb23897d35d6f0b452e57",
+      "size": 96970,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/338338233ac5ad6bbe7bb23897d35d6f0b452e57"
+    },
+    {
+      "path": "vroid/beta/clothes_ao/uniform tie.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "493ad3329f57c600ce30d23aad8ef4edfbaa0477",
+      "size": 46653,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/493ad3329f57c600ce30d23aad8ef4edfbaa0477"
+    },
+    {
+      "path": "vroid/beta/clothes_grid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "65fcd01e626a4addbb99e9df089520c5b1d6bc22",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/65fcd01e626a4addbb99e9df089520c5b1d6bc22"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/bow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab344785d97b25043dbebd01ec9445d8948465d",
+      "size": 6812,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/dab344785d97b25043dbebd01ec9445d8948465d"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/boyface.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc6136f8c53e0c7b4ac8fb0077e491a78d375898",
+      "size": 90388,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fc6136f8c53e0c7b4ac8fb0077e491a78d375898"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/boygrid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70d30267180fe00625e600c4160dd58aab2c524f",
+      "size": 314623,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/70d30267180fe00625e600c4160dd58aab2c524f"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/girlbody.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feb1e4eb640d6a85d31232849833065b896e18c7",
+      "size": 332400,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/feb1e4eb640d6a85d31232849833065b896e18c7"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/girlface.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1793c33f4889fdf3cddf936c5b5876326beea24f",
+      "size": 83146,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1793c33f4889fdf3cddf936c5b5876326beea24f"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/highcutshoe grid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d2feb45383c6cfba17ccd83229f2b773789f06",
+      "size": 24465,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/60d2feb45383c6cfba17ccd83229f2b773789f06"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/hood.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19761fe428ea00e35506a028940104d20c4f3868",
+      "size": 312395,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19761fe428ea00e35506a028940104d20c4f3868"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/jacket-highcollar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19ead14d3fd597228869f897ba27871feef70a4f",
+      "size": 120676,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/19ead14d3fd597228869f897ba27871feef70a4f"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/jacket-shirtcollar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1e04a5c4caaf457f61c798754ff062a37488077",
+      "size": 127086,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b1e04a5c4caaf457f61c798754ff062a37488077"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/lashgrid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb",
+      "size": 11883,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2a3670afb8b35838493c7a3bf7ee0866b3b0c6eb"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/long onep.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c1fe69026d25969c43a0af87a96fc5c3d595b8e",
+      "size": 150831,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5c1fe69026d25969c43a0af87a96fc5c3d595b8e"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/longsleeves vest-grid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1164e13093736f4d3752d42d973b8bbd16aef2ec",
+      "size": 177669,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1164e13093736f4d3752d42d973b8bbd16aef2ec"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/pants.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b679e8c687643347022e2710dec2dc59d196bb22",
+      "size": 42894,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/b679e8c687643347022e2710dec2dc59d196bb22"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/pencilskirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02d0b6225a10480d719321939825ba60494a7101",
+      "size": 32483,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/02d0b6225a10480d719321939825ba60494a7101"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/schoolvest-grid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1164e13093736f4d3752d42d973b8bbd16aef2ec",
+      "size": 177669,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1164e13093736f4d3752d42d973b8bbd16aef2ec"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/shoe-basketball.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31a2f9d07ea8696c6dfcdabb3ecff9ff9c3d55c6",
+      "size": 25639,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/31a2f9d07ea8696c6dfcdabb3ecff9ff9c3d55c6"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/shoe-loafer.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed2ab3d354e86fee9e11da130e529b47e474311",
+      "size": 23349,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6ed2ab3d354e86fee9e11da130e529b47e474311"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/shoe-onepiece.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d09b26bb4a51000758ab4af849f64aa8a9fcb673",
+      "size": 25436,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d09b26bb4a51000758ab4af849f64aa8a9fcb673"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/shoe-pumpsgrid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82627a9f1994afb5fec481fc8bd1c223bc3d23a4",
+      "size": 22222,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/82627a9f1994afb5fec481fc8bd1c223bc3d23a4"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/shoe-sneaker.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d87b3a009b24a566ce87ee0aa369f2fc3990ba9a",
+      "size": 23651,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/d87b3a009b24a566ce87ee0aa369f2fc3990ba9a"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/short onep.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb8e495cd8218d94f05aafd2194940322bf6a700",
+      "size": 132432,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/eb8e495cd8218d94f05aafd2194940322bf6a700"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/skirt-grid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25e25494ff682f5a1af5a21de13d6fd90a2976fb",
+      "size": 23069,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/25e25494ff682f5a1af5a21de13d6fd90a2976fb"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/tee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af37dc1ffdc5612855c35064fe2294f1ca0da085",
+      "size": 122421,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/af37dc1ffdc5612855c35064fe2294f1ca0da085"
+    },
+    {
+      "path": "vroid/beta/clothes_grid/tiegrid.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ba007b9b03b4f3b38893cc4ad182064c4264953",
+      "size": 5863,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/5ba007b9b03b4f3b38893cc4ad182064c4264953"
+    },
+    {
+      "path": "vroid/fem_vroid.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "050f0e0226805a2c12a115848cc6f5e356130f74",
+      "size": 12041088,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/050f0e0226805a2c12a115848cc6f5e356130f74"
+    },
+    {
+      "path": "vroid/masc_vroid.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61728303f173718ad1ae8ab54280c2b8417c562",
+      "size": 11844156,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/e61728303f173718ad1ae8ab54280c2b8417c562"
+    },
+    {
+      "path": "vroid/stable",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1b3d4896d16f468c01cd5fcaada9d00e9ce7c7a",
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/trees/b1b3d4896d16f468c01cd5fcaada9d00e9ce7c7a"
+    },
+    {
+      "path": "vroid/stable/AvatarSample_A.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c1266141851452f51d473cbb12caceb3ce02025",
+      "size": 15096320,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/3c1266141851452f51d473cbb12caceb3ce02025"
+    },
+    {
+      "path": "vroid/stable/AvatarSample_B.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e191bf8dd62b820dc1c8e7beccdf72960109cc7",
+      "size": 15433736,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2e191bf8dd62b820dc1c8e7beccdf72960109cc7"
+    },
+    {
+      "path": "vroid/stable/AvatarSample_C.vrm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "645b9e26c76586d72850cd5fdb5da4ceeb4e018b",
+      "size": 13132268,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/645b9e26c76586d72850cd5fdb5da4ceeb4e018b"
+    },
+    {
+      "path": "vroid/stable/hoodie.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36f4da8bf39def67bd1d7ae4cb7d5ab2f16f2a16",
+      "size": 1078432,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/36f4da8bf39def67bd1d7ae4cb7d5ab2f16f2a16"
+    },
+    {
+      "path": "vroid/stable/hoodie_black.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38a6e7b6bcf418a952dc1d615071f161f42e4d0c",
+      "size": 306330,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/38a6e7b6bcf418a952dc1d615071f161f42e4d0c"
+    },
+    {
+      "path": "vroid/stable/hoodie_blue.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d3006767831b9f125957bc36a7e62818741e19c",
+      "size": 409333,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7d3006767831b9f125957bc36a7e62818741e19c"
+    },
+    {
+      "path": "vroid/stable/hoodie_cyan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0de276c15fedb607a839468dafd5f9b82404052d",
+      "size": 406816,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/0de276c15fedb607a839468dafd5f9b82404052d"
+    },
+    {
+      "path": "vroid/stable/hoodie_green.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bca15f6d18b2e95d413373f45d5320c9b4040bd",
+      "size": 404805,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/6bca15f6d18b2e95d413373f45d5320c9b4040bd"
+    },
+    {
+      "path": "vroid/stable/hoodie_grey.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08957758e59ccbf29d6bc4a4c38109a33a5681a5",
+      "size": 376088,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/08957758e59ccbf29d6bc4a4c38109a33a5681a5"
+    },
+    {
+      "path": "vroid/stable/hoodie_pink.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f8d78cf1afcfc8806079d598b4cf511957a41cc",
+      "size": 414000,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/7f8d78cf1afcfc8806079d598b4cf511957a41cc"
+    },
+    {
+      "path": "vroid/stable/hoodie_red.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3dd76087360413d71771c2637b422745f9fb72a",
+      "size": 394920,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f3dd76087360413d71771c2637b422745f9fb72a"
+    },
+    {
+      "path": "vroid/stable/hoodie_white.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cf2709bd807906e72898f17c36b1fde097da4bf",
+      "size": 362543,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/4cf2709bd807906e72898f17c36b1fde097da4bf"
+    },
+    {
+      "path": "vroid/stable/hoodie_yellow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76af50a28f6b9874d5b9603ace96ab0f021a8365",
+      "size": 409918,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/76af50a28f6b9874d5b9603ace96ab0f021a8365"
+    },
+    {
+      "path": "vroid/stable/tshirt.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9742df5f0c6c9eb57f88f236225f7bb9c12da0c5",
+      "size": 361469,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/9742df5f0c6c9eb57f88f236225f7bb9c12da0c5"
+    },
+    {
+      "path": "vroid/stable/tshirt_black.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59aff35d88e5a34363d6aa6918109af4b95f508e",
+      "size": 163033,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/59aff35d88e5a34363d6aa6918109af4b95f508e"
+    },
+    {
+      "path": "vroid/stable/tshirt_blue.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "144b4b2ef3eff48bbdb5eb803878ab203dfa0882",
+      "size": 246455,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/144b4b2ef3eff48bbdb5eb803878ab203dfa0882"
+    },
+    {
+      "path": "vroid/stable/tshirt_cyan.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e1e90762bd04b425bfd7ae32ebadf76c49c6b96",
+      "size": 243668,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/1e1e90762bd04b425bfd7ae32ebadf76c49c6b96"
+    },
+    {
+      "path": "vroid/stable/tshirt_green.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f612e9f5460450f7ec36d97225bd0a8fd6a18095",
+      "size": 238075,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/f612e9f5460450f7ec36d97225bd0a8fd6a18095"
+    },
+    {
+      "path": "vroid/stable/tshirt_grey.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67a9946d18a5ddb1557d5244259ac197bff3a388",
+      "size": 194752,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/67a9946d18a5ddb1557d5244259ac197bff3a388"
+    },
+    {
+      "path": "vroid/stable/tshirt_pink.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b8f08648efaf58377e719104fa907c135a87a62",
+      "size": 236664,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/2b8f08648efaf58377e719104fa907c135a87a62"
+    },
+    {
+      "path": "vroid/stable/tshirt_red.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd9b2f81c337c5c28501378fc617f246c2c33f3b",
+      "size": 231845,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fd9b2f81c337c5c28501378fc617f246c2c33f3b"
+    },
+    {
+      "path": "vroid/stable/tshirt_white.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe1cc6f38d9e1c659a74e58906008f876381eaa5",
+      "size": 209219,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/fe1cc6f38d9e1c659a74e58906008f876381eaa5"
+    },
+    {
+      "path": "vroid/stable/tshirt_yellow.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2b32a88e6fef10c8b84df07a00ef69021ca670a",
+      "size": 243717,
+      "url": "https://api.github.com/repos/madjin/vrm-samples/git/blobs/c2b32a88e6fef10c8b84df07a00ef69021ca670a"
+    }
+  ],
+  "truncated": false
+}

@@ -131,10 +131,20 @@ def main():
     ds.m_MinClearance = MM(0.09)
     ds.m_CopperEdgeClearance = MM(0.2)
     nc = ds.m_NetSettings.GetDefaultNetclass()
-    nc.SetClearance(MM(0.09))
-    nc.SetTrackWidth(MM(0.1))
+    nc.SetClearance(MM(0.085))
+    nc.SetTrackWidth(MM(0.09))
     nc.SetViaDiameter(MM(0.35))
     nc.SetViaDrill(MM(0.15))
+    pwr_nc = pcbnew.NETCLASS("Power")
+    pwr_nc.SetClearance(MM(0.085))
+    pwr_nc.SetTrackWidth(MM(0.20))
+    pwr_nc.SetViaDiameter(MM(0.35))
+    pwr_nc.SetViaDrill(MM(0.15))
+    ds.m_NetSettings.SetNetclass("Power", pwr_nc)
+    ds.m_NetSettings.SetNetclassPatternAssignment("3V3_AO", "Power")
+    ds.m_NetSettings.SetNetclassPatternAssignment("GND", "Power")
+    ds.m_MinClearance = MM(0.085)
+    ds.m_TrackMinWidth = MM(0.085)
     ds.m_ViasMinSize = MM(0.35)
     ds.m_MinThroughDrill = MM(0.15)
     ds.m_HoleClearance = MM(0.1)
@@ -195,6 +205,18 @@ def main():
             n = nets.get((ref, p.GetNumber()))
             if n:
                 p.SetNet(netinfo[n])
+            # Enlarge ICS-43434 bottom acoustic port NPTH from 0.50 -> 0.75 mm (TDK spec, matches 0.76 mm gasket ID)
+            if ref in ("U703", "U704") and p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                p.SetSize(pcbnew.VECTOR2I(MM(0.75), MM(0.75)))
+                p.SetDrillSize(pcbnew.VECTOR2I(MM(0.75), MM(0.75)))
+            # Trim MAX30208 LGA-10 land pattern to ADI datasheet spec (0.45x0.35 outer, 0.22x0.25 center)
+            # so I2C_SDA/SCL (pads 8,9) escape cleanly on B.Cu with 0.09/0.09 mm rules and ZERO via-in-pad!
+            if ref == "U702":
+                pn = p.GetNumber()
+                if pn in ("1", "2", "3", "4", "5", "6"):
+                    p.SetSize(pcbnew.VECTOR2I(MM(0.45), MM(0.35)))
+                elif pn in ("7", "8", "9", "10"):
+                    p.SetSize(pcbnew.VECTOR2I(MM(0.22), MM(0.25)))
         board.Add(f)
         fps[ref] = f
 
@@ -208,27 +230,18 @@ def main():
         put(fps[ref], x, y, rot, side)
     for ref, (x, y, side) in CAPS.items():
         put(fps[ref], x, y, 0 if side == "B" else 90, side)
-    for r in ("U703", "U704"):          # pads 1, 2 and 4 stay free of vias
+    # Keep ALL SMT pads on U702, U703, U704 100% free of open unfilled vias on 2-layer flex!
+    for r in ("U702", "U703", "U704"):
         for q in fps[r].Pads():
-            if q.GetNumber() in ("1", "2", "4"):
+            if q.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
                 pos = q.GetPosition()
                 px, py = pos.x / 1e6 - CX, pos.y / 1e6 - CY
-                via_keepout(f"{r} pad {q.GetNumber()} no-via", px - 0.4, py - 0.45, px + 0.4, py + 0.45)
-    # Keep ALL bends, stiffener hinge, and stepped mic arms 100% free of vias (P0.5)
-    via_keepout("tail_bend_and_stiffener_no_via", -3.6, TAIL_FOLD - TAIL_UP - 0.5, 3.6, -16.2)
-    via_keepout("mic_arm_north_no_via", 4.8, -9.7, 8.6, -4.3)
-    via_keepout("mic_arm_south_no_via", 4.8, 4.3, 8.6, 9.7)
-    # Do NOT place open unfilled vias directly inside SMT pads on 2-layer flex (P0.5)
-    for p in [q for r in ("U702",) for q in fps[r].Pads() if q.GetNumber() in ("8", "9")] + \
-            [q for r in ("U703", "U704") for q in fps[r].Pads() if q.GetNumber() in ("5", "6")]:
-        if False:
-            v = pcbnew.PCB_VIA(board)
-            v.SetPosition(p.GetPosition())
-            v.SetWidth(MM(0.35))
-            v.SetDrill(MM(0.15))
-            v.SetNet(p.GetNet())
-            v.SetLocked(True)
-            board.Add(v)
+                sx, sy = q.GetSize().x / 2e6 + 0.15, q.GetSize().y / 2e6 + 0.15
+                via_keepout(f"{r} pad {q.GetNumber()} no-via", px - sx, py - sy, px + sx, py + sy)
+    # Keep ALL bends, stiffener hinge, and stepped mic arms 100% free of vias
+    via_keepout("tail_bend_and_stiffener_no_via", -3.6, TAIL_FOLD - TAIL_UP - 0.5, 3.6, -15.5)
+    via_keepout("mic_arm_north_no_via", 4.6, -9.9, 8.6, -4.1)
+    via_keepout("mic_arm_south_no_via", 4.6, 4.1, 8.6, 9.9)
     # the board's name along the tail: KUT-1, "kut" in Old Turkic runes (the donor flex's logo)
     logo = pcbnew.FootprintLoad(os.path.join(HERE, "prototype", "watch1.pretty"), "KUT1_Logo")
     logo.SetFPID(pcbnew.LIB_ID("watch1", "KUT1_Logo"))
@@ -250,6 +263,12 @@ def main():
                     print(f.GetReference(), "port at", round(q.x / 1e6 - CX, 3), round(q.y / 1e6 - CY, 3))
     pro_path = os.path.join(OUT, "backflex.kicad_pro")
     pro = json.load(open(pro_path))
+    ns = pro.setdefault("net_settings", {})
+    default_cls = next(cl for cl in ns.get("classes", [{"name": "Default"}]) if cl["name"] == "Default")
+    default_cls.update(clearance=0.085, track_width=0.09, via_diameter=0.35, via_drill=0.15)
+    pwr_cls = dict(default_cls, name="Power", track_width=0.20, clearance=0.085, priority=0)
+    ns["classes"] = [cl for cl in ns.get("classes", []) if cl["name"] not in ("Default", "Power")] + [default_cls, pwr_cls]
+    ns["netclass_patterns"] = [{"netclass": "Power", "pattern": "3V3_AO"}, {"netclass": "Power", "pattern": "GND"}]
     pro.setdefault("erc", {}).setdefault("rule_severities", {}).update(
         {"lib_symbol_issues": "ignore", "lib_symbol_mismatch": "ignore",
          "footprint_link_issues": "ignore", "single_global_label": "ignore"})

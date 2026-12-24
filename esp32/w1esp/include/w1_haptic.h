@@ -44,6 +44,7 @@ struct w1_haptic_ops {
 struct w1_haptic {
 	const struct w1_haptic_ops *ops;
 	bool ready;
+	bool active;                 /* playing or awaiting standby transition */
 	uint8_t effect, left;        /* plays still to come */
 	bool forever;
 	uint8_t cal_comp, cal_bemf, bemf_gain;   /* the calibration's results */

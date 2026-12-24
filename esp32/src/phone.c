@@ -13,6 +13,7 @@
  * out once it runs. The time goes to the ESP32's own clock as well.
  * SPDX-License-Identifier: Apache-2.0
  */
+#include <stdio.h>
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/bluetooth/bluetooth.h>
@@ -20,6 +21,7 @@
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/bluetooth/services/nus.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/sys/ring_buffer.h>
 
 #include "audio.h"
@@ -56,13 +58,36 @@ static const struct bt_data sd[] = {
 	BT_DATA_BYTES(BT_DATA_UUID128_ALL, BT_UUID_NUS_SRV_VAL),
 };
 
-static void advertise(void)
+/* 30-60 ms apart for the first half minute, so the phone finds the watch at
+ * once; then 1-1.2 s, or a watch away from its phone would spend more on
+ * advertising than on everything else asleep */
+#define ADV_FAST_S 30
+static void adv_slow(struct k_work *w);
+static K_WORK_DELAYABLE_DEFINE(adv_slow_work, adv_slow);
+
+static void adv_start(const struct bt_le_adv_param *param)
 {
-	int e = bt_le_adv_start(BT_LE_ADV_CONN_FAST_1, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
+	int e = bt_le_adv_start(param, ad, ARRAY_SIZE(ad), sd, ARRAY_SIZE(sd));
 
 	if (e && e != -EALREADY) {
 		LOG_ERR("advertising failed (%d)", e);
 	}
+}
+
+static void adv_slow(struct k_work *w)
+{
+	ARG_UNUSED(w);
+	if (conn || bt_le_adv_stop() != 0) {
+		return;
+	}
+	adv_start(BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN, BT_GAP_ADV_SLOW_INT_MIN,
+				  BT_GAP_ADV_SLOW_INT_MAX, NULL));
+}
+
+static void advertise(void)
+{
+	adv_start(BT_LE_ADV_CONN_FAST_1);
+	k_work_reschedule(&adv_slow_work, K_SECONDS(ADV_FAST_S));
 }
 
 static void connected(struct bt_conn *c, uint8_t err)
@@ -95,6 +120,29 @@ BT_CONN_CB_DEFINE(conn_cb) = {
 	.connected = connected,
 	.disconnected = disconnected,
 	.recycled = recycled,
+};
+
+/* pairing: a code on the watch, typed on the phone. Firmware updates over
+ * Bluetooth (ota.conf) are only open to a phone paired this way */
+static void pair_code(struct bt_conn *c, unsigned int code)
+{
+	char t[16];
+
+	ARG_UNUSED(c);
+	snprintf(t, sizeof(t), "%06u", code);
+	lite_notify("Bluetooth", "Pairing code", t);
+	LOG_INF("pairing code %s", t);
+}
+
+static void pair_cancel(struct bt_conn *c)
+{
+	ARG_UNUSED(c);
+	LOG_WRN("pairing cancelled");
+}
+
+static struct bt_conn_auth_cb auth_cb = {
+	.passkey_display = pair_code,
+	.cancel = pair_cancel,
 };
 
 /* the Bluetooth thread: just queue the bytes */
@@ -275,6 +323,10 @@ int phone_init(struct w1_esp *e)
 		LOG_ERR("Bluetooth failed (%d)", r);
 		return r;
 	}
+	if (IS_ENABLED(CONFIG_BT_SETTINGS)) {
+		settings_load_subtree("bt");    /* the paired phone, after a restart */
+	}
+	bt_conn_auth_cb_register(&auth_cb);
 	bt_nus_cb_register(&nus_cb, NULL);
 	advertise();
 	LOG_INF("advertising as \"%s\"", CONFIG_BT_DEVICE_NAME);

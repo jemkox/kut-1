@@ -30,6 +30,7 @@
 #include <zephyr/multi_heap/shared_multi_heap.h>
 #include <zephyr/settings/settings.h>
 #include <zephyr/sys/ring_buffer.h>
+#include <hal/gpio_ll.h>
 
 #include "hal.h"
 #include "phone.h"
@@ -44,6 +45,7 @@ LOG_MODULE_REGISTER(w1, LOG_LEVEL_INF);
 static const struct gpio_dt_spec pwr_en = GPIO_DT_SPEC_GET(FPGA, pwr_en_gpios);
 static const struct gpio_dt_spec reconfig = GPIO_DT_SPEC_GET(FPGA, reconfig_gpios);
 static const struct gpio_dt_spec done = GPIO_DT_SPEC_GET(FPGA, done_gpios);
+static const struct gpio_dt_spec exp_rst = GPIO_DT_SPEC_GET_OR(FPGA, exp_rst_gpios, {0});
 #define SWITCHED(node, prop, i) GPIO_DT_SPEC_GET_BY_IDX(node, prop, i),
 static const struct gpio_dt_spec switched[] = {
 	DT_FOREACH_PROP_ELEM(FPGA, switched_gpios, SWITCHED)
@@ -78,14 +80,29 @@ static void panel_release(void)
 	}
 }
 
+/* Softer edges on the panel's lines (CAP_1, about 10 mA): the board has no
+ * series resistors there, and at the default drive the simulated line plus
+ * display flex rings to about 4.3 V and -1 V (hw/watch1/sim_p130/sig.py).
+ * Zephyr's GPIO driver sets full drive on every output, so call this last. */
+static void panel_soft_drive(void)
+{
+	for (size_t i = 0; i < ARRAY_SIZE(panel); i++) {
+		int pin = panel[i].pin + (panel[i].port == DEVICE_DT_GET(DT_NODELABEL(gpio1)) ? 32 : 0);
+
+		gpio_ll_set_drive_capability(&GPIO, pin, GPIO_DRIVE_CAP_1);
+	}
+}
+
 static void panel_take(void)
 {
 	pinctrl_apply_state(PINCTRL_DT_DEV_CONFIG_GET(PANEL_SPI), PINCTRL_STATE_DEFAULT);
 	gpio_pin_configure_dt(&panel[0], GPIO_OUTPUT_INACTIVE);
+	panel_soft_drive();
 }
 #else
 static void panel_release(void) {}
 static void panel_take(void) {}
+static void panel_soft_drive(void) {}
 #endif
 PINCTRL_DT_DEV_CONFIG_DECLARE(DT_PHANDLE(FPGA, link_uart));
 
@@ -100,6 +117,7 @@ static uint32_t bit_len;
 static uint64_t time_base_unix;      /* 0: not set */
 static int64_t time_base_up;
 int16_t hal_tz_min;
+static struct w1_magcal magcal;
 static struct w1_ui_prefs ui_prefs = {.bright_idx = 3, .auto_dim = 1, .face_style = 0};
 static bool nvs_ready;
 
@@ -198,8 +216,22 @@ int hal_init(void)
 		return -ENODEV;
 	}
 	gpio_pin_configure_dt(&pwr_en, GPIO_OUTPUT_INACTIVE);
+	if (exp_rst.port && gpio_is_ready_dt(&exp_rst)) {
+		gpio_pin_configure_dt(&exp_rst, GPIO_OUTPUT_INACTIVE);
+	}
 	switched_hiz();
+	panel_soft_drive();
 	return 0;
+}
+
+void hal_exp_reset(void)
+{
+	if (exp_rst.port && gpio_is_ready_dt(&exp_rst)) {
+		gpio_pin_set_dt(&exp_rst, 1);
+		k_busy_wait(10);                /* TCA6416A t_W >= 4 ns */
+		gpio_pin_set_dt(&exp_rst, 0);
+		k_busy_wait(10);
+	}
 }
 
 /* ---- time ---- */
@@ -249,7 +281,7 @@ static void fpga_power(void *c, bool on)
 	if (on) {
 		panel_release();                /* before the bus switch closes */
 		gpio_pin_set_dt(&pwr_en, 1);
-		/* TPS22916CN t_ON (~2.5 ms) + W25N04KV t_VSL (1-5 ms) before driving SPI2/CS */
+		/* TPS22916C t_ON (~2 ms at 3.3 V) + W25N04KV t_VSL (1-5 ms) before driving SPI2/CS */
 		k_msleep(10);
 		/* only now may switched-domain pins be driven */
 		gpio_pin_configure_dt(&done, GPIO_INPUT);
@@ -273,7 +305,7 @@ static void fpga_power(void *c, bool on)
 	}
 	switched_hiz();
 	gpio_pin_set_dt(&pwr_en, 0);
-	k_msleep(20);                           /* allow switched rail discharge (TPS22916CN has no QOD) */
+	k_msleep(20);                           /* the switched rails empty (TPS22916C: 150 ohm) */
 	panel_take();
 }
 
@@ -641,6 +673,9 @@ static int slots_set(const char *name, size_t len, settings_read_cb read_cb, voi
 	if (strcmp(name, "ui") == 0 && len == sizeof(ui_prefs)) {
 		return read_cb(cb_arg, &ui_prefs, len) == len ? 0 : -EINVAL;
 	}
+	if (strcmp(name, "mag") == 0 && len == sizeof(magcal)) {
+		return read_cb(cb_arg, &magcal, len) == len ? 0 : -EINVAL;
+	}
 	return -ENOENT;
 }
 
@@ -673,6 +708,19 @@ void hal_set_ui_prefs(const struct w1_ui_prefs *p)
 	ui_prefs = *p;
 	if (nvs_ready) {
 		settings_save_one("w1/ui", &ui_prefs, sizeof(ui_prefs));
+	}
+}
+
+void hal_get_magcal(struct w1_magcal *m)
+{
+	*m = magcal;
+}
+
+void hal_set_magcal(const struct w1_magcal *m)
+{
+	magcal = *m;
+	if (nvs_ready) {
+		settings_save_one("w1/mag", &magcal, sizeof(magcal));
 	}
 }
 

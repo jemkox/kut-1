@@ -52,7 +52,7 @@
 			output-enable;
 		};
 	};
-	/* Shared I2S0 clocks: map both TX (I2S0_O_BCK/WS for MAX98357A speaker) & RX data */
+	/* Shared I2S0 pins: BCK/WS muxed dynamically via esp32/src/i2s_bus.h between TX (speaker) and RX (mics) */
 	w1_i2s0: w1_i2s0 {
 		group1 {
 			pinmux = <I2S0_O_BCK_GPIO17>, <I2S0_O_WS_GPIO18>;
@@ -67,6 +67,14 @@
 			output-low;
 		};
 	};
+};
+
+/* Y201, 32.768 kHz on IO15 / IO16: the RTC's slow clock. The BT controller
+ * takes it as its sleep clock (CONFIG_W1_EXT_32K_XTAL) only when it runs the
+ * RTC; on the RC oscillator it falls back to the main crystal. If a board does
+ * not start with "32 kHz XTAL not found" on the console, build without this. */
+&clock {
+	slow-clk-src = <ESP32_RTC_SLOW_CLK_SRC_XTAL32K>;
 };
 
 &i2c0 {
@@ -98,12 +106,6 @@
 			gpios = <5 GPIO_ACTIVE_HIGH>, <13 GPIO_ACTIVE_HIGH>, <15 GPIO_ACTIVE_HIGH>; /* P0_5, P1_5, P1_7 */
 			output-low;
 		};
-	};
-
-	/* KUT-1 TOH143XRT-01CG2 uses Chipsemi CHSC6540 at 0x2E (overrides devkit CST820 0x15) */
-	w1_touch: touch@2e {
-		compatible = "watch1,i2c-raw";
-		reg = <0x2e>;
 	};
 
 	w1_imu: imu@6b {
@@ -139,6 +141,16 @@
 	};
 };
 
+/* the ESP32's own temperature (src/heat.c) */
+&coretemp {
+	status = "okay";
+};
+
+/* KUT-1 TOH143XRT-01CG2 uses Chipsemi CHSC6540 at 0x2E (overrides devkit CST820 0x15) */
+&w1_touch {
+	reg = <0x2e>;
+};
+
 / {
 	chosen {
 		zephyr,display = &w1_amoled;
@@ -160,7 +172,8 @@
 		width = <466>;
 		height = <466>;
 		column-offset = <6>;
-		/* QSPI 4-lane mode enabled (removed single-line for 4x faster redraws) */
+		/* Split QSPI framing: 1-line commands/headers on D0, 4-line pixels (CO5300 native) */
+		split;
 		reset-gpios = <&w1_exp 0 GPIO_ACTIVE_LOW>;		/* P0_0 LCD_RST_N */
 		power-gpios = <&w1_exp 10 GPIO_ACTIVE_HIGH>;	/* P1_2 LCD_VCI_EN */
 	};
@@ -172,4 +185,5 @@
 		      <&gpio1 8 0>, <&gpio1 9 0>, <&gpio1 10 0>;
 	button-gpios = <&w1_exp 14 GPIO_ACTIVE_LOW>;	/* P1_6 BTN_N, 100k pull-up */
 	crown-int-gpios = <&w1_exp 3 GPIO_ACTIVE_LOW>;	/* P0_3 HALL_INT_N, R606 100k pull-up */
+	exp-rst-gpios = <&gpio1 16 GPIO_ACTIVE_LOW>;	/* GPIO48 EXP_RST_N (TCA6416A /RESET) */
 };

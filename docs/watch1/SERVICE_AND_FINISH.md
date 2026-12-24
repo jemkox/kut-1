@@ -1,8 +1,9 @@
 # KUT-1 Serviceability (A14) & Titanium Anodising Touch-Up Plan (A15)
 
-Locked-down assembly, opening, and surface-finishing rules for the frozen
-**A10** case (bead-blasted **Ti-6Al-4V Gr5** mid-case, crown, axle, badge +
-**natural PEEK** caseback and split carrier ring) and **P127** main board.
+Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
+**A10-R2** case (bead-blasted **Ti-6Al-4V Gr5** mid-case, crown, badge +
+**316L stainless** `M1.6 × 0.35` axle in PTFE/bronze bushing +
+**natural PEEK** caseback, 5-segment carrier ring, and `sound_cover.step`) and **P129** main board.
 
 ---
 
@@ -10,7 +11,7 @@ Locked-down assembly, opening, and surface-finishing rules for the frozen
 
 ### Connector durability (`J603`)
 - **Part:** Hirose `FH34SRJ-12S-0.5SH(50)` (0.5 mm pitch, 12-pin, bottom-contact
-  back-flip FPC connector on `F.Cu` of P127).
+  back-flip FPC connector on `F.Cu` of P129).
 - **Official mating-cycle rating:** **20 cycles** (Hirose FH34SRJ catalog:
   contact resistance ≤ 100 mΩ after 20 insertions/withdrawals).
 - **Target in service:** ≤ 5 openings over the watch's life. Never open the
@@ -34,18 +35,18 @@ the back-flex tail.** Pulling `back.step` more than **~3–4 mm** straight down
 (`-Z`) traps the tail against the PCB rim (`y = 19.7, z = 5.25 mm`) and puts
 direct shear/peel load on `J603`. Moreover, `J603` sits on the **display side
 (`F.Cu`)** of the PCB behind the Ø35 × 4.8 mm battery, so its actuator is only
-reachable after removing the cell and split carrier halves.
+reachable after removing the cell and the carrier segments.
 
 ### Safe opening & re-closing procedure
-1. **Unscrew:** Remove the four `M1.6 × 5 mm` low-head stainless screws in a
-   cross pattern.
+1. **Unscrew:** Remove the four `M1.6 × 4 mm` low-head titanium screws in a
+   cross pattern (do **not** use 5 mm — they bottom out in the 3.90 mm blind Ti holes).
 2. **Pivot, never yank:** Lift the **6 o'clock edge** of the PEEK caseback
    first (hinging gently toward 12 o'clock where the back-flex tail exits). Keep
    vertical separation at 12 o'clock **≤ 3 mm** until internal wire slack
    (Qi coil leads, speaker/LRA wires) is verified.
 3. **Access `J603` only if full disassembly is required:** Desolder or unplug
-   cell/coil/speaker leads as needed, lift out the cell and the two split
-   carrier halves (`carrier0/1`), lift out P127 carefully while guiding the tail
+   cell/coil/speaker leads as needed, lift out the cell and the five
+   carrier segments (`carrier0..4`), lift out P129 carefully while guiding the tail
    through the 12 o'clock rim slot, and flip `J603`'s actuator straight up
    (≤ 90°) with a plastic spudger. Never lever sideways on the Hirose actuator.
 4. **O-ring check:** Inspect the `1.0 mm` precision FKM O-ring in the
@@ -59,8 +60,13 @@ reachable after removing the cell and split carrier halves.
      titanium + sweat due to galvanic corrosion) to every M1.6 screw thread
      **every single time** the case is closed.
    - Reverse-turn each screw by hand until it drops into the thread start, then
-     tighten in a cross pattern to **~0.12–0.15 N·m** (snug against the PEEK
-     flange; do not over-torque).
+     tighten in a cross pattern to **0.06 N·m** (corrected 2026-12-23; was
+     0.12–0.15). The head bears on only 3.4 mm² of PEEK (Ø2.76 head, Ø1.8 hole):
+     0.15 N·m greased is about 470 N = 136 MPa, over PEEK's strength; 0.06 N·m is
+     about 190 N = 54 MPa and still well above what the O-ring needs. PEEK
+     creeps: check the screws again after a day.
+   - **Crown axle:** low-strength threadlocker made for passive metals on the M1.6 thread only, none on
+     the journal, no anti-seize. Without it, turning the crown can unscrew the axle.
    - **Gall recovery plan:** The four screw bosses at `(±13.3, ±20.5)` sit in
      ~4.5 mm wide Ti lug feet (currently Ø1.25 mm tap core). If a thread ever
      galls, drill out and install an **M1.6 × 1.5D (2.4 mm) stainless Helicoil /
@@ -85,7 +91,7 @@ bootloader is masked in ROM):
    M1.6 caseback screws, hinge `back.step` from 6 o'clock (≤ 3 mm lift at
    12 o'clock), disconnect `J101` (instant hard power-cycle), or lift out the
    cell to expose **`TP201–TP206`** (USB D+/D−, UART0 TX/RX, `IO0` boot strap,
-   `EN` reset, GND) on the underside of P127 and reflash directly via ESP32-S3
+   `EN` reset, GND) on the underside of P129 and reflash directly via ESP32-S3
    ROM download mode.
 
 ---
@@ -93,8 +99,10 @@ bootloader is masked in ROM):
 ## 2. Titanium Gr5 Anodising (A12) & Touch-Up Test Plan (STATUS A15)
 
 ### Initial batch anodising (before assembly, A12)
-- **Parts:** `midcase`, `crown`, `axle`, `badge` (all Ti-6Al-4V Gr5,
-  bead-blasted, bare as-machined).
+- **Parts:** `midcase`, `crown`, `badge` and the four case screws (all
+  titanium, bead-blasted, bare as-machined). **Not the axle:** it is 316L
+  steel; in this bath it would corrode and draw the current the titanium
+  needs. Fit it afterwards (it is hidden under the badge).
 - **Equipment:** 0–30 V DC current-limited bench supply (1 A max), 5 % wt baking
   soda (`NaHCO3`) or TSP in distilled water, **titanium wire hangers** (never
   submerge copper, steel, or aluminium on the anode), stainless or titanium
@@ -105,8 +113,9 @@ bootloader is masked in ROM):
 - **Colour calibration:** Run a step ladder on a bead-blasted **Gr5 scrap
   coupon** from **10 V to 17 V in 1 V steps** to lock in the exact warm
   bronze-gold target voltage (`V_bronze`, typically ~12–15 V on Gr5).
-- **Production bath:** Anodise mid-case, crown, axle, and badge together in a
-  single bath at `V_bronze` so all four parts match identically. Rinse in
+- **Production bath:** Anodise mid-case, crown and badge together in a
+  single bath at `V_bronze` so the parts match. Screws of another titanium
+  grade may need their own voltage. Rinse in
   distilled water and air-dry.
 
 ### Edge-wear brush/pen anodising test plan (A15)

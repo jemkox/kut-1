@@ -1,4 +1,4 @@
-# KUT-1 handoff (updated 2026-12-20 — audit-ready lockdown)
+# KUT-1 handoff (updated 2026-12-21 — full audit remediated: P129 + A10-R2)
 
 Read this, then `docs/watch1/STATUS.md` (its top table is the frozen design,
 its "Open items" A/B/C are the only to-do list). This page says where we
@@ -6,11 +6,9 @@ are headed and how to work; STATUS has the detail.
 
 ## Where we are
 
-- **The design is frozen (2026-12-18; full audit fixes applied 2026-12-20):** main board **P128**
-  (`hw/watch1/kut1/dfm/P128/`, 8 layers, Ø39 × 0.8 mm, hole-free, 0 ERC / 0 DRC / 0 opens / 0 parity) in the
-  CNC case **A10** (`hw/watch1/cnc/a10/`, 56 valid solids, 0 overlaps across all 191 P128 parts). No redesigns. Only fixes for
-  real, verified errors, each checked against a datasheet or the CAD, and
-  logged in STATUS.
+- **Full technical audit remediated (2026-12-21):** main board **P129**
+  (`hw/watch1/kut1/dfm/P130/`, 8 layers, Ø39 × 0.8 mm, hole-free, via-hole-to-copper **≥ 0.125 mm** (204 spots under JLCPCB's 0.20 mm: needs their waiver, STATUS A1), 0 ERC / 0 DRC / 0 opens / 0 parity) in the
+  CNC case **A10-R2** (`hw/watch1/cnc/a10/`, 62 valid solids, 0 overlaps across all 190 P129 parts), plus updated A10-R2 back-flex (`hw/watch1/kut1/flex/`), FPGA RTL, and ESP32-S3 Zephyr firmware. All superseded files (P127, P128, donor boards, obsolete drawings/renders/probes) were archived to Google Drive (`KUT-1/archive-2026-12-21/`).
 - **Nothing is ordered yet.** No KUT-1 hardware exists. The CPU/SoC already
   runs on a Tang Primer 25K devkit.
 
@@ -18,8 +16,8 @@ are headed and how to work; STATUS has the detail.
 
 | Topic | Decision |
 |---|---|
-| Board maker | **JLCPCB.** Re-upload **`hw/watch1/kut1/dfm/P128/KUT1_P128_JLCPCB.zip`** + **`dfm/P128/order/{watch1-bom.csv, watch1-cpl.csv}`** (54 BOM lines, 154 placements, 54/54 LCSC). Select 8-layer 0.8 mm, matte black mask, ENIG, via-in-pad (filled & capped), "review before payment" (0.125 mm BGA hole-to-copper rule). Sunkey (accepts 0.10–0.13 mm) is the fallback |
-| Case material | **Titanium Gr5 (Ti-6Al-4V)** mid-case, crown, axle, badge, bead-blasted, **anodised bronze-gold by the user at home**; **natural/tan PEEK caseback**. Real bronze was dropped for cost (Weerg CuSn12 quote €463 a set, in STATUS) |
+| Board maker | **JLCPCB.** Upload **`hw/watch1/kut1/dfm/P130/KUT1_P130_JLCPCB.zip`** + **`dfm/P130/order/{watch1-bom.csv, watch1-cpl.csv}`**. Select 8-layer 0.8 mm, matte black mask, ENIG, via-in-pad (filled & capped POFV), and ask for the via-hole clearance waiver first (0.125 mm minimum, 204 spots under 0.20 mm) |
+| Case material | **Titanium Gr5 (Ti-6Al-4V)** mid-case, crown, recessed `OQ` badge, bead-blasted, **anodised bronze-gold by the user at home**; **316L stainless** `M1.6 × 0.35` threaded axle + PTFE/bronze bushing; **natural/tan PEEK** caseback, 5-segment carrier, and `sound_cover.step` |
 | Crown | Turns (no push). **U603 TMAG5273A1 is fitted** (BOM/CPL updated, no Gerber change); driver `esp32/w1esp/w1_crown.c`. The crown magnet must be **diametrically magnetised** |
 | Push button | **None** in A10. J103 is for a bench switch only |
 | Strap | The leather design in the **collection photo** (crown, stars, runes, chevrons, two keepers, wide buckle), in `hw/watch1/render/strap_real.py`. Not the older ibex art |
@@ -29,7 +27,7 @@ are headed and how to work; STATUS has the detail.
 
 - **BMM150 address:** its straps (CSB high, SDO low) give **0x12**; firmware and docs said 0x10. Fixed, and `check_design.py` now checks it.
 - **O-ring gland:** 1.25 mm wide reached 94 % fill at the tolerance corner. Widened to **1.40 × 0.77 mm** (73 % nominal, 84 % worst case); A10 rebuilt.
-- **Case fit:** `cnc/a10/verify.py` was checking an old 166-part layout. It now checks all 188 P127 parts (184/185 fitted) and passes.
+- **Case fit:** `cnc/a10/verify.py` was checking an old 166-part layout. It now checks all 190 P129 parts and passes.
 - **Firmware:** `hal.c` holds FPGA RECONFIG_N low during NAND-only reads. Crown driver plus PC test (`tests/esp32/test_crown.c`, 1676 checks). Lite face: crown forward opens the inbox and steps through it, back opens the games or returns to the face.
 - **Docs:**
   - STATUS rewritten (design table, renumbered open items), SYSTEM_CONTRACT rev 1.32, SHOPPING, the READMEs and the power plan.
@@ -48,15 +46,9 @@ The rest was already known and logged.
 
 ## Waiting on others
 
-- **PCBWay (titanium case):** 2026-12-19 STEPs (`midcase`, `crown`, `axle`,
-  `badge` in Ti Gr5 bead blast, no anodize; `back` + `carrier0` ×2 in natural
-  PEEK) uploaded to PCBWay's online CNC form on 2026-12-20 with all remarks
-  from `hw/watch1/cnc/a10/QUOTE_REQUEST.md` — **NOT submitted yet** (needs
-  user OK). System pre-quote (excl. VAT/duties): **$338.90** for 1 set
-  ($270.19 without carrier) + $29.58 DHL to Italy (**$368.48**; FedEx-FICP
-  $21.54); 2 sets **$610.41** + $29.58 (**$639.99**). Official price follows
-  engineer review after Submit Request. May go through PCBWay sponsorship
-  (application sent 2026-12-18).
+- **PCBWay (titanium case):** submitted 2026-12-21; only the crown passed
+  review, the other four files were rejected. Reasons are in the PCBWay cart.
+  Details, order numbers and the sponsorship form: STATUS A2.
 - **PowerStream:** quote for the Ø35 × 4.8 mm GMT483533-PCB cell (NTC lead,
   3.7 V or LiHV).
 - **Tailor Pixels:** displays ship 5 Jan, arrive after 10 Jan 2027. Then the
@@ -73,9 +65,9 @@ The rest was already known and logged.
    `backflex-cpl.csv` (10 placements), and `ORDER_NOTES.md`. Ready to order once
    Tailor Pixels panels arrive after Jan 10 (panelize display jumper + curved
    2.45 GHz IFA antenna).
-3. **A5 LCSC part numbers (done 2026-12-20):** all 55 lines in
-   `hw/watch1/kut1/dfm/P127/order/watch1-bom.csv` carry live-verified LCSC codes
-   (`p127_order.py`); zero/low-stock parts swapped to in-stock drop-ins. Note:
+3. **A5 LCSC part numbers (done 2026-12-20):** all 54 lines in
+   `hw/watch1/kut1/dfm/P130/order/watch1-bom.csv` carry live-verified LCSC codes
+   (`p129_order.py`); zero/low-stock parts swapped to in-stock drop-ins. Note:
    consign `U401` (PSRAM), `J501` (from Tailor Pixels), and Global-Source/consign
    `U106` (`TPS62840YBGR`, only 1 left at JLC).
 4. **Haptics upgraded 4.6× (2026-12-20):** deepened A10's `(14, 0)` LRA pocket
@@ -108,7 +100,7 @@ The rest was already known and logged.
    Hirose `FH34SRJ` rated **20 mating cycles**; CAD tail path = **17.31 mm**
    (only **4.18 mm** vertical lift before taut → hinge from 6 o'clock, never
    yank straight off); mandatory copper-free nickel/PTFE anti-seize on M1.6
-   stainless screws in Ti Gr5 every time; M1.6 × 1.5D Helicoil fallback.
+   titanium screws in Ti Gr5 every time; M1.6 × 1.5D Helicoil fallback.
 9. **A15 anodising touch-up (done 2026-12-20, `docs/watch1/SERVICE_AND_FINISH.md`):**
    full coupon validation test plan for brush/pen anodising on bead-blasted Gr5
    scrap with bonded sapphire + glue samples before trying on the watch.
@@ -118,7 +110,7 @@ The rest was already known and logged.
     The rest is already covered: bring-up out of the case, rail by rail, 2
     of 5 boards assembled; FPGA/PSRAM power-gated by design; PSRAM
     consigned; a rubber strap for workouts, where the leather strap's
-    looser fit would hurt heart-rate readings. P127 is standard 8-layer,
+    looser fit would hurt heart-rate readings. P129 is standard 8-layer,
     not HDI.
 
 ## How to work here

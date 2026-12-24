@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""art_a10.py — the Turkic silkscreen art on the A10 boards (kut1/dfm/P127 main board, kut1/flex back flex).
+"""art_a10.py — the Turkic silkscreen art on the A10 boards (kut1/dfm/P129 main board, kut1/flex back flex).
 
     python3 hw/watch1/kut1/art_a10.py main
     python3 hw/watch1/kut1/art_a10.py flex
@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "gen"))
 import art  # noqa: E402
 
-MAIN = os.environ.get("ART_MAIN") or os.path.join(HERE, "dfm", "P127", "watch1.kicad_pcb")
+MAIN = os.environ.get("ART_MAIN") or os.path.join(HERE, "dfm", "P129", "watch1.kicad_pcb")
 FLEX = os.environ.get("ART_FLEX") or os.path.join(HERE, "flex", "backflex.kicad_pcb")
 GPX = 20                    # occupancy grid, pixels per mm
 MARGIN = 0.2                # mm kept clear around pads and silkscreen
@@ -193,9 +193,11 @@ def place(board, group, grid, img, layer, anchor, name, rots=(0, 90, 180, 270)):
     _, cx, cy, rot, m, iy, ix = r
     art.add(board, group, art.outline(img, art.at(cx, cy, mirror, rot)), layer)
     # keep later motifs clear of this one
-    mm = ndimage.binary_dilation(m, iterations=int(0.25 * GPX))
+    g = int(0.4 * GPX)
+    mm = ndimage.binary_dilation(np.pad(m, g), iterations=g)       # pad first: without it the mask was cut off and shifted
     h, w = mm.shape
-    y0, x0 = max(0, iy - int(0.25 * GPX)), max(0, ix - int(0.25 * GPX))
+    y0, x0 = max(0, iy - g), max(0, ix - g)
+    mm = mm[y0 - iy + g:, x0 - ix + g:]; h, w = mm.shape
     sub = grid.occ[y0:y0 + h, x0:x0 + w]
     grid.occ[y0:y0 + h, x0:x0 + w] = sub | mm[:sub.shape[0], :sub.shape[1]]
     print(f"  {name}: at ({cx:.2f}, {cy:.2f}) mm, turned {rot} deg, {'back' if mirror else 'front'}")

@@ -4,7 +4,7 @@ Run: PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/check_des
 import csv, re, subprocess, json, tempfile, collections, pathlib, sys
 import pcbnew
 root = pathlib.Path(__file__).resolve().parents[2]
-P = root/'hw/watch1/kut1/dfm/P128'
+P = root/'hw/watch1/kut1/dfm/P130'
 res = []
 def ok(name, cond, info=''): res.append((name, cond, info)); print(('PASS ' if cond else 'FAIL ') + name + (f'  {info}' if info else ''))
 b = pcbnew.LoadBoard(str(P/'watch1.kicad_pcb'))
@@ -69,14 +69,19 @@ with tempfile.TemporaryDirectory() as t:
     d = json.load(open(j))
     cnt = collections.Counter(v['type'] for v in d['violations'])
     unc = d.get('unconnected_items', [])
-real = {k: v for k, v in cnt.items() if k != 'lib_footprint_issues'}
-ok('DRC: no errors other than library warnings and the two known cosmetic ones', set(real) <= {'track_dangling', 'silk_over_copper'}, str(real))
-# The one accepted stub is a 1.27 mm 3V3_SW track at (94.95, 83.35); any other dangling track (PSRAM, RF...) fails.
-dang = [v for v in d['violations'] if v['type'] == 'track_dangling']
-ok('DRC: only the known 3V3_SW stub dangles', all(any('[3V3_SW]' in i['description'] and abs(i['pos']['x'] - 94.95) < .05 and abs(i['pos']['y'] - 83.35) < .05 for i in v['items']) for v in dang) and len(dang) <= 1, str([i['description'] for v in dang for i in v['items']]))
+real = {k: v for k, v in cnt.items() if k not in ('lib_footprint_issues', 'lib_footprint_mismatch')}
+ok('DRC: zero errors or warnings other than library warnings', not real, str(real))
+dang = [v for v in d['violations'] if v['type'] in ('track_dangling', 'via_dangling')]
+ok('DRC: zero dangling tracks or vias', not dang, str([i['description'] for v in dang for i in v['items']]))
 ok('DRC: no unconnected items', not unc, str(len(unc)))
-# firmware default charge voltage
+# P130 electrical regression checks
+u105_pins = [pad_net.get(('U105', str(i))) for i in range(1, 9)]
+ok('U105 pinout correct (no GND/BQ_SYS short, forced-PWM via FPGA_PWR_EN)', u105_pins == ['GND', 'BQ_SYS', 'FPGA_PWR_EN', 'FPGA_PWR_EN', 'B10_VSET', 'GND', 'B10_SW', '1V0_SW'], str(u105_pins))
+ok('U607 haptic driver on BQ_SYS (keeps 250 mA peaks off 3V3_AO)', pad_net.get(('U607', '6')) == 'BQ_SYS' and pad_net.get(('U607', '10')) == 'BQ_SYS')
+ok('R611 SD_MODE pulldown is DNP (R615 36.5k into internal 100k = Left mono)', fps['R611'].IsDNP() and fps['R615'].GetValue() == '36.5k')
+ok('R801 Qi ILIM is 390 ohm (I_MAX=447 mA > 400 mA charger ILIM)', fps['R801'].GetValue() == '390')
+# firmware default charge voltage & input current limit
 c = (root/'esp32/w1esp/w1_charger.c').read_text()
-ok('charger writes VBAT_CTRL 0x46 (4.20 V)', '{R_VBAT_CTRL, 0x46}' in c)
+ok('charger writes VBAT_CTRL 0x46 (4.20 V) and TMR_ILIM 0x4C (400 mA)', '{R_VBAT_CTRL, 0x46}' in c and '{R_TMR_ILIM, 0x4C}' in c)
 bad = [n for n, c_, i in res if not c_]
 print(f'\n{len(res)-len(bad)}/{len(res)} passed'); sys.exit(1 if bad else 0)

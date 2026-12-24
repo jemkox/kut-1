@@ -50,15 +50,22 @@ diff --git a/zephyr/esp32s3/include/bt/esp_bt.h b/zephyr/esp32s3/include/bt/esp_
 index c3a6b8c..5b9ca09 100644
 --- a/zephyr/esp32s3/include/bt/esp_bt.h
 +++ b/zephyr/esp32s3/include/bt/esp_bt.h
-@@ -168,8 +168,16 @@ typedef void (* btdm_vnd_ol_task_func_t)(void *param);
+@@ -168,8 +168,23 @@ typedef void (* btdm_vnd_ol_task_func_t)(void *param);
  
  /* Zephyr hardcoded values that those not require Kconfig */
  #define CONFIG_ESP32_BT_CTLR_MODE_EFF 1
 +#ifdef CONFIG_PM
 +/* Watch 1: modem sleep, so the system can light-sleep between connection
-+ * events; the main crystal is the sleep clock and stays on in light sleep */
++ * events. KUT-1's 32.768 kHz crystal (Y201, CONFIG_W1_EXT_32K_XTAL) is the
++ * sleep clock when it runs the RTC, and the 40 MHz main crystal powers down;
++ * otherwise the main crystal is the sleep clock and stays on. The last line
++ * must stay 1: at 0 that fall-back forbids light sleep altogether. */
 +#define CONFIG_ESP32_BT_CTLR_SLEEP_MODE_EFF 1
++#ifdef CONFIG_W1_EXT_32K_XTAL
++#define CONFIG_ESP32_BT_CTLR_SLEEP_CLOCK_EFF 2
++#else
 +#define CONFIG_ESP32_BT_CTLR_SLEEP_CLOCK_EFF 1
++#endif
 +#define CONFIG_ESP32_BT_CTLR_MAIN_XTAL_PU_DURING_LIGHT_SLEEP 1
 +#else
  #define CONFIG_ESP32_BT_CTLR_SLEEP_MODE_EFF 0
@@ -67,7 +74,7 @@ index c3a6b8c..5b9ca09 100644
  #define CONFIG_BT_LE_50_FEATURES_SUPPORTED 1
  #define CONFIG_ESP32_BT_CTLR_HCI_TL_EFF 1
  
-@@ -823,6 +831,12 @@ esp_bt_sleep_clock_t esp_bt_get_lpclk_src(void);
+@@ -823,6 +838,12 @@ esp_bt_sleep_clock_t esp_bt_get_lpclk_src(void);
   */
  bool esp_bt_controller_is_sleeping(void);
  

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate docs/kut1/BOARD_DATASHEET.md from the frozen P127 board and its order files.
+"""Generate docs/kut1/BOARD_DATASHEET.md from the frozen P130 board and its order files.
 Run: PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/board_datasheet.py
 The document is generated, so it cannot drift from the board. Edit this script, not the output."""
 import csv, collections, re, sys, pathlib
 import pcbnew
 root = pathlib.Path(__file__).resolve().parents[2]
-P = root/'hw/watch1/kut1/dfm/P127'
+P = root/'hw/watch1/kut1/dfm/P130'
 b = pcbnew.LoadBoard(str(P/'watch1.kicad_pcb'))
 mm = pcbnew.ToMM
 bom = {}
@@ -24,8 +24,8 @@ tracks = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK']
 vias = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
 o = []
 w = o.append
-w('# KUT-1 board P127: generated datasheet\n')
-w('Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.\n')
+w('# KUT-1 board P130: generated datasheet\n')
+w('Generated from `hw/watch1/kut1/dfm/P130/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.\n')
 w('## 1. Summary\n')
 w('| Item | Value |\n|---|---|')
 w(f'| Copper layers | {b.GetCopperLayerCount()} |')
@@ -51,14 +51,14 @@ w('## 3. Power rails and ground\n')
 w('Nets with a supply-like name and the parts on them.\n')
 w('| Net | Pads | Parts |\n|---|---|---|')
 for n in sorted(nets):
-    if re.match(r'^(\d+V\d*|VBAT|VCHG|VBUS|VDD|VCC|VIN|VOUT|RX_OUT|GND)', n) or '3V3' in n or n.startswith('V'):
+    if re.match(r'^(\d+V\d*|BQ_SYS|VBAT|VCHG|VBUS|VDD|VCC|VIN|VOUT|RX_OUT|RX_RECT|GND)', n) or '3V3' in n or n.startswith('V'):
         refs = sorted({r for r, _ in nets[n]})
         w(f'| {n} | {len(nets[n])} | {", ".join(refs[:30])}{" ..." if len(refs)>30 else ""} |')
 w('')
 w('## 4. I2C bus\n')
 w('Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay`.\n')
 w('| Part | Address | SDA pad | SCL pad |\n|---|---|---|---|')
-addr = {'U601': '0x20 TCA6416A', 'U606': '0x12 BMM150', 'U602': '0x6B LSM6DSV16X', 'U102': '0x36 MAX17048', 'U101': '0x6A BQ25180', 'U607': '0x5A DRV2605L', 'U603': '0x35 TMAG5273 (crown)', 'J603': '0x62 MAXM86161 and 0x51 MAX30208 on the back flex', 'J501': 'touch panel'}
+addr = {'U601': '0x20 TCA6416A', 'U606': '0x12 BMM150', 'U602': '0x6B LSM6DSV16X', 'U102': '0x36 MAX17048', 'U101': '0x6A BQ25180', 'U607': '0x5A DRV2605L', 'U603': '0x35 TMAG5273 (crown)', 'J603': '0x62 MAXM86161 and 0x51 MAX30208 on the back flex', 'J501': '0x2E CHSC6540 touch panel'}
 for ref in sorted({r for r, _ in nets.get('I2C_SDA', [])} | {r for r, _ in nets.get('I2C_SCL', [])}):
     sda = ','.join(p for r, p in nets['I2C_SDA'] if r == ref); scl = ','.join(p for r, p in nets['I2C_SCL'] if r == ref)
     w(f'| {ref} | {addr.get(ref, "pull-up or host")} | {sda} | {scl} |')

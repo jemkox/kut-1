@@ -1,4 +1,4 @@
-# KUT-1 status, open items and next steps (updated 2026-12-20)
+# KUT-1 status, open items and next steps (updated 2026-12-22)
 
 The one page to read first after a break, and **the only list of what is
 still open**: every other document points here for that. What to buy and
@@ -22,46 +22,134 @@ fixes for real errors.**
 
 | Part | What it is now |
 |---|---|
-| Main board | **P128** (`hw/watch1/kut1/dfm/P128/`, upgraded from P127 on 2026-12-20): Ø39 × 0.8 mm, 8 layers (`In1/In6` solid GND, `In3` `3V3_AO` + `1V0_SW`, `In4/In5` GND copper-balancing pours outside `U301`), hole-free (clamped rim `r ≤ 18.84 mm`), black mask, ENIG, 191 footprints, 0.12 mm RF feed + 2-pad coax `AE201`, J603 Hirose land pattern. Electrical fixes: true `BQ_SYS` power-path, `U607` on `3V3_AO`, `U608` `100k/100k` `SD_MODE` divider + `100k` `GAIN_SLOT` (3 dB), `U105` forced-PWM (`MODE=BQ_SYS`), `ESP_IO48 → EXP_RST_N`, `D101` removed, 3× parallel `0603` C0G Qi tank (`C801/C814/C815`) + 25 V `C809/C810/C812`, `U606` moved to `(10.5, -12.0)` (25.6 mm from speaker, 20.0 mm from LRA), `U603` moved to `(16.6, 0.0)` near crown. Gerbers `KUT1_P128_JLCPCB.zip`; BOM/CPL `order/` (54 lines, 154 placements, 54/54 LCSC). KiCad ERC **0 errors**, DRC `--schematic-parity` **0 errors / 0 unconnected / 0 parity**, Turkic art **0.0 mm²** courtyard overlap |
-| Case | **A10** (`hw/watch1/cnc/a10/`, audit-fixed 2026-12-20): Ø44.8 body, **13.14 mm thick** (`3.62 mm` PEEK back), 22 mm quick-release lugs, 49.9 lug span. Ti Gr5 (`midcase`, `crown`, `axle`, `badge` thickened to `0.35 mm`, anti-galling PTFE/PEEK `crown_bushing`, 4 Ti PCB rim wire-routing reliefs, `3.90 mm` blind M1.6 tap holes) + natural/tan PEEK back (`SP-1308` shifted to `(-13.1, -2.0, +10°)` with `~0.98 mm` wall to Ø18 window, open-top `back_ch2`/`back_link2`, sealed front acoustic duct above `spk_top`, stepped `Ø1.20/Ø0.70 mm` ≤ 7:1 mic bores, `VG0625002U` LRA relocated to `(-9.5, -12.0)` ~29 mm from `U603`, `0.59 mm` `U702` thermal pad, 3 legacy dead solids removed), **4 × M1.6 × 4 mm** stainless screws, O-ring gland **1.40 × 0.77 mm**. `verify.py` passes with **56 valid solids**, **0 overlaps**, and **all 191 P128 parts** (244 packing solids) |
-| Case weight (case parts only) | **19.8 g** (`15.40 g` Ti Gr5 mid-case + `0.29 g` Ti crown/axle/badge + `4.10 g` PEEK back; ~20.4 g incl. split PEEK carrier halves; `docs/kut1/CASE_DATASHEET.md`) |
-| Crown | Turns (no push, no stem through the wall): Ø0.98 axle in a blind bore, an N52 ring magnet (OD 4.9 × ID 2.84 × 0.82, **diametrically magnetised**) read by **U603 TMAG5273A1 on the board (fitted 2026-12-19)**, driver `esp32/w1esp/w1_crown.c` |
-| Back flex | `hw/watch1/kut1/flex/`: disc behind the rear window (PPG MAXM86161, skin temperature MAX30208, two ICS-43434 mics), tail into J603 with 0.75 mm bends through a caseback pocket. Order package generated (`kut1/flex/order/`, DRC clean, 6/6 LCSC codes); hold ordering until displays arrive after 10 Jan to panelize the display jumper + curved IFA antenna |
-| Display | Tailor Pixels: 1 × TOH143XRT-01CG2 (bench) + 3 × TOH143XRT-01C (final), paid, ship 5 Jan 2027, arrive after 10 Jan. J501 = OK-F302-31115 (bottom contact) at (0, 15.2); the short display jumper is designed after the panels arrive |
-| Cell | Round Ø35 × 4.8 mm envelope (PowerStream GMT483533-PCB / LPR483535 class, ≈530 mAh); quote asked 2026-12-18, no reply yet. J101 = VBAT, GND, NTC (no R106 on P127) |
-| Charging | Pin-free: Würth 760308101208A coil + BQ51003 receiver (3× parallel 0603 C0G tank + 25 V RECT/OUT caps) → BQ25180 charger (4.20 V, **250 mA** `ICHG_CTRL = 0x34`) |
-| Power | Full `BQ_SYS` power-path (P128): TPS63900 buck-boost (3V3_AO, 400 mA), TPS22916 switch (3V3_SW), TPS62841 0.95 V core (forced-PWM `MODE=BQ_SYS`), TPS62840 1.8 V, TLV75512 1.2 V; all loads + 4× 47 µF bulk on `BQ_SYS` (only `J101`, `U102`, `C102/C103/C115` on `VBAT`) |
+| Main board | **P130** (`hw/watch1/kut1/dfm/P130/`, 2026-12-23, open item A0; the rest of this cell describes P129 and still holds except the hole clearance): Ø39 × 0.8 mm, 8 layers (`In1/In6` solid GND, `In3` `3V3_AO` + `1V0_SW`, `In4/In5` GND copper-balancing pours), hole-free (clamped rim `r ≤ 18.84 mm`), black mask, ENIG, 190 footprints, `ESP_ANT` 0.12 mm on `B.Cu` over `In6` GND (0 stubs) + 2-pad coax `AE201`, J603 Hirose land pattern, wide `0.20–0.35 mm` power buses, zero fine-pad via overhangs, via-hole-to-copper ≥ 0.125 mm (204 spots under JLCPCB's 0.20 mm, open item A1). Electrical fixes: `U105` Pin-1/Pin-3 short fixed (`1=GND`, `3=MODE=FPGA_PWR_EN`), `U607` moved to `BQ_SYS` (keeps 250 mA LRA peaks off 400 mA `3V3_AO`), `U608` `R611` DNP + `R615 = 36.5k` (guaranteed Left Mono against internal 100k pulldown) + `100k` `GAIN_SLOT` (3 dB), `U801` `R801 = 390 Ω` (`I_MAX = 447 mA > 400 mA` charger `TMR_ILIM`), `BQ_SYS` nominal cap `83.1 µF` (`< 100 µF` `BQ25180` max) + 2×47 µF on `VBAT`, `C109/C111/C501` upgraded to 10 µF 10 V 0603, `J601` relocated >26 mm from `U606` compass, tight decoupling (`C105/C109/C111/C604 < 2.6 mm`). Gerbers `KUT1_P129_JLCPCB.zip`; BOM/CPL `order/` (100% LCSC verified). **Routing finished 2026-12-22** (`route_pf.py` + `pf8.cpp`): `L103` back beside `U106` (it had drifted to 12.7 mm; now 2.4 mm pad to ball), `C107` back beside `U104` (`placefix.py`), every checked power path 10–91 mΩ. KiCad ERC **0 errors**, DRC `--schematic-parity` **0 errors / 0 unconnected / 0 parity** (3 warnings: silkscreen outlines moved to Fab) |
+| Case | **A10-R2** (`hw/watch1/cnc/a10/`, audit-remediated 2026-12-21): Ø44.8 body, **13.74 mm thick** (`9.82 mm` Ti mid-case + `3.92 mm` PEEK back), extended 22 mm quick-release lugs (`y = ±25.10 mm`, `53.30 mm` span, `1.00 mm` lug tip wall). Ti Gr5 (`midcase` with `0.95 mm` bezel lip, `1.65 mm` rigid PCB clamp shelf, 5 aligned wire/flex channels, blind `M1.6 × 0.35 - 6H` crown thread with `0.50 mm` solid interior wall, `3.90 mm` blind M1.6 tap holes; `crown`; recessed `0.35 mm` `OQ` `badge`) + **316L stainless** `M1.6 × 0.35` threaded `axle` + `0.27 mm`-wall PTFE/bronze `crown_bushing` + natural/tan PEEK back (`0.70 mm` min floor under SP-1308/LRA, `0.74 mm` under coil, ported C-shaped `SP1308_gasket`, sealed `sound_cover.step`, 3×`Ø0.85 mm` ports, stepped mic bores, `VG0625002U` LRA at `(-9.5, -12.0)`, `1.60 mm` coil-to-cell gap, `0.74 mm` compressed `U702` thermal pad, 5-segment PEEK carrier `carrier0..4` + `pad0..4`), **4 × M1.6 × 4 mm** titanium screws, O-ring gland **1.40 × 0.77 mm**. `verify.py` passes with **62 valid solids**, **0 overlaps**, and **all 190 P129 parts** (`U603`→screen `0.35 mm`, 248 packing solids) |
+| Case weight (case parts only) | See regenerated `docs/kut1/CASE_DATASHEET.md` (Ti Gr5 mid-case/crown/badge + 316L axle + natural PEEK back) |
+| Crown | Turns (no push, no stem through the wall): 316L `M1.6 × 0.35` threaded axle (`Ø1.60` journal in PTFE/bronze bushing) in blind `M1.6 × 0.35 - 6H` Ti bore (`0.50 mm` solid interior wall), N52 ring magnet (OD 4.9 × ID 2.84 × 0.82, **diametrically magnetised**) read by **U603 TMAG5273A1**, driver `esp32/w1esp/w1_crown.c` (dual-axis Y+Z wake) |
+| Back flex | `hw/watch1/kut1/flex/` (A10-R2): disc behind rear window (`MAXM86161`, `MAX30208`, 2× `ICS-43434` over enlarged `0.75 mm` NPTH ports), exact `TAIL_UP = 11.6 mm` unfolded tail (`J701` at `y = -27.80`, zero buckling slack), `0.20 mm` power traces, **0 vias in bends, mic arms, or SMT pads**, DRC **0 errors / 0 unconnected**, ERC **0 errors**, PI finger + component stiffeners in `kut1/flex/order/` (6/6 LCSC codes); hold ordering until displays arrive after 10 Jan to panelize display jumper + curved IFA antenna |
+| Display | Tailor Pixels: 1 × TOH143XRT-01CG2 (bench) + 3 × TOH143XRT-01C (final), paid, ship 5 Jan 2027, arrive after 10 Jan. J501 = OK-F302-31115 (bottom contact) at (0, 15.2); `kut1.overlay` sets QSPI `split;` and `CHSC6540` touch at `0x2E` |
+| Cell | Round Ø35 × 4.8 mm envelope (PowerStream GMT483533-PCB / LPR483535 class, ≈530 mAh); quote asked 2026-12-18, no reply yet. J101 = VBAT, GND, NTC (no R106 on P129) |
+| Charging | Pin-free: Würth 760308101208A coil + BQ51003 receiver (3× parallel 47 nF 50 V 0603 tank, `R801 = 390 Ω` + `R802 = 196 Ω` → `I_MAX = 447 mA`, 25 V RECT/OUT caps) → BQ25180 charger (`4.20 V`, `150 mA` `ICHG = 0x2A`, `400 mA` `TMR_ILIM = 0x4C`) |
+| Power | Full `BQ_SYS` power-path (P129): `BQ_SYS` total cap `83.1 µF` (`< 100 µF` `BQ25180` max) + 2×47 µF bulk on `VBAT`; `C109/C111/C501` 10 µF 10 V 0603; TPS63900 (`3V3_AO`, 400 mA), TPS22916 (`3V3_SW`), TPS62841 (`1V0_SW`, 0.95 V, pin 1 `GND`, `MODE = FPGA_PWR_EN` forced-PWM), TPS62840 (`1V8_SW`), TLV75512 (`1V2_SW`), `U607` (`DRV2605L`) & `U608` (`MAX98357A`) on `BQ_SYS` |
 | Sensors | LSM6DSV16X 0x6B, **BMM150 0x12** (fixed 2026-12-19, was 0x10 in firmware), MAX17048 0x36, TMAG5273 0x35, TCA6416A 0x20, BQ25180 0x6A; back flex MAXM86161 0x62, MAX30208 0x51 |
 | Haptics, audio | **Vybronics `VG0625002U` LRA** (`Ø6.0 × 2.6 mm`, `0.55+ Grms`, `260 Hz`, `0.7 Vrms`, upgraded 2026-12-20 in the deepened `Ø6.7 × 2.9 mm` PEEK pocket — 4.6× stronger than `VG0415001W`, `DRV2605L` `w1_haptic_lra0625`); `MAX98357A` + **Soberton `SP-1308`** speaker (380 Hz Butterworth HPF + soft-knee limiter in `w1_audio.c` + `src/audio.c`) |
 | Strap | The leather design in the collection photo (crown, stars, runes, chevrons, two keepers, wide buckle), modelled in `hw/watch1/render/strap_real.py`. The older `kam/leather/patterns.py` art (with the ibex) is not the strap any more; its outlines and holes are still used |
 | Renders, viewer | Cycles renders in `hw/watch1/render/out/` (copied to the phone's `Download/KUT1/`), three.js viewer `hw/watch1/viewer/` |
 | Drawings | `hw/watch1/drawings/case/` and `pcb/` (2026-12-18). `KUT-1_drawings.pdf` is the OLD 6-layer/donor set: do not send it to a shop |
-| Firmware | ESP32 (Zephyr): charger, crown, haptics (`VG0625002U`), touch, Lite face, BLE phone link, MCUboot OTA (early-boot 10 s WDT + confirmed only after BT + first main-loop pass), and all six B8 pure-C11 drivers (`w1_imu`, `w1_compass` @ 0x12, `w1_gauge`, `w1_ppg`, `w1_temp`, `w1_audio`) PC-tested (`tests/esp32/test_*`) AND wired into `esp32/src/sensors.c`, `src/audio.c`, `src/main.c`, and `src/phone.c`. Builds on the PC only (no Zephyr on the phone); nothing has run on KUT-1 hardware |
+| Firmware | ESP32 (Zephyr): charger, crown, haptics (`VG0625002U`), touch, Lite face, BLE phone link, MCUboot OTA (early-boot 10 s WDT + confirmed only after BT + first main-loop pass), and all six B8 pure-C11 drivers (`w1_imu`, `w1_compass` @ 0x12, `w1_gauge`, `w1_ppg`, `w1_temp`, `w1_audio`) PC-tested (`tests/esp32/test_*`) AND wired into `esp32/src/sensors.c`, `src/audio.c`, `src/main.c`, and `src/phone.c`. Builds on the phone too (`make esp32_build_kut1`; Zephyr is in `~/tools`, slow); nothing has run on KUT-1 hardware |
 | Not done | No board, case or flex ordered; no KUT-1 hardware built; public `main` synced to `github.com/jemkox/kut-1` (2026-12-20); `watch1` stays local |
 
 ## Open items
 
 ### A. Before ordering
 
-1. **Main board: JLCPCB (decided 2026-12-19), payment (user).** Cart
-   **Y3-14333003A**, 191.05 USD (≈153 with coupons), 5 bare boards, unpaid.
-   Known risk: ≈200 spots are 0.02–0.07 mm under JLCPCB's 0.20 mm
-   via-hole-to-copper rule, and their review comes after payment; if they
-   bounce it, ask for an engineering waiver on those spots (Sunkey,
-   0.13 mm accepted, stays the fallback). The U603 change needs no new
-   Gerbers. **Re-upload the zip before paying:** on 2026-12-19 the
-   silkscreen art was moved off the parts (it sat under the PSRAM BGA U401
-   and the display connector J501), so `P127/KUT1_P127_JLCPCB.zip` changed
-   (silkscreen layers only; copper, mask, paste and drills identical) and
-   the cart still holds the old one. Rebuild with `kut1/dfm/p127_gerbers.sh`.
-2. **Case in titanium Gr5 (decided 2026-12-19) through PCBWay:** the
-   sponsorship application asks for the titanium case; PCBWay's online form
-   prices the Gr5 caseback only ($55.46; the back is PEEK in our design, so
-   that number is just a reference), the mid-case, crown and axle are RFQ,
-   and the 2026-12-18 follow-up email asking for all parts in titanium is
-   waiting. Send the **new** `midcase.step` (O-ring gland 1.40 mm since
-   2026-12-19); PEEK back from PCBWay or Weerg (€103.47). Then anodise the
-   titanium parts ourselves (bronze-gold, A12).
+000. **Audit from the files, 2026-12-23 evening.** Passed: DRC/ERC/parity of board and flex, order files against
+   the board (152 parts, 712 holes), pin tables of 12 chips against datasheets (BQ51003 partly; the rest not re-read), FPGA supply balls, J603 opening side
+   and pin 1 (Hirose drawing), flex-to-board pin order, case `verify.py`, 14 firmware host tests, 16 since 2026-12-24 (UBSan;
+   ASan cannot run on the phone). Found:
+   - **Compass and crown magnet:** the diametric crown magnet puts about 200-330 uT on U606 and that field turns with
+     the crown; Earth's is 25-65 uT. One fixed offset cannot work. Firmware must subtract K x (Hall Y, Z) from
+     U603, K found in a calibration that also turns the crown. No board change.
+     **Written 2026-12-24** (`w1esp/w1_magcal.c`, `test_magcal.c`): two steps per watch, `sens compass crown` (watch
+     still, turn the crown 15 s), then `sens compass turn` (turn the watch every way, 25 s), kept in NVS `w1/mag`.
+     In the PC model the heading error is 2.5 deg rms, 8 deg worst, held flat (without it: any direction). The
+     crown sensor's magnet temperature compensation is off now, so that the ratio holds when the watch warms.
+     Also fixed: the heading was that of 3 o'clock (the BMM150's y), 90 deg off; now 12 o'clock.
+     On the bench: check the axis signs of U603 and U606 (taken from the datasheets' drawings). The compass
+     app still needs a screen for the two steps, and tilt correction.
+   - **Screw torque was too high for PEEK:** 0.06 N·m now (`SERVICE_AND_FINISH.md`). Crown axle needs threadlocker.
+   - **Crown knock:** about 30 N sideways on the crown's edge bends the 316L axle. Buy 2-3 axles.
+   - **No heat cut-out:** nothing stopped a game when the watch is hot (56 C cell flat out in 35 C air).
+     **Written 2026-12-24** (`w1esp/w1_heat.c`, `src/heat.c`, `test_heat.c`): ESP32 at 60 C, back at 43 C, or the
+     cell's NTC out of range while warm, three readings in a row (10-15 s) -> the game is saved and the FPGA stays
+     off until under 50 C / 40 C; ESP32 at 75 C -> the BQ25180 cuts the power (only the charger wakes it). In the
+     heat model a game in 35 C air stays at 42 C under the ESP32, so normal play does not trip it. On the bench:
+     check the ESP32's reading against a thermocouple on the cell.
+   - **TP101 (VBAT) and the other back pads face the cell, 0.65-0.70 mm away:** Kapton over the board's back.
+   - **The cart has bare boards.** FPGA, 0.4 mm WCSPs and 0201 parts are not for hand soldering: order 2 assembled.
+   - U701: buy MAXM86161**A**EFD+T from Mouser/DigiKey as `ORDER_NOTES.md` says; C3178309 is the old non-A part,
+     stock 0. Pins, land and I2C address checked: the same on both.
+00. **Simulated 2026-12-23 (`hw/watch1/sim_p130/`), nothing measured:**
+   - **Caseback microphone floor fixed 2026-12-23:** the Ø1.20 counter-drills left 0.17 mm of PEEK; raised
+     0.35 mm, now 0.52 mm (0.42 mm under the Ø0.70 bore). A10 rebuilt, `verify.py` passes. CalculiX, 50 N
+     finger press there: 42 -> 23 MPa.
+   - **PCBWay refused the caseback a second time (seen 2026-12-23): "not suitable for CNC, 3D printing
+     recommended"**, no feature marked. Fixed file and drawing uploaded the same day ("Subject to audit"), Rico
+     asked for limits. Then made easier to machine
+     (user agreed, **no ECG**): 14 sharp inner corners now R0.5 (one R0.4), slots 1.10 mm, 4 outer corners by a
+     drawing note. `verify.py` and `cradle.py` pass, peak stress at 5 ATM 131 -> 83 MPa. Uploaded 2026-12-23, in review.
+   - Second programs agree: CalculiX heat within 3 C, ngspice drops within 2 mV. CalculiX at 5 ATM: 48 MPa,
+     back moves 0.43 mm (no window stiffness). Hard drop on tile, worst case: over PEEK's strength, may crack.
+   - **Charging at 250 mA is too warm:** cell 43-50 C in a 25 C room (Li-Po limit 45 C). 150 mA: 37-41 C.
+     `w1_charger.c` set to 150 mA 2026-12-23 (about 3.5-4 h); fit the cell's NTC before the first charge.
+   - Heat on the wrist: game 37 C cell, 39 C FPGA; everything flat out in 35 C air 56 C cell (do not sustain).
+   - Copper: VBAT 85 mV at 0.97 A (P129 88 mV), BQ_SYS 43 mV, FPGA core 1.5 mV at 0.3 A.
+   - Water: 3 ATM bends the front sapphire 0.10 mm, onto the display; 5 ATM 0.16 mm. Not for diving.
+   - PSRAM lines: CE_N rang to 2.4 V on 1.8 V at DRIVE=8. **Fixed 2026-12-23:** `watch.cst` DRIVE=4 on the
+     PSRAM and display outputs, 1.81 V peak in ngspice, slowest edge delay 0.9 ns. Pad impedances are estimates.
+   - **Second round, 2026-12-23** (`drill_mc.py`, `power.py`, `power2.py`, `sig.py`, `lcd.py`, `vox.py` + `fdtd.cpp`):
+     - Drilling, 20,000 boards per case, all 8,755 hole-to-copper gaps under 0.30 mm: no short at good or typical
+       alignment, 0.01 % of boards at poor (3 sigma 0.075 mm layer, 0.05 mm hole), 0.1 % with the hole also
+       0.05 mm larger. A gap under 0.05 mm: 0.09 % typical, 2.3 % poor. The tolerances are assumed;
+       JLCPCB publishes no layer alignment figure.
+     - Power-up: 1V0, 1V8, 1V2 and 3V3_SW settle within 2 ms in all three timing cases, 3V3_AO dips to 3.24 V at worst.
+     - Battery peak with everything on: 0.83 A at 0 dBm Bluetooth (as built), 1.09 A at full radio power and
+       full sound. The BQ25180 limit is 1 A, and repeated trips keep the battery off until a charger is
+       connected: **never raise the radio power (or add Wi-Fi) without lowering the sound.**
+     - Display lines rang to 4.3 V / -1.0 V at full drive (no series resistors): ESP32 now CAP_1 (`hal.c`),
+       FPGA DRIVE=4. Full firmware build passes. Crosstalk at most 0.03 V.
+     - The FPGA tools accept DRIVE=4 (small test design on the same pins, placed and packed; bitstream differs from
+       DRIVE=8). `make watch_bitstream` named the wrong chip (GW5A-25) and would have failed: now GW5A-25A.
+     - Antenna (own rough FDTD, assumed ground and feed, coarse grid, not fully rung down): about 17 % radiated
+       on the wrist (-7.7 dB), 22 % off it. Tuned about 10 % high (2.7 GHz); an arc to about 160 deg instead of 156 would
+       centre it. Do not change the caseback pocket for this: tune with C210 / L201 and a NanoVNA.
+0. **P130 replaces P129 for ordering (2026-12-23).** `kut1/dfm/P130/`: rerouted at 0.20 mm hole to
+   copper, 0 open, 0 parity errors, 712 vias. 53 pairs stay at 0.151-0.195 mm, nearly all at 0.4/0.5 mm
+   ball-grid pads. **P129 really had 535 of 706 holes under 0.20 mm**; "204" was KiCad's report limit
+   (use `--all-track-errors`). C308 and C309 now 1.8 and 2.9 mm from the FPGA's 3.3 V balls, C320 near
+   X301. LCD_TE was already wired (J501.21 to U501 to U301.F5): firmware only. High-current tracks at
+   least 0.20 mm except short pieces at U801. JLCPCB (Fairy, 2026-12-23): under 0.20 mm they may trim
+   copper, wants 0.17 mm at the BGA and "Confirm Production File" on the order; new files sent to her.
+   PCB drawings redone for P130.
+1. **(P129, replaced by item 0: order P130, not this.) Main board at JLCPCB (decided 2026-12-19), waiver then payment (user).**
+   Cart **(cart no.)** (191.05 USD, ≈153 with coupons, 5 bare boards, unpaid)
+   still holds the old **P127** file: replace it with
+   `P129/KUT1_P129_JLCPCB.zip` (finished 2026-12-22). Known risk, the same as
+   P127: 204 spots are 0.125–0.20 mm from a via hole to other copper, under
+   JLCPCB's written 0.20 mm minimum, and their review comes after payment. Asked
+   Fairy (JLCPCB) for the waiver with the P129 files 2026-12-23, waiting. Sunkey accepts 0.13 mm, but the user
+   declined its quote as too expensive on 2026-12-22, so there is no
+   agreed fallback.
+2. **Case in titanium Gr5 (decided 2026-12-19) through PCBWay: 4 of 5 files
+   rejected at review, 2026-12-21.** Submitted 2026-12-21, $271.94 before
+   discount and shipping: midcase (order no.), crown (order no.), badge
+   (order no.), axle (order no.), back (order no.). **Only the crown
+   passed.** Reasons (read 2026-12-22): **back**, faceted pocket wall: fixed,
+   re-uploaded with its drawing 2026-12-22, in review again; **midcase**, blind M1.6 threads too small, suggests through
+   M2.5: asked Rico
+   2026-12-22 (service45@pcbway.com), waiting; **axle** and **badge**, too small to
+   make: they cannot grow inside the approved crown. Asked Rico for another
+   process; if no: axle = standard M1.6 low-head steel screw, about 3.5 mm,
+   head under Ø2.84 (hidden under the badge), and badge laser-cut from
+   0.15 mm **titanium** sheet. **Material rule (user, 2026-12-22): on the visible side only titanium and PEEK** (besides the display glass and sapphire). Hidden parts may be another material. So the four case screws are titanium
+   too. Do not pay for the crown until this is settled. No drawing
+   was attached and threads were set to "No". Files, form settings and the
+   draft message: `hw/watch1/cnc/a10/pcbway_resubmit/`.
+   **Own fault found 2026-12-22 and fixed, new `axle.step` uploaded 2026-12-23, in the review queue:** the
+   thread was modelled as a Ø1.22 pin, too thin to cut M1.6 on (now a Ø1.58
+   blank), and the thread could not pass the bushing (Ø1.52) and washer
+   (Ø1.56). Now journal Ø1.60, bushing bore Ø1.64, washer bore Ø1.68. The
+   crown is unchanged.
+   **Sponsorship form submitted 2026-12-23** (server answered Success), waiting for
+   the decision; do not pay for any part before it. Rico told the same day that the
+   corrected caseback is uploaded.
+   **Sponsorship (Evan, 2026-12-21/22):** Future Innovators Program, 50 % off,
+   up to USD 200, without components, shipping and tax. Introduction, progress and
+   order numbers emailed to Evan 2026-12-22. Still to do (user): the
+   form at pcbway.com/project/sponsor/future-innovators-program.html with proof
+   of student status; text in `hw/watch1/PCBWAY_APPLICATION.md`. Order numbers
+   can be updated later. Then anodise the titanium parts ourselves
+   (bronze-gold, A12). Older quotes, for reference:
    **PCBWay reply 2026-12-19 (Rico):** no email quotes; submit the
    inquiry through their online CNC form with all requirements in the
    remarks (parts: Ti Gr5 midcase, crown, axle, badge, bead blast, no
@@ -89,6 +177,19 @@ fixes for real errors.**
    €463.25, two sets €686.58, five sets €1,181.85. The 0.18 mm badge has no
    instant price (manual request). Crown, axle and back were priced at
    ISO 2768 medium, no finish.
+   **ECG fit study, 2026-12-23 (user asked for it now; not applied to the order files):**
+   `cnc/a10/ecg_study/`. MAX86176 is out: it needs external LEDs and photodiodes.
+   Instead ST1VAFE3BX (2 x 2 x 0.74 mm, I2C 0x18, 1.62-3.6 V, about 50 uA) beside the
+   MAXM86161, so P129 stays as it is (3V3_AO and I2C on J603; polled, no interrupt pin
+   free). Two bare titanium wrist contacts: (13.0, 1.0) dia 4.8 and (6.6, 14.6) dia 3.6,
+   M1.2 clamp or bond inside; finger contact = titanium mid-case through a spring in a new
+   slot of the PEEK carrier. No overlaps with the 62 solids, walls 1.02 mm to the
+   mic pocket and 0.78 mm to the case edge, 0.85 mm to the cell. Simulated chain finds
+   every beat with up to 60 mV electrode offset; 250 mV clips (keep all contacts the same bare titanium).
+   Open: how the contacts are made and sealed, the flex layout, the driver, a real test.
+   Keeps the option open at no cost: crown bushing in **bronze, not PTFE**
+   (conducts crown to axle to mid-case), and mask the finger spot and the
+   hidden contact points when anodising (the oxide insulates).
 3. **Display jumper and J501** (after the panels arrive, after 10 Jan):
    check pin 1 and where the receptacle opens on the sample, then draw the
    jumper on the flex order (or choose a top-contact J501 so the jumper is a
@@ -105,18 +206,25 @@ fixes for real errors.**
    same flex panel, and ask the fab about the 0.75 mm bend radius, 0.64 mm
    lead-in to J603, and open vias in U702 pads 8/9).
 5. **Assembly order (LCSC codes added & stock-checked 2026-12-20):**
-   `dfm/P127/order/watch1-bom.csv` now has live-verified `LCSC Part #` on all
-   55 lines (`p127_order.py`); zero/low-stock passives (`C116–C119`, `C804/807`,
+   `dfm/P129/order/watch1-bom.csv` has `LCSC Part #` on all 54 lines
+   (`p129_order.py`); zero/low-stock passives (`C116–C119`, `C804/807`,
    `C805/808`, `R101`, `R103`), `U104` (`C2680319`), and `U107` (pin-compatible
    `TLV75512PDQNR` `C2867150`) switched to in-stock JLCPCB parts. Consign or
    Global-Source: `U401` (`APS512XXN-OBR-BG`, `C19171082`, 0 stock), `J501`
-   (`OK-F302-31115`, 4 free from Tailor Pixels), and `U106` (`TPS62840YBGR`,
-   `C2071139`, only 1 in stock at JLC). C801/C802 hand-soldered after coil
-   measurement; check every rotation in JLCPCB's preview.
+   (`OK-F302-31115`, 4 free from Tailor Pixels); `U106` is back in stock
+   (3,248). **Corrected 2026-12-22:** `C809/C810/C812` pointed at a **10 V**
+   part (`C19702`) on a node that can reach 15 V, now `C96446` (25 V);
+   `R105` (FPGA core voltage) and `R802` were nearly out of stock, now
+   `C423613` and `C49653677`. Watch the stock of `X301` (106), `Y201` (110;
+   same size and 9 pF: `C96341`, `C383842`), `U105` (201). On the flex,
+   `U701` and `U702` are scarce.
+   C801/C802/C814/C815 are hand-soldered after the coil measurement; check
+   every rotation in JLCPCB's preview. **47 nF C0G does not exist in 0603 at
+   JLCPCB (smallest is 1206):** use 47 nF 50 V **X7R** 0603 (`C107093`), as
+   TI's board for the sister chip BQ51013C-Q1 does.
 6. **Cell:** wait for PowerStream; ask for the NTC lead on J101.3 (else
    `CONFIG_W1_CHG_NO_NTC` or 10 kΩ J101.3–GND) and whether it is 3.7 V or
-   LiHV (sets VBAT_CTRL). **0.95 mm** coil-to-cell gap (widened from 0.15 mm by
-   the +0.80 mm PEEK back on 2026-12-20) and 0.65–0.70 mm cell-to-board gap:
+   LiHV (sets VBAT_CTRL). **1.60 mm** coil-to-cell gap (`verify.py`) and 0.65–0.70 mm cell-to-board gap:
    still confirm end-of-life thickness with PowerStream.
 7. **Crown magnet:** buy the Ø4.9 × Ø2.84 × 0.82 N52 ring **diametrically
    magnetised**; an axial one gives no signal.
@@ -133,8 +241,8 @@ fixes for real errors.**
 9. **Speaker (chosen & modelled in A10 2026-12-20; DSP done):** **Soberton
    `SP-1308`** (`13.0 × 8.0 × 2.50 mm`, `6 Ω`, `800 mW`, `90 dB SPL`,
    `400 Hz–20 kHz`, ~$3.55 on DigiKey), natively driven by `MAX98357A`.
-   `back.step` deepened by `+0.80 mm` (`3.62 mm` back, `13.14 mm` total watch;
-   also widens the Qi coil to battery swelling gap from `0.15` to **`0.95 mm`**!)
+   `back.step` deepened by `+0.80 mm` (now `3.92 mm` back, `13.74 mm` total watch,
+   `1.60 mm` coil-to-cell gap)
    with: (a) `0.5 mm` Poron front gasket (`SP1308_gasket`, compressed to
    `0.25 mm`) sealing the top sound face to the vent duct; (b) `~250 mm³`
    connected sealed PEEK back chambers; (c) 3 × **`Ø0.85 mm`** side ports
@@ -150,13 +258,13 @@ fixes for real errors.**
 12. **Anodising (ours):** a 0–30 V bench supply, baking-soda or TSP
     electrolyte, titanium wire hangers; bead-blast and degrease, no HF etch.
     Find the bronze-gold voltage (roughly 10–17 V, alloy-dependent) on a
-    **Gr5 scrap** first; do mid-case, crown and axle in one batch so they
-    match. Edges wear back to grey over time: re-anodise when needed.
-13. **Carrier ring (added to quote/shopping 2026-12-20):** A10 has a split
-    carrier ring (`carrier0/1`, two identical 180°-symmetric halves,
-    14.3 × 38.0 × 5.05 mm, 2 × 0.23 cm³) and two compliant pads (`pad0/1`,
-    0.20 mm thick) that hold the board's rim from below. `carrier0.step`
-    (Qty 2 per set, natural PEEK or POM) is now in `cnc/a10/QUOTE_REQUEST.md`,
+    **Gr5 scrap** first; do mid-case, crown and badge in one batch so they
+    match. **Never the axle: it is steel and would corrode in the bath.** Edges wear back to grey over time: re-anodise when needed.
+13. **Carrier ring (added to quote/shopping 2026-12-20):** A10-R2 has a
+    carrier ring in five different segments (`carrier0..4`, 5.05 mm high) and
+    five compliant pads (`pad0..4`, 0.20 mm thick) that hold the board's rim
+    from below. One of each per watch (natural PEEK or POM), in
+    `cnc/a10/QUOTE_REQUEST.md`,
     and the pads (+ crown thrust washer) are in `SHOPPING.md`. Still needs to
     be ordered alongside the case.
 14. **Opening the case (serviceability — documented 2026-12-20 in
@@ -167,7 +275,7 @@ fixes for real errors.**
     stressing the tail**, and `J603` sits on `F.Cu` behind the cell. Finish
     bring-up, USB flashing, and BLE OTA with the case open (B1); if opening
     later, hinge from 6 o'clock (≤ 3 mm lift at 12 o'clock). Use **copper-free
-    nickel/PTFE anti-seize on the M1.6 stainless screws in Gr5 Ti every time**
+    nickel/PTFE anti-seize on the M1.6 titanium screws in Gr5 Ti every time**
     (0.12–0.15 N·m); fallback if galled: M1.6 × 1.5D stainless Helicoil.
 15. **Anodising touch-ups (test plan written 2026-12-20 in
     `docs/watch1/SERVICE_AND_FINISH.md`):** step-by-step **brush/pen anodising**
@@ -184,12 +292,18 @@ fixes for real errors.**
    long FPGA loads and NAND erases must stay under 10 s) **before** gluing
    the cell or closing the case.
 2. **Power:** bring up rail by rail on a current-limited supply. TPS63900
-   400 mA total and four 47 µF VBAT capacitors (≈30–40 µF at 4.2 V): don't
-   fire PPG pulses, BLE TX and NAND writes together. 10 mA termination cannot
-   happen while awake (loads on VBAT); the 6 h timer ends the charge.
+   400 mA total and two 47 µF VBAT capacitors (≈15–20 µF at 4.2 V): don't
+   fire PPG pulses, BLE TX and NAND writes together, and never turn Wi-Fi on
+   (its 340 mA bursts plus the rest go past 400 mA; simulated 2026-12-22: the
+   3.3 V rail then collapses). **Battery limit:** everything at once is about
+   0.90 A at 3.7 V and 0.97 A at 3.4 V, and BQ25180 cuts the battery at 1 A
+   typical; 4–7 trips in 2 s keep the watch off until it is on the charger.
+   Measure it; if it comes near, set `CHARGECTRL1` to `0x93` (1.5 A) once the
+   cell's own limit is known. The charge ends at 15 mA;
+   on P129 the loads are on BQ_SYS, so they no longer hide that point.
 3. **Crown:** log `crown: magnet learned (Y…, Z…)` to see the real field
-   swing (estimate 2–4 mT); check the display does not touch U603 (0.05 mm
-   at TI's maximum package height, ≈0.3 mm typical); add 100 nF across U603
+   swing (estimate 2–4 mT); check the display does not touch U603 (0.35 mm
+   at TI's maximum package height); add 100 nF across U603
    pins 4–2 if readings are noisy; check wake-on-turn; check the compass
    heading with the crown magnet, LRA and coil near.
 4. **Display:** pin 1 through the jumper; the panel is mounted turned 90°:
@@ -218,12 +332,16 @@ fixes for real errors.**
    0x36), `w1_ppg` (MAXM86161 0x62: 31 mA range lock + 25 mA cap), `w1_temp`
    (MAX30208 0x51: high-Z GPIO0 0x51-safe), `w1_audio` (380 Hz Butterworth HPF
    + soft-knee limiter for SP-1308). Remaining for bring-up on real hardware:
-   Zephyr thread glue (`esp32/src/`), panel TE sync, `img` shell commands for
-   NAND image writer, and NAND images over BLE.
+   panel TE sync and NAND images over BLE.
 9. **Light sleep on KUT-1:** measure the ESP32's own current on VBAT (the
    updated C5 model assumes 1.9 mA BLE light sleep, 2.20 mA total sleep floor;
    see `BATTERY.md` checklist); confirm the expander's INT clears cleanly after
-   its inputs are read.
+   its inputs are read. The console must show neither `32 kHz XTAL not found`
+   (the board then does not start: remove the `&clock` block in
+   `kut1.overlay`) nor `fall back to main XTAL`.
+10. **Bluetooth update (fixed 2026-12-22, prove it on the bench):** it needs a
+    phone paired with the code the watch shows. Pair, restart the watch,
+    then update: the pairing must survive.
 
 ### C. Outside the watch boards
 
@@ -251,21 +369,21 @@ All pre-hardware CAD, order-file, BOM/LCSC, battery-model, serviceability,
 anodising-plan, and B8 sensor/audio driver work is **complete**. Only
 audit, ordering, external replies, and post-hardware bring-up remain:
 
-1. **Human audit (A11):** final second-opinion review of P127 schematic &
+1. **Human audit (A11):** final second-opinion review of the P129 schematic &
    power tree before paying.
-2. **Order main board (A1):** re-upload `P127/KUT1_P127_JLCPCB.zip` to
-   JLCPCB cart Y3-14333003A, review BOM/CPL preview (A5, consign U401/J501 +
-   U106), and pay.
-3. **Case & mechanicals (A2, A7, A13):** await PCBWay sponsorship reply,
-   re-upload updated `back.step` (2026-12-20, `+0.80 mm` for SP-1308), submit
-   and pay; buy diametrically magnetised crown ring magnet + SP-1308 speaker +
+2. **Order main board (A1):** ask JLCPCB for the hole-clearance waiver, then
+   replace the old P127 file in cart (cart no.) with
+   `P130/KUT1_P130_JLCPCB.zip`, upload `P130/order/watch1-{bom,cpl}.csv`,
+   review the preview (A5, consign U401/J501), and pay.
+3. **Case & mechanicals (A2, A7, A13):** wait for PCBWay's answer on the
+   mid-case, axle and badge and for the caseback review (or start the ECG
+   redesign if they refuse it); fill in the sponsorship form; buy diametrically magnetised crown ring magnet + SP-1308 speaker +
    Taoglas FXP75 backup + Poron gasket + FKM O-rings + pads/washer.
 4. **After 10 Jan (A3, A4):** inspect Tailor Pixels display sample, draw
    display jumper + curved 2.45 GHz IFA antenna onto the A4 flex order panel,
    and order back flex.
-5. **Bring-up (B1–B9):** flash out of case, prove BLE OTA + watchdog, run
-   `BATTERY.md` VBAT checklist, wire B8 drivers into `esp32/src/` on PC Zephyr
-   build, and tune antenna + Qi coil.
+5. **Bring-up (B1–B10):** flash out of case, prove BLE OTA + watchdog, run
+   `BATTERY.md` VBAT checklist, and tune antenna + Qi coil.
 
 ## How to rebuild and check
 
@@ -277,6 +395,46 @@ top-level `README.md` ("Running it"); `make watch_timing` is the timing
 check that matters for the watch.
 
 
+## Full audit, 2026-12-22 (P129, A10-R2, firmware, FPGA)
+
+Fixed (firmware changes are not run on hardware):
+
+| Where | What was wrong |
+|---|---|
+| `esp32/patches/hal_espressif-light-sleep.patch` | corrupt since the 32 kHz change: `make esp32_build_kut1` could not start. A tree with the old version needs that one reversed first (`git -C ~/tools/modules/hal/espressif checkout -- .` if nothing else was changed there), on the PC too |
+| `kut1.overlay` | the 32 kHz crystal was asked for as the Bluetooth sleep clock but never selected; the fall-back then forbade light sleep: about 15 h a charge instead of 4 days |
+| `lite.c`, `kut1.conf` | the screen only dimmed; only a side button could turn it off, and A10 has none. Off after 30 s (`CONFIG_W1_SCREEN_OFF_S`; "NO DIM" keeps it on) |
+| `phone.c`, `prj.conf` | Bluetooth updates ask for a pairing with a code, and nothing showed one: they could never have worked, and the USB pads are under the cell. Code on the face now, pairing kept over a restart |
+| `phone.c` | advertised every 30–60 ms for as long as the phone was away (about 3–8 mA against a 2.2 mA sleep floor); 1 s after 30 s now |
+| `main.c` | the contract's low-battery shutdown did not exist: at 3.4 V a game is saved and left, and the FPGA stays off until 3.55 V |
+| `i2s_bus.h` | speaker and microphones each had their own copy of the "shared" lock |
+| `p129_order.py`, BOM | C809/C810/C812, R105, R802 (A5) |
+| `tb/aps_psram_model.sv` | `make psram_test` failed on Verilator 5.032 by swallowing long delays; the controller itself is right |
+
+Added 2026-12-23, built and tested against a model of the chip, not on hardware:
+
+- **Power off** (Tools page, asks first): BQ25180 shutdown mode, about 15 nA.
+  Only the charger wakes the watch; refused while it is on the charger.
+- **Second watchdog:** `WATCHDOG_SEL` 01, a full power cycle after 160 s without
+  I²C to the charger (polled every 5 s). Prove on the open board: that it also
+  fires on battery with `EN_PUSH` 0, that an update's image swap stays under
+  160 s, and that flashing over USB (the chip not polled) finishes in time.
+
+Possible upgrades, not done (the design is frozen):
+
+- **Phone link:** the serial service takes writes without pairing; asking for
+  the paired link needs a change on the phone side too. Updates already ask
+  for it (`PERM_RW_AUTHEN`), but the images are not signed.
+- **Next board:** more 3.3 V decoupling at the FPGA (nearest is 8.6 mm away),
+  the display's TE line, ECG with the caseback redesign.
+
+Checked and passing: DRC, ERC, parity, the placement file against the board,
+power-chip pinouts against their datasheets, `check_design`, `fpga_check`,
+`interface_check`, `verify.py`, `cradle.py`, the 14 firmware tests, the KUT-1
+firmware build, and the CPU, memory, display, graphics, Game Boy (101 of 101)
+and boot-from-NAND simulations. Not run: `zb_test` (needs `spike`), the
+address sanitizer (this phone's kernel), and anything on hardware.
+
 ## Log, 2026-12-15 to 2026-12-19
 
 Dated entries as they were written (newest facts are in the tables above; where they differ, the tables win).
@@ -286,7 +444,7 @@ Dated entries as they were written (newest facts are in the tables above; where 
 **Fab replies, 2026-12-17.** JLCPCB (Fairy): the minimum via-hole-to-copper is 0.20 mm for a 0.15 mm drill, so P126 as designed is not accepted; minimum order 5 pcs; a PDF quote comes from uploading to the website and downloading the PI of an unpaid order. PCBWay (sales): wants an account, then a sales representative follows up with the quote and DFM feedback. Sunkey has not answered. **PCBWay quote, 2026-12-17:** the Advanced PCB form (the Standard form disables 8 layers at 0.8 mm) with P126 as 39×39 mm, 8L, 0.8 mm, 4/4 mil, 0.15 mm drill, matte black, white silk, ENIG 2U", vias resin-filled and capped gives US$591.01 for 5 pcs (11–12 days) plus US$26.55 DHL (price to the US default, Italy not set; "subject to review"). It sits unpaid in the cart as order W1209772AS1V1 with `KUT1_P126_RFQ_ONLY.zip` uploaded for review; nothing is paid. **Case price, JLCCNC instant quote, 2026-12-17 (mid-case only, `cnc/a10/midcase.step`):** 304 stainless, no finish, US$177.90 for 2 and US$420.95 for 5; aluminium 6061 with bead blast and anodize, US$42.71 for 1. Not yet quoted: the back, crown, axle, carrier and badge. **JLCPCB instant quote (calculator, no file, 2026-12-17):** Ø39 (39×39 box), 0.8 mm, black, white silk, ENIG 1 U", 5 pcs: 6 layers US$81.90, 8 layers US$139.90, before via-fill and tight-drill extras, which depend on the file. JLCPCB's minimum is 5 pieces; PCBWay's cheapest 8-layer quote was US$591.01. **Case, one set, JLCCNC instant quotes, 2026-12-17 (quantity 1, no finish):** mid-case 304 stainless US$101.26 (aluminium 6061 with anodize US$42.71); caseback POM black US$30.63; crown 304 stainless US$49.10; axle 304 stainless US$40.70; badge needs a manual quote. All-stainless set about US$222 plus the badge; aluminium mid-case and axle (US$18.04) with the POM back and stainless crown about US$140 plus the badge. JLCCNC shows US$20 and US$30 coupons. **Sunkey replied 2026-12-17** with a PDF quote (about US$550 for 5 pcs, the same price for 1, 3 or 5; read from the user, not by me), so it is no cheaper than PCBWay; **JLCPCB is the sponsor and the plan**, so P126 is being respun to JLCPCB's published limits: via hole to track or inner copper 0.20 mm, 0.15 mm drill with 0.25 mm land (epoxy filled and capped by default on 6+ layers), tracks 0.09/0.09 mm, copper 0.2 mm from the routed edge. At 0.20 mm P126 has 203 hole-clearance errors (142 tracks, 58 zone fills, 3 pads) and nothing else; `dfm/jlc_fix.py` is the first attempt at fixing them. JLCCNC: only 304 stainless, no titanium or 316L in the instant quote; a manual request for both was started on their site on 2026-12-17 but I could not confirm it was sent. **Mid-case wall check, 2026-12-17 (slices of `cnc/a10/midcase.step`, 0.25 mm steps):** from z 0.85 to 8.35 mm less than 3% of the material is thinner than 1.0 mm, so the body is machinable in 304 or 316L. Two places are thin: the bottom 0.6 mm (about 25–40% of the section is under 0.8 mm wide) and the top shoulder lip above z 8.6 mm (all of it under 0.8 mm wide, under 0.6 mm at z 9.35). Ask the shop about both, above all for titanium; widening the lip to 0.8 mm would remove the doubt. **Case: crystal bezel widened, screw chosen, 2026-12-17.** The thin wall seen in the slice check is the wall around the sapphire seat (r 21.35 to the outside, above z 8.6), not the board's clamp lip (that is r 19.04–19.9, 0.86 mm wide, 0.32 mm tall, and sits outside the PCB's r 18.84 copper keepout). In `a10.py` the bezel top is now 0.60 mm wide (it was 0.37) and 0.69 mm wide 0.14 mm below it; `a10.py` and `verify.py` pass (54 solids, no overlaps). Screw read from the CAD: low head Ø2.76 × 0.65, Ø1.6 shank, tap-core Ø1.22 (an M1.6 thread), 4.67 mm long in all, so **M1.6 × 5 mm, A2 or A4 stainless, low head**; SHOPPING.md's M1.2 screws are the donor case's. **O-ring groove check, 2026-12-17:** the groove was 1.42 mm wide with 0.45 mm walls on both sides and 72% fill. It is now r 20.435–21.685 (1.25 wide), 0.77 deep, for a 1.0 mm cross-section O-ring (about 23% compression, 82% fill), walls 0.535 mm; `verify.py` passes. The seal is untested and no water rating is claimed. SHOPPING.md now lists the M1.6 × 5 mm case screws. **JLCPCB respin, first Freerouting attempt failed, 2026-12-17:** `dfm/jlc_reroute.py` ripped up the 35 nets (1,979 segments) and let Freerouting redo them at 0.15 mm clearance: 20 passes left 13 connections open, and the saved result has 205 hole-clearance and 452 clearance errors and 19 unconnected items, so it is not usable. Freerouting held the rerouted tracks about 0.125 mm from via lands instead of 0.15. A second run at 0.20 mm clearance for those nets is in progress. P126 itself is unchanged. **Hirose FH34SRJ read, 2026-12-17 (the user's catalog PDF, Mar. 2025):** the FPC goes in from the side with the two tabs and lies flat; the contact tails and the actuator are on the far side. J603 on the main board has its tabs toward the rim and its pad row toward the centre, so a tail coming inward from the rim is **already the right way round; no 180° turn**. The catalog also says the land pattern is signal pads 0.30 × 0.80 mm, tabs 0.40 × 0.80 mm (x ±3.75) and 3.3 mm from pad centre to tab centre; the footprint in `watch1.pretty` had 0.9 mm pads and 0.6 × 1.2 mm tabs only 2.4 mm apart, so **the tabs were 0.9 mm too close to the pads**. `gen/footprints.py` and the library footprint are corrected; `dfm/j603_fix.py` applies it to a board (tabs move 0.9 mm out to y −17.65, corner radius 18.48 mm, inside the 18.84 mm clamp keepout). On P126 it leaves 8 solder-mask-bridge, 5 shorting and 3 clearance errors where tracks pass the new tab area, so the main board needs a small local re-route there; **P126 itself is not changed yet**. The catalog also confirms 0.3 ± 0.03 mm FPC thickness, gold plated, 1.5 mm uncovered tip and a 2.5 mm stiffener length. - JLCPCB 0.20 mm via rule, attempt 3 (dfm/jlc_nudge.py, via nudging, 14 passes): failed. Hole violations stayed ~201-206 while other errors grew 0 to 370; best pass = the untouched P126. Next: targeted local-router re-route of only the worst nets, or ask JLCPCB review about the few tightest spots.
 - P127 (dfm/P127, 2026-12-17): P126 + J603 on Hirose's land pattern (j603_fix.py bug fixed: SetPosition dragged the pads), 4 dead 3V3_SW track pieces under the left tab replaced by one straight segment. DRC at the board's own rules: no errors; 0.20 mm via-hole rule NOT met (~200 spots, 0.02-0.07 mm short). dfm/P127/KUT1_P127_JLCPCB.zip = Protel-named Gerbers + 2 drill files for the JLCPCB cart review. Not uploaded.
 - **Case material decision (2026-12-17):** CuSn8 bronze mid-case/crown/axle/badge, tan PEEK back. Open: CuSn8 and PEEK are not in JLCCNC's instant quote (they list brass H59, POM, nylon): ask Domenico/JLCCNC by manual quote (text in `hw/watch1/cnc/a10/QUOTE_REQUEST.md`). Fallback: brass H59 + natural POM. Weight: CuSn8 about 8.8 g/cm3, metal parts about 31 g (316L was 28.4 g). Strap-side wear: lacquer or none, wearer's choice.
-- **JLCPCB cart (2026-12-17, user's account, user OK):** KUT1_P127_JLCPCB.zip uploaded, read as 8 layers 39 x 39; 5 pcs, 0.8 mm, black, white silk, ENIG 1 U", FR4 TG155, epoxy filled and capped vias, min via 0.15/0.25, Confirm Production file = Yes: **$191.05**, build 7-8 days, order Y2-14333003A, saved to cart, NOT paid. Their review (via 0.20 mm rule) comes after checkout; no automatic DFM message yet.
+- **JLCPCB cart (2026-12-17, user's account, user OK):** KUT1_P127_JLCPCB.zip uploaded, read as 8 layers 39 x 39; 5 pcs, 0.8 mm, black, white silk, ENIG 1 U", FR4 TG155, epoxy filled and capped vias, min via 0.15/0.25, Confirm Production file = Yes: **$191.05**, build 7-8 days, order (cart no.), saved to cart, NOT paid. Their review (via 0.20 mm rule) comes after checkout; no automatic DFM message yet.
 - **6-layer trial (2026-12-17, to save cost):** P127 stripped of routing, cut to 6 layers (GND In1 and In4, pours on In3), full Freerouting 2.6.0 run, 40 passes allowed: 211 unrouted at start, 41/34/36/44 unrouted after passes 3-6 (about 5 min each), oscillating, killed at pass 6. The eight-layer board routes completely, so six layers does not work with this placement (earlier six-layer checkpoints also had 11-12 opens). Stay on 8 layers; saving comes only from coupons (about 153 USD).
 - **Mail check 2026-12-17 (read-only, project senders):** Tailor Pixels (Scarlett): payment confirmed, ships 5 Jan 2027, DDP E-pack to Turin, arrives after 10 Jan; 3 bare TOH143XRT-01C panels packed securely. PCBWay Marketing (Evan, 7 Dec): Future Innovators Program, Individual Student Project track = 50% off eligible manufacturing, max USD 200 credit per project (PCB, PCBA, CNC, 3D print; not parts, shipping, tax); steps: register, upload Gerber/BOM/CPL, add to cart for order numbers, fill form on program page with student proof. PCBWay Services (Camellia, 17 Dec): asks the user to upload the inquiry through their own account; also a Christmas 50% student coupon page. JLCPCB Fairy: as logged above. Sunkey sent a corrected official price (number not read by me).
 - **Sunkey official quote QUO-04301-SK1753 (17 Dec, PDFs read by me with the user's OK):** 8L 39x39, 0.8 mm, FR4-TG150, matt black, white silk, ENIG 1U" 25%, 0.15 POFV via, **hole to line 0.13 mm accepted**, panel 94x94 holds 4 (81.8%). 5 pcs: tooling/set-up 351.76 + fly probe 14.90 + surface finish 29.80 + resin plug 89.40 + DHL freight 43.06 = **USD 528.92**, 18 working days after EQ, valid 7 days, 100% prepayment. Same price for 1/3/5; 8 pcs cheaper if their panelization is accepted. Stack-up: 0.68 mm pressed, 0.8 mm finished.
@@ -324,7 +482,7 @@ Battery quote sent 2026-12-18: PowerStream GMT483533-PCB (Ø35 × 4.8 mm), 1/3/5
 
 Case quote sent 2026-12-18 to JLCCNC (support@jlcpcb.com): CuSn8 first (closest bronze if not stocked), 316L and titanium gr 2/5 for comparison, PEEK caseback, 1/2/5 sets to Italy, tolerance and O-ring groove questions; zip of the five STEP files and the part drawings attached. Waiting for their reply. JLCPCB board order: board maker chosen (JLCPCB). The new KUT1_P127_JLCPCB.zip uploads and reads as 8 layers 39 x 39, but the cart session had logged out, so it is not saved; needs the user to log in, then settings 0.8 mm, black, white silk, ENIG 1 U", TG155, epoxy-filled capped vias, then pay.
 
-JLCPCB cart updated 2026-12-18: the current KUT1_P127_JLCPCB.zip (with the 0.12 mm antenna) is order **Y3-14333003A**, 8 layers 39 x 39, 5 pcs, 0.8 mm, black, white silk, ENIG 1 U", TG155, epoxy-filled capped vias, min via 0.15/0.25, Confirm Production file = Yes: $191.05, 7-8 days, unpaid. The old Y2 item is deleted. The order is bare boards (no assembly); the BOM/CPL are not attached.
+JLCPCB cart updated 2026-12-18: the current KUT1_P127_JLCPCB.zip (with the 0.12 mm antenna) is order **(cart no.)**, 8 layers 39 x 39, 5 pcs, 0.8 mm, black, white silk, ENIG 1 U", TG155, epoxy-filled capped vias, min via 0.15/0.25, Confirm Production file = Yes: $191.05, 7-8 days, unpaid. The old Y2 item is deleted. The order is bare boards (no assembly); the BOM/CPL are not attached.
 
 JLCCNC reply 2026-12-18 (Janine): no material answers, just "use the instant-quote page". I tried it (no login needed to upload): it takes STEP files and lists only Copper = brass H59 and copper T2, stainless = SUS304 only (no 316L), steel Q235/45#, plastics ABS/POM/Bakelite/PMMA/FR4/PA6/PC; **no CuSn8 bronze, no titanium, no PEEK**. Auto-quotes (reference only): midcase in brass H59 $49.35 (aluminium 6061 $37.04, SUS304 $88.79), caseback in aluminium $20.62, axle $18.04, badge (2.4 mm) manual quote only; UPS shipping about $25. Nothing was submitted. So bronze, titanium and PEEK need another shop or a manual quote; fallback is brass H59 + POM from JLCCNC.
 
@@ -362,7 +520,7 @@ Next: decide between asking Sunkey (0.10 mm published) and a 0.20 mm respin.
 
 **KUT-1 P126, quotation only.** Hole-free, screwless Ø39 board clamped at its rim by the A10 case; [P126](../../hw/watch1/kut1/dfm/README.md) clears the clamp band of outer copper (keepout rule r > 18.84 mm) and keeps 188 placements, 734 vias. Measured hole clearance is 0.125 mm. Sunkey is a potential fabricator pending DFM and cost confirmation. The JLCPCB 0.20 mm screen still fails. No orders or supplier messages sent.
 
-**KUT-1 electrical review updated.** [Eight-layer main PCB](../../hw/watch1/kut1/routed8/REVIEW.md) closes all 12 opens on the earlier six-layer checkpoint. KiCad reports zero DRC or parity issues under the project settings. Three ERC warnings remain. A separate 0.20 mm hole-clearance check fails, and the stack is provisional. Main board geometry and 188 footprint reservations still fit A10 nominally. Resolve fabrication constraints, timing, RF, legacy peripherals, flex, receiver tuning and cell approval before build. No manufacturing or powered testing release. Donor order files below do not apply.
+**KUT-1 electrical review updated.** Eight-layer main PCB (`routed8/`, archived on Google Drive) closes all 12 opens on the earlier six-layer checkpoint. KiCad reports zero DRC or parity issues under the project settings. Three ERC warnings remain. A separate 0.20 mm hole-clearance check fails, and the stack is provisional. Main board geometry and 188 footprint reservations still fit A10 nominally. Resolve fabrication constraints, timing, RF, legacy peripherals, flex, receiver tuning and cell approval before build. No manufacturing or powered testing release. Donor order files below do not apply.
 
 
 ## History: what went wrong and what was done about it

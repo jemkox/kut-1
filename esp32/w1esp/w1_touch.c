@@ -18,6 +18,23 @@ bool w1_touch_parse(const uint8_t r[W1_TOUCH_REPORT_LEN], uint8_t *fingers, uint
 	return *fingers <= 2 && *x < 466 && *y < 466;
 }
 
+bool w1_touch_parse_chsc6540(const uint8_t r[W1_TOUCH_CHSC_LEN], uint8_t *fingers, uint16_t *x,
+			     uint16_t *y)
+{
+	/* CHSC6540 (0x2E) 7-byte read from reg 0x02:
+	 * [2] fingers (0xFF on idle bus quirk), [3] x_h, [4] x_l, [5] y_h, [6] y_l */
+	if (r[2] == 0xFFu) {
+		*fingers = 0;
+		*x = 0;
+		*y = 0;
+		return true;
+	}
+	*fingers = r[2] & 0x0Fu;
+	*x = (uint16_t)(((r[3] & 0x0Fu) << 8) | r[4]);
+	*y = (uint16_t)(((r[5] & 0x0Fu) << 8) | r[6]);
+	return *fingers <= 2 && *x < 466 && *y < 466;
+}
+
 static struct w1_touch_event ev_at(uint8_t event, uint16_t x, uint16_t y, uint32_t t)
 {
 	struct w1_touch_event e = {event, (uint8_t)(x / 2), (uint8_t)(y / 2), t};

@@ -50,7 +50,8 @@ def receiver(design):
     # P128: 2 more parallel 47n 50V C0G caps (C814-C815, total 141 nF C0G tank)
     for _ in range(2):
         cap('RX_L','RX_AC1','47n 50V C0G',g.FP_C0603)
-    g.R(l,'RX_ILIM','RX_FOD','845')
+    # P129: R801=390 + R802=196 -> R_ILIM=586 ohm -> I_MAX=447 mA (>400 mA BQ25180 ILIM)
+    g.R(l,'RX_ILIM','RX_FOD','390')
     g.R(l,'RX_FOD','GND','196')
     g.R(l,'RX_RECT','RX_FOD','20k')
     l.two(p.R,'RX_OUT','VCHG','0R DNP','Resistor_SMD:R_0603_1608Metric',ref='R804',dnp=True,notes='Isolation link. Leave OPEN until power and battery acceptance.')
@@ -79,6 +80,6 @@ def schematic():
     if errors:raise ValueError(errors)
     design.write(str(out))
     for path in out.glob('*.kicad_sch'):
-        path.write_text(path.read_text().replace('hw/watch1/gen/gen_watch1.py','hw/watch1/kut1/generate.py').replace('(date "2026-12-05")','(date "2026-12-15")'))
+        path.write_text(path.read_text().replace('hw/watch1/gen/gen_watch1.py','hw/watch1/kut1/generate.py').replace('(date "2026-12-05")','(date "2026-12-21")'))
     pcb.main()
 if __name__=='__main__':schematic()

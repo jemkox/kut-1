@@ -38,6 +38,7 @@
 #include "lite.h"
 #include "haptics.h"
 #include "charger.h"
+#include "heat.h"
 #include "crown.h"
 #include "sensors.h"
 #include "audio.h"
@@ -126,11 +127,11 @@ static atomic_t play_asset;
 /* the largest cartridge RAM (128 KB) and an MBC3 clock's 14 bytes */
 #define SAVE_CAP (0x20000 + 64)
 
-/* ---- touch: CST820 on the always-on I2C bus ---- */
+/* ---- touch: CST820 (0x15 / 0x38) or CHSC6540 (0x2E, KUT-1) on always-on I2C ---- */
 
 static void touch_poll(void)
 {
-	uint8_t reg = 0x00, r[W1_TOUCH_REPORT_LEN], fingers = 0;
+	uint8_t r[W1_TOUCH_REPORT_LEN], fingers = 0;
 	uint16_t x = 0, y = 0;
 	struct w1_touch_event ev[2];
 	int n;
@@ -140,9 +141,20 @@ static void touch_poll(void)
 	if (touch_int.port && gpio_pin_get_dt(&touch_int) != 1 && !touch.down) {
 		return;
 	}
-	if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, sizeof(r)) != 0 ||
-	    !w1_touch_parse(r, &fingers, &x, &y)) {
-		return;
+	if (touch_i2c.addr == 0x2Eu) {
+		uint8_t reg = 0x02;
+
+		if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, W1_TOUCH_CHSC_LEN) != 0 ||
+		    !w1_touch_parse_chsc6540(r, &fingers, &x, &y)) {
+			return;
+		}
+	} else {
+		uint8_t reg = 0x00;
+
+		if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, sizeof(r)) != 0 ||
+		    !w1_touch_parse(r, &fingers, &x, &y)) {
+			return;
+		}
 	}
 #ifdef CONFIG_W1_DEVKIT_GAME
 	if (devkit_game_running()) {            /* the sandbox's game: its buttons */
@@ -451,6 +463,74 @@ static inline void wdt_start(void) {}
 static inline void wdt_kick(void) {}
 #endif
 
+/* ---- the battery is nearly empty (contract section 11) ----
+ * At 3.4 V under load a game is left the normal way, which saves it, and the
+ * FPGA stays off until the cell is back over 3.55 V. The charger only cuts the
+ * power at 3.0 V: by then the panel is out of its range and a save is lost. */
+#define BATT_LOW_MV 3400
+#define BATT_OK_MV  3550
+static bool batt_low;
+
+/* the FPGA off, from the main loop: a game is saved first */
+static void fpga_stop(void)
+{
+	if (w1_esp_in_game(&esp)) {
+		w1_esp_exit_game(&esp);         /* the save comes back first */
+	} else {
+		w1_esp_shutdown(&esp, W1_PWR_BATTERY);
+	}
+}
+
+static void battery_guard(void)
+{
+	struct sensors_state s;
+
+	sensors_snapshot(&s);
+	if (!s.have_gauge || s.vcell_mv == 0) {
+		return;
+	}
+	if (batt_low) {
+		batt_low = s.vcell_mv < BATT_OK_MV;
+	} else if (s.vcell_mv < BATT_LOW_MV) {
+		batt_low = true;
+		LOG_WRN("battery at %u mV: the FPGA stays off", s.vcell_mv);
+		lite_notify("Battery", "Nearly empty", "Games are off until it is charged.");
+	}
+	if (batt_low && esp.st == W1_RUN) {
+		fpga_stop();
+	}
+}
+
+/* ---- the watch is too hot (src/heat.c, w1esp/w1_heat.h) ----
+ * The FPGA stops the same way as on an empty battery and stays off until the
+ * watch has cooled. If the ESP32 still gets hotter, the charger chip cuts the
+ * power; on the charger it cannot, and then this asks again every minute. */
+#define HEAT_OFF_WAIT_MS  15000     /* for the game to save, and to read the message */
+#define HEAT_OFF_AGAIN_MS 60000
+static bool too_hot;
+static int64_t heat_off_ms;
+
+static void heat_guard(void)
+{
+	enum w1_heat_state s = heat_poll(w1_sleep_idle());
+	int64_t now = k_uptime_get();
+
+	too_hot = s != W1_HEAT_OK;
+	if (too_hot && esp.st == W1_RUN) {
+		lite_notify("Temperature", "Too hot", "Games are off until it has cooled.");
+		fpga_stop();
+	}
+	if (s != W1_HEAT_CRIT) {
+		heat_off_ms = 0;
+	} else if (heat_off_ms == 0) {
+		heat_off_ms = now + HEAT_OFF_WAIT_MS;
+		lite_notify("Temperature", "Much too hot", "Switching off. The charger starts it again.");
+	} else if (now >= heat_off_ms) {
+		heat_off_ms = now + HEAT_OFF_AGAIN_MS;
+		charger_request_power_off();
+	}
+}
+
 /* ---- the FPGA thread (main) ---- */
 
 int main(void)
@@ -493,6 +573,7 @@ int main(void)
 		slots.attempts[1], slots.bad[0], slots.bad[1]);
 
 	charger_init();
+	heat_init();
 	crown_init();
 	haptics_init();
 	sensors_init();
@@ -538,6 +619,8 @@ int main(void)
 		haptics_poll();
 		charger_poll();
 		sensors_poll(w1_sleep_idle());
+		battery_guard();
+		heat_guard();
 		/* the crown: its turns go to the face while the FPGA is off */
 		crown_poll(w1_sleep_idle(), esp.st == W1_OFF);
 #ifdef CONFIG_BOOTLOADER_MCUBOOT
@@ -570,6 +653,12 @@ int main(void)
 			devkit_game_start((uint32_t)atomic_get(&play_asset));
 		}
 #endif
+		if (batt_low && atomic_cas(&play_req, 1, 0)) {
+			lite_notify("Battery", "Nearly empty", "Charge the watch to play.");
+		}
+		if (too_hot && atomic_cas(&play_req, 1, 0)) {
+			lite_notify("Temperature", "Too hot", "Let the watch cool down to play.");
+		}
 		if (!atomic_get(&img_busy) && atomic_cas(&play_req, 1, 0) &&
 		    w1_esp_play(&esp, (uint32_t)atomic_get(&play_asset), BACK_HOME) != 0) {
 			LOG_WRN("a game is already starting or running");

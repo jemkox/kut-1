@@ -16,6 +16,7 @@ module sysctl #(
   output logic [31:0] dat_r,
   input  logic        bus_timeout,          // pulse from the interconnect
   input  logic        ram_ready,
+  input  logic [1:0]  ram_cal = 2'b00,      // PSRAM calibration phases [1:0]
   output logic        soft_reset,           // one-cycle pulse
   output logic [5:0]  leds
 );
@@ -48,7 +49,7 @@ module sysctl #(
       8'h00:   dat_r = 32'h5731_0001;
       8'h04:   dat_r = VERSION;
       8'h08:   dat_r = SYS_CLK_HZ;
-      8'h0C:   dat_r = {30'h0, ram_ready, st_timeout};
+      8'h0C:   dat_r = {28'h0, ram_cal, ram_ready, st_timeout};
       8'h14:   dat_r = scratch;
       8'h18:   dat_r = {26'h0, leds};
       default: dat_r = 32'h0;

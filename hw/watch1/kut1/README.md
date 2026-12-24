@@ -1,11 +1,13 @@
 # KUT-1 • electrical prototypes
 
-> **Current board: P127, frozen 2026-12-18** (`dfm/P127/`: Gerbers `KUT1_P127_JLCPCB.zip`, BOM/CPL in `order/`, made by `dfm/p127_order.py`; U603 crown sensor fitted 2026-12-19). It is P126 with J603 on Hirose's land pattern and a 0.12 mm antenna feed. Everything about P125/P126 and the six-layer and routing checkpoints below is history. Open items: `docs/watch1/STATUS.md`.
+> **Current board: P129 (audit-fixed 2026-12-21)** (`dfm/P129/`: Gerbers `KUT1_P129_JLCPCB.zip`, BOM/CPL in `order/`, made by `dfm/p129_order.py`). Upgrades P128 with all critical electrical & DFM fixes: `U105` Pin-1/Pin-3 dead short resolved (`1=GND`, `3=MODE=FPGA_PWR_EN`), `U607` haptic driver moved to `BQ_SYS`, `U608` `R611` set DNP + `R615 = 36.5k` (guaranteed Left Mono), `U801` `R801 = 390 Ω` (`I_MAX = 447 mA > 400 mA` charger `TMR_ILIM`), `BQ_SYS` total nominal capacitance `83.1 µF` (`< 100 µF` `BQ25180` max) + 2× 47 µF on `VBAT`, `C109/C111/C501` upgraded to 10 µF 10 V 0603, `J601` relocated >26 mm from `U606` compass, tight decoupling (`C105/C109/C111/C604 < 2.6 mm`), `ESP_ANT` routed first on `B.Cu` over `In6` GND (0 stubs), wide `0.20–0.35 mm` power buses, zero fine-pad via overhangs, and strict `≥ 0.20 mm` via-hole-to-copper clearance. Superseded P127/P128 revisions were archived to Google Drive (`KUT-1/archive-2026-12-21/`). Open items: `docs/watch1/STATUS.md`.
 
+
+> **Rebuild (2026-12-22):** `generate.py` → `floorplan.py` (calls `placefix.py`) → `audit.py` → `route_p129.py` (first pass: antenna, wide power) → `route_pf.py` + `pf8.cpp` (negotiated-congestion router; commands in its header) → `art_a10.py main` → `route_pf.py seal` → `dfm/p129_gerbers.sh`, `dfm/p129_order.py`.
 
 **Earlier review** — [P126](dfm/README.md): P125 (hole clearance 0.125 mm) with the clamped rim kept free of outer copper, so the hole-free board can be held at its edge by the case. Passes the KiCad and independent X2 screens. The quotation candidate still fails JLCPCB’s 0.20 mm rule. No manufacturing release.
 
-**Previous main board** — [Eight-layer review](routed8/REVIEW.md) has no open connections or DRC violations under the project rules. The 0.20 mm hole-clearance test fails. Manufacturing and battery connection remain on hold. Run `bash routed8/package.sh` to verify and package the saved board. The generator below produces the earlier six-layer breakout only.
+**Previous main board** — Eight-layer review (`routed8/`, archived on Google Drive) has no open connections or DRC violations under the project rules. The 0.20 mm hole-clearance test fails. Manufacturing and battery connection remain on hold. Run `bash routed8/package.sh` to verify and package the saved board. The generator below produces the earlier six-layer breakout only.
 
 ## Six-layer baseline
 
@@ -15,7 +17,7 @@
 
 **Partial routing study. Do not fabricate or energize.** KiCad reports 12 unconnected items across 12 nets, down from 499. There are 12 dangling-via warnings, zero schematic parity issues and no other DRC violations under the prototype project rules.
 
-See [routing review](routing/REVIEW.md). Use the packaged KiCad project or copy routing/watch1.kicad_pcb over the PCB in a separate copy of prototype/. The routing board is a saved snapshot. The older route_local.sh and copper.py experiments only support three signal layers. They cannot regenerate or extend this four-signal-layer checkpoint. Run bash verify_routing.sh to check the saved board against the project. This uses trial/routing as scratch space.
+The routing review (`routing/`) is archived on Google Drive. Use the packaged KiCad project or copy routing/watch1.kicad_pcb over the PCB in a separate copy of prototype/. The routing board is a saved snapshot. The older route_local.sh and copper.py experiments only support three signal layers. They cannot regenerate or extend this four-signal-layer checkpoint. Run bash verify_routing.sh to check the saved board against the project. This uses trial/routing as scratch space.
 
 ## Scope
 

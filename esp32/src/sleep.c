@@ -31,6 +31,7 @@
 #include <hal/gpio_ll.h>
 #include <esp_private/systimer.h>
 
+#include "hal.h"
 #include "sleep.h"
 
 /* shorter sleeps cost more than they save (entry and exit ≈0.3 ms each) */
@@ -67,15 +68,30 @@ bool w1_sleep_idle(void)
 	return atomic_get(&awake) == 0;
 }
 
-/* GPIO wake-up from light sleep is level triggered: match the pin's active
- * polarity (active_high=true for LSM6DSV16X INT1 on GPIO3, false for active-low
- * touch/expander lines) so idle pins never trigger a boot-time ISR storm. */
+/* Record GPIO light-sleep wake sources without mutating their active Zephyr
+ * edge-triggered CPU interrupt mode. Level-triggered wake is armed ONLY inside
+ * try_sleep() with CPU IRQs locked around esp_light_sleep_start() and restored
+ * immediately on exit, preventing level-triggered ISR storms while awake. */
+#define MAX_WAKE_PINS 8
+static struct {
+	int pin;
+	bool active_high;
+} wake_pins[MAX_WAKE_PINS];
+static int n_wake_pins;
+
 void w1_sleep_wake_pin_level(int gpio_num, bool active_high)
 {
-	gpio_ll_set_intr_type(&GPIO, gpio_num,
-			      active_high ? GPIO_INTR_HIGH_LEVEL : GPIO_INTR_LOW_LEVEL);
-	gpio_ll_wakeup_enable(&GPIO, gpio_num);
-	esp_sleep_enable_gpio_wakeup();
+	for (int i = 0; i < n_wake_pins; i++) {
+		if (wake_pins[i].pin == gpio_num) {
+			wake_pins[i].active_high = active_high;
+			return;
+		}
+	}
+	if (n_wake_pins < MAX_WAKE_PINS) {
+		wake_pins[n_wake_pins].pin = gpio_num;
+		wake_pins[n_wake_pins].active_high = active_high;
+		n_wake_pins++;
+	}
 }
 
 const struct pm_state_info *pm_policy_next_state(uint8_t cpu, int32_t ticks)
@@ -106,12 +122,48 @@ static int64_t try_sleep(void)
 	if (atomic_get(&awake)) {
 		return 0;               /* wake hold taken during yield/math */
 	}
+	uint32_t saved_type[MAX_WAKE_PINS];
+	unsigned int key = irq_lock();
+
+	for (int i = 0; i < n_wake_pins; i++) {
+		int p = wake_pins[i].pin;
+
+		if (gpio_ll_get_level(&GPIO, p) == (int)wake_pins[i].active_high) {
+			irq_unlock(key);
+			hal_wake();
+			refused++;
+			return RETRY_US;
+		}
+	}
+	if (n_wake_pins > 0) {
+		for (int i = 0; i < n_wake_pins; i++) {
+			int p = wake_pins[i].pin;
+
+			saved_type[i] = GPIO.pin[p].int_type;
+			gpio_ll_set_intr_type(&GPIO, p,
+					      wake_pins[i].active_high ? GPIO_INTR_HIGH_LEVEL
+								       : GPIO_INTR_LOW_LEVEL);
+			gpio_ll_wakeup_enable(&GPIO, p);
+		}
+		esp_sleep_enable_gpio_wakeup();
+	}
 	esp_sleep_enable_timer_wakeup((uint64_t)us);
 	os0 = systimer_hal_get_counter_value(&systimer, SYSTIMER_COUNTER_OS_TICK);
 	t0 = esp_timer_get_time();
-	if (esp_light_sleep_start() != ESP_OK) {
+	esp_err_t sr = esp_light_sleep_start();
+	for (int i = 0; i < n_wake_pins; i++) {
+		int p = wake_pins[i].pin;
+
+		gpio_ll_wakeup_disable(&GPIO, p);
+		gpio_ll_set_intr_type(&GPIO, p, saved_type[i]);
+	}
+	irq_unlock(key);
+	if (sr != ESP_OK) {
 		refused++;
 		return RETRY_US;
+	}
+	if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_GPIO) {
+		hal_wake();
 	}
 	os1 = systimer_hal_get_counter_value(&systimer, SYSTIMER_COUNTER_OS_TICK);
 	lost = esp_timer_get_time() - t0 - (int64_t)systimer_ticks_to_us(os1 - os0);

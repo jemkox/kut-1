@@ -1,6 +1,6 @@
-# KUT-1 board P127: generated datasheet
+# KUT-1 board P130: generated datasheet
 
-Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.
+Generated from `hw/watch1/kut1/dfm/P130/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.
 
 ## 1. Summary
 
@@ -9,11 +9,11 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | Copper layers | 8 |
 | Thickness | 0.80 mm |
 | Outline | circle, diameter 39.00 mm (Edge.Cuts) |
-| Footprints | 188 (164 top, 24 bottom, 3 DNP) |
-| Placed by the assembler (CPL) | 153 |
+| Footprints | 190 (166 top, 24 bottom, 4 DNP) |
+| Placed by the assembler (CPL) | 152 |
 | Nets | 221 |
-| Track segments | 4513 |
-| Vias | 734 |
+| Track segments | 5242 |
+| Vias | 712 |
 | Min track width (rule) | 0.090 mm |
 | Min via diameter / drill (rule) | 0.250 / 0.150 mm |
 
@@ -21,26 +21,25 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 
 | Ref | Value | Footprint | Side | DNP | Manufacturer | MPN |
 |---|---|---|---|---|---|---|
-| AE201 | ANT_FEED (spring) | TestPoint_Pad_2.0x2.0mm | bottom |  |  |  |
+| AE201 | ANT_COAX (50R) | Pads_2_P2.0mm_1.2x1.6mm | bottom |  |  |  |
 | C101 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61E105KA12D |
 | C102 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C103 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
-| C104 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
+| C104 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C105 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C106 | 22u | C_0603_1608Metric | top |  | Murata | GRM188R60J226MEA0D |
 | C107 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C108 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
-| C109 | 4.7u | C_0402_1005Metric | top |  | Murata | GRM155R60J475ME47D |
+| C109 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C110 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
-| C111 | 4.7u | C_0402_1005Metric | top |  | Murata | GRM155R60J475ME47D |
+| C111 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C112 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
 | C113 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C114 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C115 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
-| C116 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
+| C116 | 22u | C_0603_1608Metric | top |  | Murata | GRM188R60J226MEA0D |
 | C117 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
 | C118 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
-| C119 | 47u | C_0603_1608Metric | top |  | Murata | GRM188R60J476ME15D |
 | C201 | 22u | C_0603_1608Metric | top |  | Murata | GRM188R60J226MEA0D |
 | C202 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C203 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
@@ -77,7 +76,7 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | C403 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C404 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C405 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
-| C501 | 4.7u | C_0402_1005Metric | top |  | Murata | GRM155R60J475ME47D |
+| C501 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C502 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C503 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C504 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
@@ -90,9 +89,9 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | C605 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C606 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C607 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
-| C608 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
+| C608 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C609 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
-| C801 | CS_TUNE | C_0603_1608Metric | top |  |  |  |
+| C801 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
 | C802 | CD_TUNE | C_0402_1005Metric | top |  |  |  |
 | C803 | 10n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E103KA01D |
 | C804 | 470n 25V | C_0603_1608Metric | top |  | Samsung | CL10B474KA8NNNC |
@@ -100,17 +99,18 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | C806 | 10n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E103KA01D |
 | C807 | 470n 25V | C_0603_1608Metric | top |  | Samsung | CL10B474KA8NNNC |
 | C808 | 22n 25V | C_0402_1005Metric | top |  | Yageo | CC0402KRX7R8BB223 |
-| C809 | 10u 16V | C_0603_1608Metric | top |  | Murata | GRM188R61C106MA73D |
-| C810 | 10u 16V | C_0603_1608Metric | top |  | Murata | GRM188R61C106MA73D |
-| C811 | 100n 16V | C_0402_1005Metric | top |  | Murata | GRM155R71C104KA88D |
-| C812 | 10u 16V | C_0603_1608Metric | top |  | Murata | GRM188R61C106MA73D |
-| C813 | 100n 16V | C_0402_1005Metric | top |  | Murata | GRM155R71C104KA88D |
-| D101 | PESD5V0S1BL | D_SOD-882 | top |  | Nexperia | PESD5V0S1BL,315 |
+| C809 | 10u 25V | C_0603_1608Metric | top |  | Samsung | CL10A106MA8NRNC |
+| C810 | 10u 25V | C_0603_1608Metric | top |  | Samsung | CL10A106MA8NRNC |
+| C811 | 100n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E104KE14D |
+| C812 | 10u 25V | C_0603_1608Metric | top |  | Samsung | CL10A106MA8NRNC |
+| C813 | 100n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E104KE14D |
+| C814 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
+| C815 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
 | J101 | PACK_1S_NTC | Pads_3_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J103 | BTN_LAB | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J501 | OK-F302-31115 | OCN_OK-F302-31115_1x31_P0.30mm | top |  | OCN | OK-F302-31115 |
 | J601 | LRA 0625 (wired) | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
-| J602 | AS01008MR-2-R (wired) | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
+| J602 | SP-1308 (wired) | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J603 | FH34SRJ-12S-0.5SH(50) | Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.5mm_Horizontal | top |  | Hirose | FH34SRJ-12S-0.5SH(50) |
 | J801 | RX_COIL | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J802 | COIL_NTC | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
@@ -122,7 +122,7 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | R102 | 0 | R_0201_0603Metric | top |  | Yageo | RC0201JR-070RL |
 | R103 | 16.2k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF1622TEE |
 | R104 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
-| R105 | 2.87k | R_0201_0603Metric | top |  | Yageo | RC0201FR-072K87L |
+| R105 | 2.87k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF2871TEE |
 | R201 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
 | R202 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
 | R203 | 33 | R_0201_0603Metric | top |  | Yageo | RC0201FR-0733RL |
@@ -156,12 +156,14 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | R608 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R609 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R610 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
-| R611 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
+| R611 | 100k | R_0201_0603Metric | top | yes |  |  |
 | R612 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R613 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R614 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
-| R801 | 845 | R_0201_0603Metric | top |  | Yageo | RC0201FR-07845RL |
-| R802 | 196 | R_0201_0603Metric | top |  | Yageo | RC0201FR-07196RL |
+| R615 | 36.5k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3652TEE |
+| R616 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
+| R801 | 390 | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3900TEE |
+| R802 | 196 | R_0201_0603Metric | top |  | GiantOhm | GR0201F196RTAG00 |
 | R803 | 20k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0720KL |
 | R804 | 0R DNP | R_0603_1608Metric | top | yes |  |  |
 | TP101 | VBAT | TestPoint_Pad_D1.0mm | bottom |  |  |  |
@@ -177,7 +179,7 @@ Generated from `hw/watch1/kut1/dfm/P127/watch1.kicad_pcb` and its `order/` BOM a
 | TP204 | UART0_RX | TestPoint_Pad_D1.0mm | bottom |  |  |  |
 | TP205 | ESP_EN | TestPoint_Pad_D1.0mm | bottom |  |  |  |
 | TP206 | LCD_CS_N | TestPoint_Pad_D1.0mm | bottom |  |  |  |
-| TP207 | ESP_IO48 | TestPoint_Pad_D1.0mm | bottom |  |  |  |
+| TP207 | EXP_RST_N | TestPoint_Pad_D1.0mm | bottom |  |  |  |
 | TP301 | SPI2_SCLK | TestPoint_Pad_D1.0mm | bottom |  |  |  |
 | TP302 | FPGA_SSPI_CS_N | TestPoint_Pad_D1.0mm | bottom |  |  |  |
 | TP303 | SPI2_MOSI | TestPoint_Pad_D1.0mm | bottom |  |  |  |
@@ -221,10 +223,12 @@ Nets with a supply-like name and the parts on them.
 | 1V8_SW | 18 | C112, C113, C316, C317, C318, C401, C402, C403, L103, R401, TP106, U106, U107, U301, U401 |
 | 3V3_AO | 55 | C106, C107, C201, C202, C203, C204, C205, C502, C503, C504, C505, C506, C601, C602, C603, C604, C605, J501, J603, R201, R202, R601, R602, R603, R604, R605, R606, R607, R608, R609 ... |
 | 3V3_SW | 34 | C108, C307, C308, C309, C310, C311, C312, C313, C314, C315, C320, C404, C405, R301, R302, R303, R304, R305, R402, R403, R404, TP104, U104, U301, U402, X301 |
-| GND | 171 | C101, C102, C103, C104, C105, C106, C107, C108, C109, C110, C111, C112, C113, C114, C115, C116, C117, C118, C119, C201, C202, C203, C204, C205, C206, C207, C208, C209, C210, C211 ... |
+| BQ_SYS | 21 | C104, C105, C109, C111, C116, C501, C606, C608, C609, J501, R616, U101, U103, U105, U106, U607, U608 |
+| GND | 169 | AE201, C101, C102, C103, C104, C105, C106, C107, C108, C109, C110, C111, C112, C113, C114, C115, C116, C117, C118, C201, C202, C203, C204, C205, C206, C207, C208, C209, C210, C211 ... |
 | RX_OUT | 7 | C812, C813, R804, U801 |
-| VBAT | 29 | C102, C103, C105, C109, C111, C115, C116, C117, C118, C119, C501, C606, C608, C609, J101, J501, TP101, U101, U102, U103, U105, U106, U607, U608 |
-| VCHG | 4 | C101, D101, R804, U101 |
+| RX_RECT | 6 | C809, C810, C811, R803, U801 |
+| VBAT | 10 | C102, C103, C115, C117, C118, J101, TP101, U101, U102 |
+| VCHG | 3 | C101, R804, U101 |
 
 ## 4. I2C bus
 
@@ -232,7 +236,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 
 | Part | Address | SDA pad | SCL pad |
 |---|---|---|---|
-| J501 | touch panel | 4 | 5 |
+| J501 | 0x2E CHSC6540 touch panel | 4 | 5 |
 | J603 | 0x62 MAXM86161 and 0x51 MAX30208 on the back flex | 3 | 4 |
 | R601 | pull-up or host | 2 |  |
 | R602 | pull-up or host |  | 2 |
@@ -275,7 +279,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 7 | GND |
 | 8 | 3V3_AO |
 | 9 | 3V3_AO |
-| 10 | VBAT |
+| 10 | BQ_SYS |
 | 11 | LCD_VCI_EN |
 | 12 | GND |
 | 13 | unconnected-(J501-MTP_PWR-Pad13) |
@@ -309,7 +313,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 1 | LRA_P |
 | 2 | LRA_N |
 
-### J602 AS01008MR-2-R (wired)
+### J602 SP-1308 (wired)
 
 | Pad | Net |
 |---|---|
@@ -380,8 +384,8 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 
 | Pad | Net |
 |---|---|
-| 1 | VBAT |
-| 2 | VBAT |
+| 1 | BQ_SYS |
+| 2 | BQ_SYS |
 | 3 | BB_CFG1 |
 | 4 | BB_CFG2 |
 | 5 | BB_CFG3 |
@@ -389,7 +393,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 7 | BB_LX2 |
 | 8 | GND |
 | 9 | BB_LX1 |
-| 10 | VBAT |
+| 10 | BQ_SYS |
 | 11 | GND |
 
 ### U104 TPS22916CYFPR
@@ -406,8 +410,8 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | Pad | Net |
 |---|---|
 | 1 | GND |
-| 2 | VBAT |
-| 3 | GND |
+| 2 | BQ_SYS |
+| 3 | FPGA_PWR_EN |
 | 4 | FPGA_PWR_EN |
 | 5 | B10_VSET |
 | 6 | GND |
@@ -420,7 +424,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 |---|---|
 | A1 | GND |
 | A2 | 1V8_SW |
-| B1 | VBAT |
+| B1 | BQ_SYS |
 | B2 | B18_SW |
 | C1 | FPGA_PWR_EN |
 | C2 | GND |
@@ -474,7 +478,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 33 | unconnected-(U201-NC-Pad33) |
 | 34 | unconnected-(U201-NC-Pad34) |
 | 35 | unconnected-(U201-NC-Pad35) |
-| 36 | ESP_IO48 |
+| 36 | EXP_RST_N |
 | 37 | LCD_TE |
 | 38 | unconnected-(U201-IO33_(PSRAM)-Pad38) |
 | 39 | unconnected-(U201-IO34_(PSRAM)-Pad39) |
@@ -788,24 +792,24 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 3 | I2C_SDA |
 | 4 | GND |
 | 5 | HAPTIC_EN |
-| 6 | VBAT |
+| 6 | BQ_SYS |
 | 7 | LRA_P |
 | 8 | GND |
 | 9 | LRA_N |
-| 10 | VBAT |
+| 10 | BQ_SYS |
 
 ### U608 MAX98357AETE+T
 
 | Pad | Net |
 |---|---|
 | 1 | I2S_DOUT |
-| 2 | unconnected-(U608-GAIN_SLOT-Pad2) |
+| 2 | AMP_GAIN |
 | 3 | GND |
-| 4 | AMP_EN |
+| 4 | AMP_SD |
 | 5 | unconnected-(U608-NC-Pad5) |
 | 6 | unconnected-(U608-NC-Pad6) |
-| 7 | VBAT |
-| 8 | VBAT |
+| 7 | BQ_SYS |
+| 8 | BQ_SYS |
 | 9 | SPK_P |
 | 10 | SPK_N |
 | 11 | GND |
@@ -865,7 +869,9 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 1V8_SW | 18: C112.1, C113.1, C316.1, C317.1, C318.1, C401.1, C402.1, C403.1, L103.2, R401.1, TP106.1, U106.A2, U107.3, U107.4 ... |
 | 3V3_AO | 55: C106.1, C107.1, C201.1, C202.1, C203.1, C204.1, C205.1, C502.1, C503.1, C504.1, C505.1, C506.1, C601.1, C602.1 ... |
 | 3V3_SW | 34: C108.1, C307.1, C308.1, C309.1, C310.1, C311.1, C312.1, C313.1, C314.1, C315.1, C320.1, C404.1, C405.1, R301.1 ... |
-| AMP_EN | 3: R611.1, U601.11, U608.4 |
+| AMP_EN | 2: R615.1, U601.11 |
+| AMP_GAIN | 2: R616.1, U608.2 |
+| AMP_SD | 3: R611.1, R615.2, U608.4 |
 | B10_SW | 2: L102.1, U105.7 |
 | B10_VSET | 2: R105.1, U105.5 |
 | B18_SW | 2: L103.1, U106.B2 |
@@ -874,7 +880,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | BB_CFG3 | 2: R103.1, U103.5 |
 | BB_LX1 | 2: L101.1, U103.9 |
 | BB_LX2 | 2: L101.2, U103.7 |
-| BQ_SYS | 2: C104.1, U101.B2 |
+| BQ_SYS | 21: C104.1, C105.1, C109.1, C111.1, C116.1, C501.1, C606.1, C608.1, C609.1, J501.10, R616.2, U101.B2, U103.1, U103.2 ... |
 | BTN_N | 3: J103.1, R614.2, U601.16 |
 | CHG_INT_N | 3: R607.2, U101.A1, U601.5 |
 | CHG_TS | 2: J101.3, U101.D1 |
@@ -882,14 +888,13 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | DRV_REG | 2: C607.1, U607.1 |
 | ESP_ANT | 3: AE201.1, C211.1, L201.2 |
 | ESP_EN | 4: C207.1, R201.2, TP205.1, U201.4 |
-| ESP_IO48 | 2: TP207.1, U201.36 |
 | ESP_NAND_CS_N | 2: R205.1, U201.15 |
 | ESP_RF | 3: C210.1, L201.1, U201.1 |
 | ESP_SPI2_MOSI | 2: R204.1, U201.16 |
 | ESP_SPI2_SCLK | 2: R203.1, U201.17 |
 | ESP_VDD_SPI | 2: C206.1, U201.29 |
 | EXP_INT_N | 3: R604.2, U201.10, U601.22 |
-| EXP_RST_N | 2: R603.2, U601.24 |
+| EXP_RST_N | 4: R603.2, TP207.1, U201.36, U601.24 |
 | FG_ALRT_N | 3: R608.2, U102.5, U601.7 |
 | FPGA_CLKHOLD_N | 2: R303.2, U301.D1 |
 | FPGA_DISP_CS_N | 2: U301.J5, U501.3 |
@@ -904,7 +909,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | FPGA_NAND_IO0 | 2: R309.1, U301.K1 |
 | FPGA_NAND_IO1 | 2: R310.1, U301.K2 |
 | FPGA_NAND_SCK | 2: R307.1, U301.L2 |
-| FPGA_PWR_EN | 6: R104.1, U104.B2, U105.4, U106.C1, U201.51, U502.2 |
+| FPGA_PWR_EN | 7: R104.1, U104.B2, U105.3, U105.4, U106.C1, U201.51, U502.2 |
 | FPGA_READY | 2: TP307.1, U301.E8 |
 | FPGA_RECONFIG_N | 4: R305.2, TP306.1, U201.11, U301.D8 |
 | FPGA_SO | 3: R311.1, TP304.1, U301.A2 |
@@ -912,7 +917,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | FPGA_UART0_RX | 2: TP309.1, U301.J2 |
 | FPGA_UART0_TX | 2: TP308.1, U301.J1 |
 | FPGA_WPN | 2: R304.2, U301.E2 |
-| GND | 171: C101.2, C102.2, C103.2, C104.2, C105.2, C106.2, C107.2, C108.2, C109.2, C110.2, C111.2, C112.2, C113.2, C114.2 ... |
+| GND | 169: AE201.2, C101.2, C102.2, C103.2, C104.2, C105.2, C106.2, C107.2, C108.2, C109.2, C110.2, C111.2, C112.2, C113.2 ... |
 | HALL_INT_N | 3: R606.2, U601.4, U603.5 |
 | HAPTIC_EN | 3: R610.1, U601.14, U607.5 |
 | I2C_SCL | 11: J501.5, J603.4, R602.2, U101.B1, U102.7, U201.7, U601.19, U602.13, U603.1, U606.A3, U607.2 |
@@ -953,7 +958,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | PS_DQ6 | 2: U301.L7, U401.E2 |
 | PS_DQ7 | 2: U301.L8, U401.E1 |
 | PS_DQS | 2: U301.K7, U401.C3 |
-| RX_AC1 | 7: C801.2, C802.1, C803.2, C804.2, C805.2, U801.B3, U801.B4 |
+| RX_AC1 | 9: C801.2, C802.1, C803.2, C804.2, C805.2, C814.2, C815.2, U801.B3, U801.B4 |
 | RX_AC2 | 7: C802.2, C806.2, C807.2, C808.2, J801.2, U801.B1, U801.B2 |
 | RX_BOOT1 | 2: C803.1, U801.C4 |
 | RX_BOOT2 | 2: C806.1, U801.C1 |
@@ -963,7 +968,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | RX_COMM2 | 2: C808.1, U801.E1 |
 | RX_FOD | 4: R801.2, R802.1, R803.2, U801.F2 |
 | RX_ILIM | 2: R801.1, U801.G1 |
-| RX_L | 2: C801.1, J801.1 |
+| RX_L | 4: C801.1, C814.1, C815.1, J801.1 |
 | RX_OUT | 7: C812.1, C813.1, R804.1, U801.D1, U801.D2, U801.D3, U801.D4 |
 | RX_RECT | 6: C809.1, C810.1, C811.1, R803.1, U801.C2, U801.C3 |
 | RX_TS_CTRL | 2: J802.1, U801.F1 |
@@ -979,8 +984,8 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | UART0_TX | 2: TP203.1, U201.49 |
 | USB_DN | 2: TP201.1, U201.25 |
 | USB_DP | 2: TP202.1, U201.26 |
-| VBAT | 29: C102.1, C103.1, C105.1, C109.1, C111.1, C115.1, C116.1, C117.1, C118.1, C119.1, C501.1, C606.1, C608.1, C609.1 ... |
-| VCHG | 4: C101.1, D101.1, R804.2, U101.A2 |
+| VBAT | 10: C102.1, C103.1, C115.1, C117.1, C118.1, J101.1, TP101.1, U101.C2, U102.2, U102.3 |
+| VCHG | 3: C101.1, R804.2, U101.A2 |
 | XTAL32_N | 3: C209.1, U201.22, Y201.2 |
 | XTAL32_P | 3: C208.1, U201.21, Y201.1 |
 | unconnected-(J501-MTP_PWR-Pad13) | 1: J501.13 |
@@ -1074,7 +1079,6 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | unconnected-(U602-OCS_Aux-Pad10) | 1: U602.10 |
 | unconnected-(U602-SDO_Aux-Pad11) | 1: U602.11 |
 | unconnected-(U606-INT-PadD2) | 1: U606.D2 |
-| unconnected-(U608-GAIN_SLOT-Pad2) | 1: U608.2 |
 | unconnected-(U608-NC-Pad12) | 1: U608.12 |
 | unconnected-(U608-NC-Pad13) | 1: U608.13 |
 | unconnected-(U608-NC-Pad5) | 1: U608.5 |
@@ -1099,7 +1103,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | TP204 | UART0_RX |
 | TP205 | ESP_EN |
 | TP206 | LCD_CS_N |
-| TP207 | ESP_IO48 |
+| TP207 | EXP_RST_N |
 | TP301 | SPI2_SCLK |
 | TP302 | FPGA_SSPI_CS_N |
 | TP303 | SPI2_MOSI |

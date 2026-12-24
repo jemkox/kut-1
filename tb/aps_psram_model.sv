@@ -88,8 +88,17 @@ module aps_psram_model #(
   logic [7:0]  q_dq  [512];
   logic        q_dqs [512], q_oe [512], q_soe [512], q_on [512];
   int          nd, nv;
-  assign #(t_out) ck_d = ck;
-  assign #(t_out + t_settle) ck_v = ck;
+  // four short steps each: one long delay swallows a pulse shorter than itself
+  // (Verilator 5.032 does, as the standard says), and CK's halves are 1 unit
+  logic [2:0] d_s, v_s;
+  assign #(t_out / 4) d_s[0] = ck;
+  assign #(t_out / 4) d_s[1] = d_s[0];
+  assign #(t_out / 4) d_s[2] = d_s[1];
+  assign #(t_out / 4) ck_d = d_s[2];
+  assign #((t_out + t_settle) / 4) v_s[0] = ck;
+  assign #((t_out + t_settle) / 4) v_s[1] = v_s[0];
+  assign #((t_out + t_settle) / 4) v_s[2] = v_s[1];
+  assign #((t_out + t_settle) / 4) ck_v = v_s[2];
 
   /* verilator lint_off UNUSEDSIGNAL */
   function automatic logic [31:0] at(input int k);  // byte k of the burst, in the page

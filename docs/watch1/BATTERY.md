@@ -1,6 +1,6 @@
-# KUT-1 Battery Life Estimate (P127 / A10, 530 mAh round cell)
+# KUT-1 Battery Life Estimate (P129 / A10-R2, 530 mAh round cell)
 
-Status (2026-12-20): estimate for the frozen **P127** main board and **A10**
+Status (2026-12-21): estimate for the audit-fixed **P129** main board and **A10-R2**
 case with the round **Ø35 × 4.8 mm ≈530 mAh** Li-Po cell (PowerStream
 `GMT483533-PCB` / `LPR483535` class), computed by `python3 tools/battery.py`.
 Every input is tagged **D** (datasheet / manufacturer), **M** (measured on
@@ -31,12 +31,11 @@ low) outside Full mode (apps and games):
 - **Continuous Lite-mode watch face:** **9.3 h**.
 - **Without light sleep (ESP32 awake/idle at ~30 mA):** a typical day drops to
   **~15 h** — proving BLE light sleep (`esp32/src/sleep.c`) is mandatory.
-- **Charging (`BQ25180` + `BQ51003`):** `w1_charger.c` currently sets `ICHG = 100 mA`
-  (carried over from the 240 mAh cell) with a 6 h safety timer. On a 530 mAh
-  cell, 0→90 % takes ~4.8 h (top-off CV adds ~1 h, right near the 6 h timer).
-  Once the PowerStream pack datasheet and Qi thermal bench test confirm ≥0.4 C
-  rating and coil temperature rise, raise `ICHG_CTRL` to **150–200 mA** (~0.3–0.4 C)
-  for a ~3 h full charge.
+- **Charging (`BQ25180` + `BQ51003`):** `w1_charger.c` sets `ICHG = 150 mA`
+  (`0x2A`) and `TMR_ILIM = 400 mA` (`0x4C`, safely below P129 `BQ51003`
+  `I_MAX = 447 mA` from `R801 = 390 Ω` + `R802 = 196 Ω`) with a 6 h safety
+  timer. On a 530 mAh cell, 0→100 % takes ~4.2 h. Verify coil temperature rise
+  on the Qi bench test before increasing further.
 
 "Screen (Lite)" means the ESP32-S3 draws the watch face over QSPI while the
 FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
@@ -111,10 +110,10 @@ the cell or closing the case:
      during FPGA bitstream load / NAND read; confirm peak stays safely below
      `TPS63900` 400 mA and `BQ25180` 1 A discharge limits (`STATUS B2`).
 6. **PPG + BLE + NAND peak coexistence:**
-   - Measure VBAT voltage sag across the four 47 µF caps (`C116–C119`) during
+   - Measure VBAT voltage sag across the two 47 µF caps (`C117/C118`) during
      25 mA green LED pulses + BLE TX burst (`STATUS B2`).
 7. **Qi charging thermal & current test (`BQ51003` + `BQ25180`):**
-   - Measure wireless charge current at 100 mA and 150–200 mA, check caseback
+   - Measure wireless charge current at 150 mA, check caseback
      temperature rise, and verify `BQ25180` termination vs 6 h safety timer
      (since system loads sit on VBAT, 10 mA termination will not trigger while
      awake).

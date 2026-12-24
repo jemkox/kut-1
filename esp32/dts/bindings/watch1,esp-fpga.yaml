@@ -31,6 +31,10 @@ properties:
     description: the crown sensor's INT (KUT-1, TMAG5273 U603 on the
       expander's P0_3, HALL_INT_N); low when a turn crosses the wake
       threshold while the watch sleeps
+  exp-rst-gpios:
+    type: phandle-array
+    description: the TCA6416A I/O expander's active-low reset pin (GPIO48 on
+      P128/P129), for hardware recovery if the I2C expander wedges
   switched-gpios:
     type: phandle-array
     required: true

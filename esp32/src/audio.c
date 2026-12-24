@@ -14,9 +14,13 @@
 #include <zephyr/shell/shell.h>
 
 #include "audio.h"
+#include "i2s_bus.h"
 #include "w1_audio.h"
 
 LOG_MODULE_REGISTER(w1_audio_drv, LOG_LEVEL_INF);
+
+/* the speaker and the microphones share I2S0's clock pins (i2s_bus.h) */
+K_MUTEX_DEFINE(w1_i2s_bus_lock);
 
 #define AUDIO_RATE 16000u
 static struct w1_audio_dsp dsp;
@@ -62,9 +66,11 @@ int audio_play_tone(uint16_t freq_hz, uint16_t duration_ms)
 	if (!device_is_ready(dev) || total == 0) {
 		return -ENODEV;
 	}
+	w1_i2s_bus_acquire(true);
 	r = i2s_configure(dev, I2S_DIR_TX, &cfg);
 	if (r != 0) {
 		LOG_ERR("I2S TX configure failed (%d)", r);
+		w1_i2s_bus_release();
 		return r;
 	}
 	w1_audio_reset(&dsp);
@@ -106,10 +112,11 @@ int audio_play_tone(uint16_t freq_hz, uint16_t duration_ms)
 	}
 	if (started) {
 		(void)i2s_trigger(dev, I2S_DIR_TX, I2S_TRIGGER_DRAIN);
-		/* I2S_TRIGGER_DRAIN is non-blocking in Zephyr: wait for queued DMA blocks to finish before disabling amp */
-		k_msleep(duration_ms + 30);
+		/* At most 4 queued 20 ms blocks (80 ms) remain in DMA when loop ends */
+		k_msleep(MIN(duration_ms, 80u) + 30u);
 	}
 	amp_enable(false);
+	w1_i2s_bus_release();
 	return r;
 }
 #else
@@ -121,20 +128,15 @@ int audio_play_tone(uint16_t freq_hz, uint16_t duration_ms)
 }
 #endif
 
-void audio_init(void)
-{
-	(void)w1_audio_init(&dsp, AUDIO_RATE, W1_AUDIO_DEFAULT_HPF_HZ);
-	w1_audio_set_volume(&dsp, 0.75f);
-}
+static atomic_t pending_chime = ATOMIC_INIT(-1);
+static struct k_work chime_work;
 
-void audio_set_volume(float vol)
+static void chime_worker(struct k_work *w)
 {
-	w1_audio_set_volume(&dsp, vol);
-}
+	ARG_UNUSED(w);
+	atomic_val_t k = atomic_set(&pending_chime, -1);
 
-void audio_chime(enum w1_chime kind)
-{
-	switch (kind) {
+	switch ((enum w1_chime)k) {
 	case W1_CHIME_NOTIFY:
 		(void)audio_play_tone(1318, 60); /* E6 */
 		(void)audio_play_tone(1760, 80); /* A6 */
@@ -146,7 +148,29 @@ void audio_chime(enum w1_chime kind)
 	case W1_CHIME_FIND:
 		(void)audio_play_tone(2400, 180);
 		break;
+	default:
+		break;
 	}
+}
+
+void audio_init(void)
+{
+	k_work_init(&chime_work, chime_worker);
+	(void)w1_audio_init(&dsp, AUDIO_RATE, W1_AUDIO_DEFAULT_HPF_HZ);
+	w1_audio_set_volume(&dsp, 0.85f);
+}
+
+void audio_set_volume(float vol)
+{
+	w1_audio_set_volume(&dsp, vol);
+}
+
+void audio_chime(enum w1_chime kind)
+{
+	/* Run asynchronously on system workqueue so phone_poll() never stalls
+	 * the main thread / 20 ms FPGA UART link ACK deadline. */
+	atomic_set(&pending_chime, (atomic_val_t)kind);
+	k_work_submit(&chime_work);
 }
 
 static int cmd_audio_tone(const struct shell *sh, size_t argc, char **argv)

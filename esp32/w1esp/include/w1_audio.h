@@ -20,8 +20,8 @@
 #include <stdint.h>
 
 #define W1_AUDIO_DEFAULT_HPF_HZ 380.0f
-#define W1_AUDIO_DEFAULT_CEIL   18500.0f /* <=0.70 W into 6-ohm SP-1308 at 9 dB MAX98357A gain */
-#define W1_AUDIO_DEFAULT_KNEE   14000.0f /* soft compression starts below ceiling */
+#define W1_AUDIO_DEFAULT_CEIL   29500.0f /* ~0.44 W RMS into 6-ohm SP-1308 at +3 dB MAX98357A gain */
+#define W1_AUDIO_DEFAULT_KNEE   23000.0f /* soft compression starts below ceiling */
 
 struct w1_audio_dsp {
 	uint32_t sample_rate;

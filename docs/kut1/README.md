@@ -1,6 +1,6 @@
 # KUT-1 design documents
 
-These are the project's own datasheets and blueprints, kept in step with the frozen design (board P127, case A10). Two are generated from the real design files, so they cannot drift. The checks catch the kinds of mistakes found in the 2026-12-18 audit.
+These are the project's own datasheets and blueprints, kept in step with the audit-fixed design (board P129, case A10-R2). Two are generated from the real design files, so they cannot drift. The checks catch the kinds of mistakes found in the audits.
 
 | Document | What it is | How it is made |
 |---|---|---|
@@ -10,7 +10,7 @@ These are the project's own datasheets and blueprints, kept in step with the fro
 | [FPGA_CHECK.md](FPGA_CHECK.md) | Every FPGA pin in `fpga/watch/watch.cst` against the board net on that ball, and the five I/O bank supplies | `PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/fpga_check.py` |
 | [DESIGN_CHECKS.md](DESIGN_CHECKS.md) | What the automatic checks test, the known open items, and a bug-hunt checklist | by hand; the checks run with `tools/kut1_docs/check_design.py` |
 
-Run all five after any change to the board, the order files, the case STL files or the firmware; for the case also run `hw/watch1/cnc/a10/verify.py` (CadQuery 2.8; it checks all 188 P127 parts against A10):
+Run all five after any change to the board, the order files, the case STL files or the firmware; for the case also run `hw/watch1/cnc/a10/verify.py` (CadQuery 2.8; it checks all 190 P129 parts against A10-R2):
 
 ```
 PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/board_datasheet.py

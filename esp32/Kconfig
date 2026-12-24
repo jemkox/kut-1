@@ -16,7 +16,7 @@ config W1_FPGA
 config W1_CHG_NO_NTC
 	bool "The battery has no NTC wire (charger thermistor check off)"
 	help
-	  P127 has no R106 pull-down on the charger's TS pin. With the check
+	  P129 has no R106 pull-down on the charger's TS pin. With the check
 	  on (default) a cell without an NTC on J101.3 never charges, because
 	  the open pin reads as too cold. Turn this on for such a cell. With
 	  the check off the charger cannot see an over- or under-temperature
@@ -43,6 +43,15 @@ config W1_LITE
 	help
 	  The watch face drawn by the ESP32 while the FPGA is off (contract
 	  section 11), on the QSPI AMOLED (src/amoled_disp.c, src/lite.c).
+
+config W1_SCREEN_OFF_S
+	int "Turn the screen off after this many idle seconds (0: never)"
+	default 0
+	depends on W1_LITE
+	help
+	  The face dims after 25 s; this turns the panel off so the watch can
+	  light-sleep. A touch, the crown, a double tap, a wrist tilt or a
+	  message turns it on again. KUT-1 needs it: its case has no button.
 
 config W1_HOME_FPGA
 	bool "HOME runs on the FPGA (the old Mode 1)"
@@ -75,5 +84,13 @@ config W1_LIGHT_SLEEP
 	  src/sleep.c: sleep between the BLE connection's events, with the
 	  BT controller in modem sleep. Needs the hal and Zephyr patches in
 	  esp32/patches/ (make esp32_patches).
+
+config W1_EXT_32K_XTAL
+	bool "Use external 32.768 kHz crystal (Y201 on GPIO15/16) as BLE sleep clock"
+	depends on W1_LIGHT_SLEEP
+	help
+	  KUT-1 populates a 32.768 kHz crystal on XTAL32_P/N (GPIO15/16). Using
+	  it as the BLE modem-sleep clock allows powering down the 40 MHz main
+	  crystal during light sleep, saving ~0.5-1.5 mA continuous standby draw.
 
 source "Kconfig.zephyr"

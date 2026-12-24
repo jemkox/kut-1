@@ -9,11 +9,14 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "w1_esp.h"
+#include "w1_magcal.h"
 
 extern const struct w1_esp_hal hal;
 
 /* FPGA_PWR_EN low, every switched-domain pin high-Z (§7.3) */
 int hal_init(void);
+/* Pulse EXP_RST_N (GPIO48 on P128/P129) to recover a wedged TCA6416A expander */
+void hal_exp_reset(void);
 /* UART1 bytes, waiting up to wait_ms for the first (0 while it is down) */
 int hal_uart_read(uint8_t *b, size_t n, uint32_t wait_ms);
 /* end a hal_uart_read() wait now (a GPIO interrupt: touch, the expander) */
@@ -32,5 +35,9 @@ struct w1_ui_prefs {
 };
 void hal_get_ui_prefs(struct w1_ui_prefs *p);
 void hal_set_ui_prefs(const struct w1_ui_prefs *p);
+
+/* the compass's calibration against the crown's magnet, in NVS (w1/mag) */
+void hal_get_magcal(struct w1_magcal *m);
+void hal_set_magcal(const struct w1_magcal *m);
 
 #endif

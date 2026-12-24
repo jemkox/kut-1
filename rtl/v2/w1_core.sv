@@ -26,7 +26,8 @@ module w1_core #(
                                             // 0: simulation map (CLINT 0x0200_xxxx and
                                             //    the UART page 0x1xxx_xxxx uncached)
   parameter int          DLINES   = 256,
-  parameter int          ILINES   = 256
+  parameter int          ILINES   = 256,
+  parameter logic [31:0] RAM_BYTES = 32'h0400_0000
 ) (
   input  logic        clk,
   input  logic        rst,
@@ -62,9 +63,16 @@ module w1_core #(
   function automatic logic tcm_win(input logic [31:0] a);
     tcm_win = a[31:14] == ITCM_BASE[31:14] || a[31:14] == DTCM_BASE[31:14];
   endfunction
-  function automatic logic cacheable(input logic [31:0] a);
-    if (SOC) cacheable = a[31] || a[31:14] == 18'h0004;
-    else     cacheable = !(a[31:16] == 16'h0200 || a[31:28] == 4'h1 || tcm_win(a));
+  function automatic logic ram_win(input logic [31:0] a);
+    ram_win = a[31:27] == 5'b10000 && {5'b0, a[26:0]} < RAM_BYTES;
+  endfunction
+  function automatic logic cacheable_rd(input logic [31:0] a);
+    if (SOC) cacheable_rd = ram_win(a) || (a[31:14] == 18'h0004 && a[13:12] != 2'b11);
+    else     cacheable_rd = !(a[31:16] == 16'h0200 || a[31:28] == 4'h1 || tcm_win(a));
+  endfunction
+  function automatic logic cacheable_wr(input logic [31:0] a);
+    if (SOC) cacheable_wr = ram_win(a);
+    else     cacheable_wr = !(a[31:16] == 16'h0200 || a[31:28] == 4'h1 || tcm_win(a));
   endfunction
   /* verilator lint_on UNUSEDSIGNAL */
 
@@ -578,7 +586,7 @@ module w1_core #(
   assign m1_word = m1_held ? m1_word_c : m1_dt ? dt_q : pa_word;
   assign m1_hit  = m1_held ? m1_hit_c
                            : (dc_valid[m1_ea[IW+4:5]] && pa_tag == m1_ea[31:IW+5]);
-  assign m1_cacheable = cacheable(m1_ea);
+  assign m1_cacheable = m1_st ? cacheable_wr(m1_ea) : cacheable_rd(m1_ea);
   assign m1_io   = !m1_cacheable;
   assign m1_off  = m1_ea[1:0];
   assign m1_nby  = (m1_f3[1:0] == 2'b00) ? 3'd1 : (m1_f3[1:0] == 2'b01) ? 3'd2 : 3'd4;
@@ -754,7 +762,7 @@ module w1_core #(
   /* verilator lint_off PINCONNECTEMPTY */
   logic halt_n;
   always_ff @(posedge clk) halt <= rst ? 1'b0 : halt_n;
-  csrs_m CSR(.clk(clk), .reset(rst), .halt_in(halt),
+  csrs_m #(.HAS_A(1'b0)) CSR(.clk(clk), .reset(rst), .halt_in(halt),
              .trap_en(m2_trap), .trap_to_sup(1'b0), .sret_en(1'b0), .cs_pc(m2_pc),
              .trap_pc(m2_pc),
              .trap_cause(m2_irq ? (32'h8000_0000 | {27'h0, irq_cause}) :
@@ -835,7 +843,7 @@ module w1_core #(
   assign m2_nby = (m2_f3[1:0] == 2'b00) ? 3'd1 : (m2_f3[1:0] == 2'b01) ? 3'd2 : 3'd4;
   assign q_xw   = ({1'b0, m2_off} + m2_nby) > 3'd4;
   logic m2_io;
-  assign m2_io  = !cacheable(m2_ea);
+  assign m2_io  = !(m2_st ? cacheable_wr(m2_ea) : cacheable_rd(m2_ea));
   // byte enables and data for the word being stored (part 0 / part 1)
   logic [7:0]  q_be8;
   logic [63:0] q_sd64;

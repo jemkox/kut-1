@@ -39,7 +39,7 @@ apl = tot / n
 BATT_NOM_MAH = 530            # D: round Ø35 x 4.8 mm Li-Po (PowerStream GMT483533-PCB / LPR483535 class)
 BATT_USABLE = 0.90            # A: 90 % usable capacity (cutoff margin + aging)
 BATT_MAH = BATT_NOM_MAH * BATT_USABLE
-CELL_V = 3.7                  # D: nominal 3.7 V Li-Po (charged to 4.20 V by BQ25180 at 100 mA)
+CELL_V = 3.7                  # D: nominal 3.7 V Li-Po (charged to 4.20 V by BQ25180 at 150 mA)
 BUCK = 0.88                   # A: TPS62841 / TPS62840 bucks & TPS63900 buck-boost efficiency
 
 # ---- currents from the cell (mA) ----
@@ -143,5 +143,5 @@ print(f'Typical day sensitivity (BLE sleep 1.5-2.5 mA): {typ_pes:.1f}-{typ_opt:.
 print(f'Full mode without a break (a game): {cont_lo:.1f}-{cont_hi:.1f} h')
 print(f'Lite face on without a break: {lite_cont:.1f} h')
 print(f'Without light sleep, a typical day: {no_sleep:.0f} h')
-print(f'Charge time at 100 mA (BQ25180 ICHG, 0->90 %): ~{BATT_NOM_MAH * 0.9 / 100:.1f} h '
+print(f'Charge time at 150 mA (BQ25180 ICHG, 0->90 %): ~{BATT_NOM_MAH * 0.9 / 150:.1f} h '
       f'(within the 6 h safety timer; top-off CV adds ~1 h)')

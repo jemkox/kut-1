@@ -1,21 +1,20 @@
 # KUT-1 (Watch 1) boards: schematic and PCB setup
 
-**Current boards (frozen 2026-12-18; open items in `docs/watch1/STATUS.md`):**
-- **Main board P127:** `kut1/dfm/P127/` (8 layers, Ø39 × 0.8 mm,
-  hole-free, clamped by the A10 case). Gerbers `KUT1_P127_JLCPCB.zip`,
-  BOM/CPL in `order/` (made by `kut1/dfm/p127_order.py`; U603, the crown
-  sensor, fitted since 2026-12-19). Checks: `tools/kut1_docs/check_design.py`,
-  datasheet `docs/kut1/BOARD_DATASHEET.md`.
-- **Back flex for A10:** `kut1/flex/` (order files still to make).
-- **Case A10:** `cnc/a10/` (`build.sh`, `verify.py`), drawings in
-  `drawings/case/` and `drawings/pcb/`.
+**Current boards (audit-remediated 2026-12-21; open items in `docs/watch1/STATUS.md`):**
+- **Main board P130:** `kut1/dfm/P130/` (8 layers, Ø39 × 0.8 mm,
+  hole-free, clamped by the A10-R2 case). Gerbers `KUT1_P130_JLCPCB.zip`,
+  BOM/CPL in `order/` (made by `kut1/dfm/p129_order.py`). Checks:
+  `tools/kut1_docs/check_design.py`, datasheet `docs/kut1/BOARD_DATASHEET.md`.
+- **Back flex for A10-R2:** `kut1/flex/` (`kut1/flex/order/` Gerbers, BOM, CPL,
+  stiffener spec; 0 DRC/ERC errors, 0 vias in bends or SMT pads, `0.20 mm` power traces).
+- **Case A10-R2:** `cnc/a10/` (`a10.py`, `verify.py`, 62 solids, 0 overlaps),
+  drawings in `drawings/case/` and `drawings/pcb/`.
 
 **History note:** from "The PCB file" down, most of this page describes the
-first board, `watch1.kicad_pcb` (6 layers, screw holes, made for the
-Zeblaze GTR 3 Pro donor shell), its generator pipeline (`gen/`) and its
-order files in `fab/` and `backflex/fab/`. **Do not order from `fab/`:**
-it does not fit A10 and fails JLCPCB's via rule. P127 grew out of it
-(`kut1/`), and the art, sheets and parts reasoning below still apply.
+earlier donor-shell design (`gen/`). Superseded donor boards (`watch1.kicad_pcb`,
+`backflex/`) and superseded revisions (`P127`, `P128`) were archived to Google
+Drive (`KUT-1/archive-2026-12-21/`). P129 grew out of `gen/` + `kut1/`, and the
+art, sheets and parts reasoning below still apply.
 
 **Name: KUT-1.** Kut is the holy blessing Tengri grants in old Turkic
 belief. The boards carry Turkic mythology wherever there is room

@@ -1,6 +1,6 @@
 # The watch board: FPGA pins, banks and what the PCB needs
 
-> **2026-12-19:** the pins and banks below are what board P127 uses (`docs/kut1/FPGA_CHECK.md` checks `fpga/watch/watch.cst` against P127). The notes on board build ("6-layer", BQ25120A, the donor's antenna) are from before P127: P127 is 8 layers, BQ25180, antenna TBC (STATUS A8).
+> **2026-12-21:** the pins and banks below are what board **P129** uses (`docs/kut1/FPGA_CHECK.md` checks `fpga/watch/watch.cst` against P129). P129 is 8 layers (≥ 0.125 mm via-hole-to-copper), BQ25180 power-path (`BQ_SYS`), GPIO48 → `EXP_RST_N`, and 2-pad coax `AE201` on `B.Cu` (STATUS A8).
 
 Status (2026-11-14): a pin and bank plan for the watch's FPGA on its real
 package, checked by place and route and against Gowin's pinout workbook

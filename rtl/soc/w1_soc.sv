@@ -159,7 +159,11 @@ module w1_soc #(
   logic [NS-1:0] s_stb, s_ack, s_err;
   logic [NS-1:0][31:0] s_dat_r;
   logic        bus_timeout;
+`ifdef W1_RAM_PSRAM
+  w1_bus #(.RAM_BYTES(32'h0400_0000), .NS(NS)) BUS(.clk(clk), .rst(srst),
+`else
   w1_bus #(.RAM_BYTES(32'h0200_0000), .NS(NS)) BUS(.clk(clk), .rst(srst),
+`endif
     .m0_cyc(c_cyc), .m0_stb(c_stb), .m0_we(c_we), .m0_adr(c_adr), .m0_dat(c_dat_w),
     .m0_sel(c_sel), .m0_cti(c_cti), .m0_ack(c_ack), .m0_err(c_err), .m0_dat_r(c_dat_r),
     .m1_cyc(d_cyc), .m1_stb(d_stb), .m1_we(d_we), .m1_adr(d_adr), .m1_dat(32'h0),
@@ -175,11 +179,9 @@ module w1_soc #(
   // slave 1: RAM. Only a power-on reset restarts its power-up sequence; a
   // soft reset leaves RAM contents (and the SDRAM's refresh) running.
   logic ram_ready;
+  logic [1:0] ram_cal;
 `ifdef W1_RAM_PSRAM
   // 64 MB PSRAM (-DW1_RAM_PSRAM); addresses above it answer ERR
-  /* verilator lint_off UNUSEDSIGNAL */
-  logic [1:0] ram_cal;
-  /* verilator lint_on UNUSEDSIGNAL */
   psram_ctrl #(.CLK_HZ(int'(SYS_CLK_HZ)), .INIT_US(SDRAM_INIT_US)) RAM(
     .clk(clk), .clk90(clk90), .rst(rst), .stb(s_stb[1]), .we(s_we), .adr(s_adr), .dat_w(s_dat_w),
     .sel(s_sel), .cti(s_cti), .ack(s_ack[1]), .err(s_err[1]), .dat_r(s_dat_r[1]),
@@ -187,6 +189,7 @@ module w1_soc #(
     .ps_ce_n(ps_ce_n), .ps_ck(ps_ck), .ps_dq_o(ps_dq_o), .ps_dq_oen(ps_dq_oen), .ps_dq_i(ps_dq_i),
     .ps_dqs_o(ps_dqs_o), .ps_dqs_oen(ps_dqs_oen), .ps_dqs_i(ps_dqs_i));
 `else
+  assign ram_cal = 2'b00;
   // 32 MB SDRAM
   sdram_ctrl #(.CLK_HZ(int'(SYS_CLK_HZ)), .CL(SDRAM_CL), .INIT_US(SDRAM_INIT_US)) RAM(
     .clk(clk), .rst(rst), .stb(s_stb[1]), .we(s_we), .adr(s_adr), .dat_w(s_dat_w),
@@ -263,7 +266,8 @@ module w1_soc #(
   // slave 7: SYSCTL (reset only by power-on: SCRATCH survives soft reset)
   sysctl #(.SYS_CLK_HZ(SYS_CLK_HZ)) SYS(.clk(clk), .rst(rst), .stb(s_stb[7]), .we(s_we),
     .adr(s_adr), .sel(s_sel), .dat_w(s_dat_w), .ack(s_ack[7]), .dat_r(s_dat_r[7]),
-    .bus_timeout(bus_timeout), .ram_ready(ram_ready), .soft_reset(soft_reset), .leds(leds));
+    .bus_timeout(bus_timeout), .ram_ready(ram_ready), .ram_cal(ram_cal),
+    .soft_reset(soft_reset), .leds(leds));
   assign s_err[7] = 1'b0;
   // the line ring from AGB2D to DISP_QSPI
   logic        lw_v, ld_v;

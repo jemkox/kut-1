@@ -91,6 +91,7 @@ int w1_haptic_init(struct w1_haptic *h, const struct w1_haptic_ops *ops,
 
 	h->ops = ops;
 	h->ready = false;
+	h->active = false;
 	h->left = 0;
 	h->forever = false;
 	if (wr(h, R_MODE, MODE_RESET) != 0) {
@@ -172,7 +173,9 @@ int w1_haptic_play(struct w1_haptic *h, uint8_t effect, uint8_t repeat)
 	h->effect = effect;
 	h->forever = repeat == W1_HAPTIC_FOREVER;
 	h->left = (uint8_t)(h->forever ? 4 : repeat + 1);
-	return start(h, true);
+	int r = start(h, true);
+	h->active = (r == 0);
+	return r;
 }
 
 int w1_haptic_stop(struct w1_haptic *h)
@@ -182,6 +185,7 @@ int w1_haptic_stop(struct w1_haptic *h)
 	}
 	h->left = 0;
 	h->forever = false;
+	h->active = false;
 	if (wr(h, R_GO, 0) != 0) {
 		return -EIO;
 	}
@@ -192,19 +196,22 @@ bool w1_haptic_busy(struct w1_haptic *h)
 {
 	uint8_t go = 0;
 
-	return h->ready && (h->left > 0 || (rd(h, R_GO, &go) == 0 && (go & 1)));
+	return h->ready && h->active && (h->left > 0 || (rd(h, R_GO, &go) == 0 && (go & 1)));
 }
 
 void w1_haptic_poll(struct w1_haptic *h)
 {
 	uint8_t go = 0, mode = 0;
 
-	if (!h->ready || rd(h, R_GO, &go) != 0 || (go & 1)) {
+	if (!h->ready || !h->active || rd(h, R_GO, &go) != 0 || (go & 1)) {
 		return;
 	}
 	if (h->left) {
 		start(h, false);
-	} else if (rd(h, R_MODE, &mode) == 0 && !(mode & MODE_STANDBY)) {
-		wr(h, R_MODE, MODE_STANDBY | MODE_INTERNAL);
+	} else {
+		if (rd(h, R_MODE, &mode) == 0 && !(mode & MODE_STANDBY)) {
+			wr(h, R_MODE, MODE_STANDBY | MODE_INTERNAL);
+		}
+		h->active = false;
 	}
 }

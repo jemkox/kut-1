@@ -52,6 +52,9 @@ int w1_crown_init(struct w1_crown *c, const struct w1_crown_ops *ops);
 /* awake: *steps = detents turned since the last poll (signed); re-inits the
  * chip after a power-on reset. 0 or -EIO */
 int w1_crown_poll(struct w1_crown *c, int *steps);
+/* the field at the sensor now, uT, for the compass (w1_magcal.h); leaves the
+ * turning alone. 0, -EIO, -EAGAIN (just reset), -ENODEV */
+int w1_crown_field(struct w1_crown *c, float *y_ut, float *z_ut);
 /* true once the magnet has been seen turning through a usable field */
 bool w1_crown_calibrated(const struct w1_crown *c);
 /* screen off: arm the wake-on-turn interrupt (INT latched low until read) */

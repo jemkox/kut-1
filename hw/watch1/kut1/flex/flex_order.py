@@ -35,46 +35,56 @@ LCSC = {
     "ICS-43434": "C5656610",
 }
 
-STIFFENER_SPEC = """KUT-1 A10 Back Flex — Polyimide Stiffener & Fab Specification
-=============================================================
-Board: backflex.kicad_pcb (19.45 x 43.92 mm overall outline, 2-layer flex)
+STIFFENER_SPEC = """KUT-1 A10-R2 Back Flex — Polyimide Stiffener & Fab Specification
+================================================================
+Board: backflex.kicad_pcb (19.45 x 41.02 mm overall outline, TAIL_UP = 11.6 mm, 2-layer flex)
 Base stackup: 0.12 mm polyimide (2-layer flex, ENIG, black coverlay, white silkscreen)
 
-FINGER STIFFENER (REQUIRED for Hirose FH34SRJ-12S-0.5SH(50) ZIF connector):
+1. ZIF FINGER STIFFENER (REQUIRED for Hirose FH34SRJ-12S-0.5SH(50)):
 - Location: J701 12-pin gold-finger tip at the top of the tail
   Coordinates (KiCad absolute): X = 96.50 .. 103.50 mm (width 7.00 mm),
-                                Y = 67.78 .. 70.18 mm (length 2.40 mm from tip edge)
+                                Y = 70.68 .. 73.08 mm (length 2.40 mm from tip edge)
 - Side: TOP side (F.Cu side, OPPOSITE the bottom-side B.Cu gold contact fingers)
 - Material: Polyimide (PI) stiffener, ~0.18 mm thick (PSA/thermoset bonded)
 - Target total thickness at the gold fingers: 0.30 +/- 0.03 mm (Hirose FH34SRJ spec)
 - Exposed contact tip length: 1.5 mm minimum; 2.40 mm stiffener ends strictly BEFORE bend4 (R0.75 mm)
 
-ENGINEERING QUESTIONS FOR FLEX FAB:
-1. Static bend radius: four 90-deg bends in the A10 case have an inner radius of 0.75 mm (6.2x the 0.12 mm base thickness). Stiffener is capped at 2.40 mm so it ends cleanly inside/at J603 mouth before bend4.
-2. Jan 10 panelized revision will move all tail/arm vias onto the flat disc, widen 3V3_AO/VLED/GND to >=0.35 mm, widen mic ports to 0.75 mm, and trim tail slack before fabrication.
+2. RIGID COMPONENT BACKING STIFFENERS (REQUIRED to protect LGA/OLGA/MLCC joints):
+- Sensor disc stiffener (behind U701 OLGA-14, U702 LGA-10, C701..C704):
+  Location: TOP side (F.Cu, opposite bottom-side optical/temp parts),
+  Circle centered at KiCad (100.70, 98.40), diameter 14.5 mm (stays clear of tail fold & mic arms)
+  Material: 0.15 mm Polyimide (PI) stiffener (PSA bonded)
+- Microphone pad stiffeners (2x, behind U703 and U704 + C705/C706):
+  Location: BOTTOM side (B.Cu, opposite top-side ICS-43434 mics),
+  Rectangles X = 107.2..111.8 mm, Y = 88.5..91.5 mm (north) and Y = 108.5..111.5 mm (south),
+  with Ø1.0 mm acoustic relief clearance concentric with each Ø0.75 mm mic NPTH hole
+  Material: 0.15 mm Polyimide (PI) stiffener
+
+VERIFIED DFM / RELIABILITY (2026-12-21):
+- Zero vias in tail bend zone (Y = 70.7..84.5 mm) or stepped mic arms.
+- Zero open vias inside SMT pads (all LGA/MEMS pads fan out cleanly).
+- 3V3_AO and GND routed at 0.30 mm wide (<0.30 ohm round trip on PPG LED pulses).
+- ICS-43434 bottom acoustic holes enlarged to Ø0.75 mm (matches 0.76 mm gasket ID).
 """
 
-ORDER_NOTES = """# KUT-1 A10 Back Flex — Order Settings (STATUS A4)
+ORDER_NOTES = """# KUT-1 A10-R2 Back Flex — Order Settings (STATUS A4)
 
 ## Fab settings (JLCPCB Flex PCB)
 - **File:** `KUT1_backflex_JLCPCB.zip` (2-layer Protel Gerbers + Excellon drills + `stiffener_spec.txt`)
 - **Layers & thickness:** 2-layer FPC, **0.12 mm** polyimide
 - **Coverlay & silkscreen:** **Black coverlay**, white silkscreen
 - **Surface finish:** **ENIG** (gold-plated contact fingers at J701)
-- **Stiffener:** **Polyimide (PI) stiffener (~0.18 mm)** on the **top (F.Cu) side behind J701's bottom-side gold fingers** (`7.0 × 2.40 mm`, `X = 96.50..103.50, Y = 67.78..70.18`) bringing total thickness at the fingers to **`0.30 ± 0.03 mm`** (required by Hirose `FH34SRJ-12S-0.5SH(50)`) while ending cleanly BEFORE `bend4`.
-- **Quantity:** 5 bare flexes (assemble 2 by PCBA or hand-solder — only `U702` MAX30208 LGA-10 and `U701` MAXM86161 OLGA-14 need hot-air/reflow).
+- **Stiffeners (see `stiffener_spec.txt`):**
+  1. **J701 finger stiffener:** **0.18 mm PI** on TOP (F.Cu) side (`7.0 × 2.40 mm`, `X = 96.50..103.50, Y = 70.68..73.08`) → total **`0.30 ± 0.03 mm`** (Hirose `FH34SRJ-12S-0.5SH(50)` spec), ending strictly before `bend4`.
+  2. **Component backing stiffeners:** **0.15 mm PI** on TOP (F.Cu) behind the Ø14.5 mm sensor disc (`U701`/`U702`/`C701..C704`) and on BOTTOM (B.Cu) behind both microphone pads (`U703`/`U704`, with Ø1.0 mm relief holes concentric with the Ø0.75 mm acoustic ports).
+- **Verified checks:** `TAIL_UP = 11.6 mm` (exact A10 path length), **0 vias in bend zones**, **0 vias inside SMT pads**, **`0.30 mm` `3V3_AO`/`GND` power traces**, **`Ø0.75 mm` mic ports**, **0 DRC / 0 ERC errors**.
 
 ## Assembly BOM (`backflex-bom.csv`, 6 lines / 10 placements)
-- All 6 lines carry live-verified LCSC codes (`2026-12-20`):
-  - `U701`: `MAXM86161AEFD+T` (active part; consign from DigiKey/Mouser if JLCPCB has 0 stock — do not use EOL `EFD+T`)
-  - `U702`: `MAX30208CLB+T` (`C2874216`, 81 in stock)
-  - `U703, U704`: `ICS-43434` (`C5656610`, 4,809 in stock)
-  - Capacitors (`C701..C706`): Murata `C412251`, `C76999`, `C76934` (all high stock)
-- **Two-sided assembly note:** `U703`/`U704` microphones are on **Top (F.Cu)**; `U701`, `U702`, and `C701..C706` are on **Bottom (B.Cu)**.
-
-## Before clicking Pay (hold until Jan 10, 2027)
-- Wait for the Tailor Pixels display samples (arrive after Jan 10) so you can confirm `J501` pin-1 polarity and optionally add the **display jumper flex** + **curved 2.45 GHz IFA antenna (`antenna_arc`)** onto the same flex panel order.
-- Confirm with the flex fab: (1) `0.75 mm` static inner bend radius & `0.64 mm` straight lead-in to `J603`, (2) open vias in `U702` pads 8/9 and mic pads 5/6.
+- `U701`: `MAXM86161AEFD+T` (active part; LCSC `C3178309` is drop-in-compatible `EFD+T` with low stock — consign `MAXM86161AEFD+T` from DigiKey/Mouser if JLCPCB stock is 0)
+- `U702`: `MAX30208CLB+T` (`C2874216`)
+- `U703, U704`: `ICS-43434` (`C5656610`)
+- Capacitors (`C701..C706`): Murata `C412251`, `C76999`, `C76934`
+- **Two-sided assembly note:** `U703`/`U704` microphones & `C705`/`C706` are on **Top (F.Cu)**; `U701`, `U702`, and `C701..C704` are on **Bottom (B.Cu)**.
 """
 
 

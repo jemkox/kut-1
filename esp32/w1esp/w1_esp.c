@@ -204,7 +204,7 @@ static int64_t part_block(struct w1_esp *e, uint32_t first, uint32_t n, uint32_t
 	return -1;
 }
 
-#define ASSETS_BLOCKS ((0x40000000u - W1_PART_ASSETS) / W1_NAND_BLOCK)
+#define ASSETS_BLOCKS ((0x20000000u - W1_PART_ASSETS) / W1_NAND_BLOCK) /* 512 MB W25N04KV */
 
 static void scan_assets(struct w1_esp *e)
 {
@@ -541,19 +541,23 @@ static uint8_t link_deliver(void *ctx, uint8_t type, const uint8_t *p, uint16_t 
 		}
 		return W1_ACK_OK;
 	case W1_SAVE_CHUNK:
-		/* the game's save, on its way out (§13.2 step 7) */
+		/* the game's save, on its way out (§13.2 step 7). Require strictly
+		 * contiguous offsets from 0 so a lost link frame never overwrites the
+		 * previous good NAND save with stale bytes mixed into save_buf. */
 		if (e->game.active && e->game.exiting && len >= 5 && e->save_buf) {
 			uint32_t off = w1_get32(p), n = len - 5u;
 
-			if (off + n <= e->save_cap) {
+			if (off + n > e->save_cap || off > e->game.save_expect) {
+				e->game.save_bad = true;
+			} else if (off == e->game.save_expect) {
 				memcpy(e->save_buf + off, p + 5, n);
-				if (off + n > e->game.save_got) {
-					e->game.save_got = off + n;
-				}
+				e->game.save_expect = off + n;
+				e->game.save_got = e->game.save_expect;
 				if (p[4]) {
 					e->game.got_last = true;
 				}
 			}
+			/* Duplicate retransmission with off < save_expect is ignored cleanly. */
 		}
 		return W1_ACK_OK;
 	case W1_BOOT_SELECT:
@@ -739,7 +743,8 @@ void w1_esp_poll(struct w1_esp *e)
 static void game_end(struct w1_esp *e)
 {
 	e->game.active = false;
-	if (e->game.exiting && e->game.got_last && e->save_buf) {
+	if (e->game.exiting && e->game.got_last && !e->game.save_bad &&
+	    e->game.save_got == e->game.save_expect && e->save_buf) {
 		int r;
 
 		power_up(e);
@@ -750,7 +755,8 @@ static void game_end(struct w1_esp *e)
 		power_off(e, "save written");
 		logf_(e, "game save: %u bytes, %s", e->game.save_got, r == 0 ? "written" : "NOT written");
 	} else if (e->game.exiting) {
-		logf_(e, "game save: none came back, the old one is kept");
+		logf_(e, "game save: %s, the old one is kept",
+		      e->game.save_bad ? "chunk lost/incomplete" : "none came back");
 	}
 	if (e->game.back_home) {
 		w1_esp_power_on(e, W1_PWR_USER);
@@ -791,6 +797,8 @@ void w1_esp_exit_game(struct w1_esp *e)
 	}
 	e->game.exiting = true;
 	e->game.save_got = 0;
+	e->game.save_expect = 0;
+	e->game.save_bad = false;
 	e->game.got_last = false;
 	w1_esp_shutdown(e, W1_PWR_EXIT_CONSOLE);
 }

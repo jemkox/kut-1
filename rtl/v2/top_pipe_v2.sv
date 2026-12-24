@@ -80,7 +80,11 @@ module top_pipe (
   logic unused_l;
   assign unused_l = lwe ^ (^lwa) ^ (^lwd) ^ retire;
   /* verilator lint_on UNUSEDSIGNAL */
-  w1_core #(.RESET_PC(32'h0001_0000), .SOC(1'b1)) CORE(
+`ifdef W1_RAM_PSRAM
+  w1_core #(.RESET_PC(32'h0001_0000), .SOC(1'b1), .RAM_BYTES(32'h0400_0000)) CORE(
+`else
+  w1_core #(.RESET_PC(32'h0001_0000), .SOC(1'b1), .RAM_BYTES(32'h0200_0000)) CORE(
+`endif
     .clk(clk), .rst(reset),
     .wb_cyc(wb_cyc), .wb_stb(wb_stb), .wb_we(wb_we), .wb_adr(wb_adr), .wb_dat_o(wb_dat_o),
     .wb_sel(wb_sel), .wb_cti(wb_cti), .wb_ack(wb_ack), .wb_err(wb_err), .wb_dat_i(wb_dat_i),

@@ -37,6 +37,7 @@
 #include <zephyr/shell/shell.h>
 #include <lvgl.h>
 
+#include "charger.h"
 #include "hal.h"
 #include "lite.h"
 #include "phone.h"
@@ -85,6 +86,7 @@ enum modal_kind {
 	MOD_CALL,
 	MOD_FIND,
 	MOD_TIMER,
+	MOD_POWER,
 };
 
 struct inbox_item {
@@ -735,6 +737,16 @@ static void show_modal(enum modal_kind mk)
 		lv_obj_add_flag(lm->mod_btn_l, LV_OBJ_FLAG_HIDDEN);
 		lv_label_set_text(lm->mod_btn_r_lbl, "DISMISS");
 		lv_obj_remove_flag(lm->mod_btn_r, LV_OBJ_FLAG_HIDDEN);
+	} else if (mk == MOD_POWER) {
+		lv_obj_set_style_arc_color(lm->mod_arc, lv_color_hex(AMBER), LV_PART_INDICATOR);
+		lv_label_set_text(lm->mod_tag, "POWER OFF");
+		lv_obj_set_style_text_color(lm->mod_tag, lv_color_hex(AMBER), 0);
+		lv_label_set_text(lm->mod_title, "TURN OFF?");
+		lv_label_set_text(lm->mod_sub, "ONLY THE CHARGER WAKES IT");
+		lv_label_set_text(lm->mod_btn_l_lbl, "CANCEL");
+		lv_label_set_text(lm->mod_btn_r_lbl, "OFF");
+		lv_obj_remove_flag(lm->mod_btn_l, LV_OBJ_FLAG_HIDDEN);
+		lv_obj_remove_flag(lm->mod_btn_r, LV_OBJ_FLAG_HIDDEN);
 	} else {
 		lv_obj_set_style_arc_color(lm->mod_arc, lv_color_hex(AMBER), LV_PART_INDICATOR);
 		lv_label_set_text(lm->mod_tag, "COUNTDOWN");
@@ -1063,6 +1075,8 @@ static void build_ui(void)
 		lm->tl_face_btn = mk_btn(lm->pg_tools, 240, 298, 150, 52, &lm->st_btn,
 					 &lv_font_montserrat_14, ICE_W, "HUD",
 					 &lm->tl_face_lbl);
+		mk_btn(lm->pg_tools, 168, 362, 130, 38, &lm->st_btn, &lv_font_montserrat_12,
+		       SLATE, "POWER OFF", NULL);
 
 		lv_obj_t *f = mk_label(lm->pg_tools, &lv_font_montserrat_12, STEEL, 3);
 		lv_label_set_text(f, LV_SYMBOL_LEFT "  WATCH FACE");
@@ -1185,6 +1199,14 @@ static void handle_tap(int x, int y)
 				show_modal(MOD_NONE);
 			} else if (hit(x, y, 233, 270, 173, 100)) {
 				phone_notify_action(W1_CALL_ID, 3, 0);
+				show_modal(MOD_NONE);
+			}
+		} else if (lm->modal == MOD_POWER) {
+			if (hit(x, y, 233, 270, 173, 100)) {
+				show_modal(MOD_NONE);
+				show_page(PG_FACE);
+				charger_request_power_off();
+			} else if (hit(x, y, 60, 270, 173, 100)) {
 				show_modal(MOD_NONE);
 			}
 		} else {
@@ -1338,6 +1360,8 @@ static void handle_tap(int x, int y)
 			hal_set_ui_prefs(&lm->prefs);
 			apply_face_style();
 			refresh_tools(now);
+		} else if (hit(x, y, 158, 360, 150, 44)) {
+			show_modal(MOD_POWER);
 		}
 		break;
 	}
@@ -1563,8 +1587,7 @@ static void handle_ev(const struct lite_ev *e)
 		break;
 	case EV_SET_BRIGHT:
 		if (disp_dev) {
-			lm->screen_off = false;
-			lm->dimmed = false;
+			wake_screen();
 			display_set_brightness(disp_dev, e->flags);
 		}
 		break;
@@ -1747,6 +1770,19 @@ static void lite_thread(void *a, void *b, void *c)
 		    !lm->toast_until && now - lm->last_act_ms >= IDLE_DIM_MS) {
 			lm->dimmed = true;
 			apply_brightness();
+		}
+
+		/* an unanswered power-off question goes away by itself */
+		if (lm->modal == MOD_POWER && now - lm->last_act_ms >= 15000) {
+			show_modal(MOD_NONE);
+		}
+
+		/* then off, on every page: the A10 case has no button to do it, and
+		 * the watch only sleeps with the screen off. "NO DIM" keeps it on */
+		if (CONFIG_W1_SCREEN_OFF_S > 0 && lm->prefs.auto_dim && !lm->screen_off &&
+		    lm->modal == MOD_NONE && !lm->toast_until &&
+		    now - lm->last_act_ms >= CONFIG_W1_SCREEN_OFF_S * 1000) {
+			sleep_screen();
 		}
 
 		if (!lm->screen_off) {

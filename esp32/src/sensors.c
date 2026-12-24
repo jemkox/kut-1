@@ -15,12 +15,15 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/shell/shell.h>
 
+#include "crown.h"
 #include "hal.h"
+#include "heat.h"
 #include "lite.h"
 #include "sensors.h"
 #include "sleep.h"
 #include "w1_imu.h"
 #include "w1_compass.h"
+#include "w1_magcal.h"
 #include "w1_gauge.h"
 #include "w1_ppg.h"
 #include "w1_temp.h"
@@ -314,10 +317,17 @@ static void skin_setup(void)
 	LOG_INF("MAX30208 ready at 0x%02x (GPIO0 high-Z safe)", W1_TEMP_ADDR);
 }
 
-static void skin_service(void)
+/* every 10 min; every minute while the screen or the FPGA is on, for heat.c */
+#define SKIN_IDLE_MS 600000
+#define SKIN_MS      60000
+
+static void skin_service(bool idle)
 {
 	int64_t now = k_uptime_get();
 
+	if (!idle && skin_next_ms > now + SKIN_MS) {
+		skin_next_ms = now + SKIN_MS;
+	}
 	if (!skin.ready || now < skin_next_ms) {
 		return;
 	}
@@ -336,11 +346,11 @@ static void skin_service(void)
 		st.skin_temp_mc = mc;
 	}
 	skin_pending = false;
-	skin_next_ms = now + 600000; /* every 10 min */
+	skin_next_ms = now + (idle ? SKIN_IDLE_MS : SKIN_MS);
 }
 #else
 static void skin_setup(void) {}
-static void skin_service(void) {}
+static void skin_service(bool idle) { ARG_UNUSED(idle); }
 #endif
 
 void sensors_init(void)
@@ -357,7 +367,7 @@ void sensors_poll(bool idle)
 {
 	imu_service(idle);
 	fuel_service(idle);
-	skin_service();
+	skin_service(idle);
 }
 
 void sensors_snapshot(struct sensors_state *out)
@@ -366,6 +376,103 @@ void sensors_snapshot(struct sensors_state *out)
 		*out = st;
 	}
 }
+
+/* ---- the compass without the crown's magnet (w1esp/w1_magcal.h) ----
+ * The compass's own axes on this board (U606 at 0 degrees, ball A1 top left):
+ * x to 12 o'clock, y to 3 o'clock, z down through the wrist. */
+#if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(w1_mag))
+#define HALL_AVG 8
+
+/* the compass (awake) and the crown's sensor at the same time: the compass takes
+ * about 10 ms, the Hall readings run over those (13 ms), so that a turning crown
+ * is seen at nearly the same angle by both */
+static int mag_pair(float b[3], float h[2])
+{
+	struct w1_compass_sample s;
+	float y, z;
+	int r;
+
+	h[0] = h[1] = 0;
+	r = w1_compass_trigger(&compass);
+	for (int i = 0; r == 0 && i < HALL_AVG; i++) {
+		r = crown_field(&y, &z);
+		h[0] += y / HALL_AVG;
+		h[1] += z / HALL_AVG;
+		k_usleep(1500);
+	}
+	for (int i = 0; r == 0 && i < 10; i++) {
+		r = w1_compass_read(&compass, &s);
+		if (r != -EAGAIN) {
+			break;
+		}
+		r = i < 9 ? 0 : -EAGAIN;
+		k_msleep(2);
+	}
+	if (r != 0) {
+		return r;
+	}
+	b[0] = s.x_ut;
+	b[1] = s.y_ut;
+	b[2] = s.z_ut;
+	return s.overflow ? -ERANGE : 0;
+}
+
+static float heading_12(const float e[3])
+{
+	const struct w1_compass_sample s = {.x_ut = e[0], .y_ut = e[1], .z_ut = e[2]};
+	/* w1_compass_heading_deg gives the way y points: 3 o'clock here */
+	float d = w1_compass_heading_deg(&s) - 90.0f;
+
+	return d < 0 ? d + 360.0f : d;
+}
+
+/* one of the two calibration steps: 0, or <0 with the reason printed */
+static int mag_calibrate(const struct shell *sh, bool crown)
+{
+	static struct w1_magfit fit;
+	struct w1_magcal cal;
+	float b[3], h[2], rms = 0;
+	int64_t end;
+	int r;
+
+	hal_get_magcal(&cal);
+	if (!crown && !(cal.ver == W1_MAGCAL_VER && cal.have_k)) {
+		shell_error(sh, "first: sens compass crown");
+		return -EINVAL;
+	}
+	r = w1_compass_init(&compass, &mag_ops);
+	if (r != 0) {
+		shell_error(sh, "no compass (%d)", r);
+		return r;
+	}
+	shell_print(sh, crown ? "lay the watch down and turn the crown slowly, 15 s"
+			      : "turn the watch in every direction, crown left alone, 25 s");
+	w1_magfit_reset(&fit);
+	for (end = k_uptime_get() + (crown ? 15000 : 25000); k_uptime_get() < end;) {
+		if (mag_pair(b, h) == 0) {
+			if (crown) {
+				w1_magfit_crown_add(&fit, b, h);
+			} else {
+				w1_magfit_turn_add(&fit, &cal, b, h);
+			}
+		}
+		k_msleep(20);
+	}
+	(void)w1_compass_suspend(&compass);
+	r = crown ? w1_magfit_crown_solve(&fit, &cal, &rms)
+		  : w1_magfit_turn_solve(&fit, &cal, &rms);
+	if (r != 0) {
+		shell_error(sh, "not good enough (%d), %u samples, %d uT left: %s", r, fit.n, (int)rms,
+			    r == -ENODATA ? "turn it further" :
+			    crown ? "keep the watch still" : "keep away from iron and magnets");
+		return r;
+	}
+	hal_set_magcal(&cal);
+	shell_print(sh, "saved: %u samples, %d.%d uT left%s", fit.n, (int)rms,
+		    (int)(rms * 10.0f) % 10, crown ? "; next: sens compass turn" : "");
+	return 0;
+}
+#endif
 
 /* ---- shell: "sens status|imu|compass|temp|ppg" ---- */
 static int cmd_sens_status(const struct shell *sh, size_t argc, char **argv)
@@ -379,42 +486,50 @@ static int cmd_sens_status(const struct shell *sh, size_t argc, char **argv)
 	shell_print(sh, "imu:   %s  steps %u", st.have_imu ? "ok" : "none", st.steps);
 	shell_print(sh, "skin:  %s  %d.%03d C", st.have_temp ? "ok" : "none",
 		    (int)(st.skin_temp_mc / 1000), abs((int)(st.skin_temp_mc % 1000)));
+	if (heat_die_mc() != INT32_MIN) {
+		shell_print(sh, "ESP32: %d C", (int)(heat_die_mc() / 1000));
+	}
 	return 0;
 }
 
 static int cmd_sens_compass(const struct shell *sh, size_t argc, char **argv)
 {
-	ARG_UNUSED(argc);
-	ARG_UNUSED(argv);
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(w1_mag))
-	struct w1_compass_sample s;
-	int r = w1_compass_init(&compass, &mag_ops);
+	struct w1_magcal cal;
+	float b[3], h[2], e[3];
+	int r;
 
-	if (r == 0) {
-		r = w1_compass_trigger(&compass);
-		k_msleep(15);
-		if (r == 0) {
-			r = w1_compass_read(&compass, &s);
+	if (argc > 1) {
+		if (strcmp(argv[1], "crown") != 0 && strcmp(argv[1], "turn") != 0) {
+			shell_error(sh, "sens compass [crown|turn]");
+			return -EINVAL;
 		}
+		return mag_calibrate(sh, argv[1][0] == 'c');
+	}
+	r = w1_compass_init(&compass, &mag_ops);
+	if (r == 0) {
+		r = mag_pair(b, h);
 		(void)w1_compass_suspend(&compass);
 	}
 	if (r != 0) {
 		shell_error(sh, "compass read failed (%d)", r);
 		return r;
 	}
-	int32_t x10 = (int32_t)(s.x_ut * 10.0f);
-	int32_t y10 = (int32_t)(s.y_ut * 10.0f);
-	int32_t z10 = (int32_t)(s.z_ut * 10.0f);
-	int32_t h10 = (int32_t)(w1_compass_heading_deg(&s) * 10.0f);
-
-	shell_print(sh, "B=(%d.%d, %d.%d, %d.%d) uT  heading %d.%d deg%s",
-		    (int)(x10 / 10), abs((int)(x10 % 10)),
-		    (int)(y10 / 10), abs((int)(y10 % 10)),
-		    (int)(z10 / 10), abs((int)(z10 % 10)),
-		    (int)(h10 / 10), abs((int)(h10 % 10)),
-		    s.overflow ? " [OVF]" : "");
+	hal_get_magcal(&cal);
+	w1_magcal_apply(&cal, b, h, e);
+	shell_print(sh, "raw (%d, %d, %d) uT, crown (%d, %d) uT", (int)b[0], (int)b[1], (int)b[2],
+		    (int)h[0], (int)h[1]);
+	if (cal.ver != W1_MAGCAL_VER || !cal.have_k || !cal.have_c) {
+		shell_print(sh, "no heading: sens compass %s first",
+			    cal.ver == W1_MAGCAL_VER && cal.have_k ? "turn" : "crown");
+		return 0;
+	}
+	shell_print(sh, "earth (%d, %d, %d) uT, 12 o'clock points to %d deg (held flat)", (int)e[0],
+		    (int)e[1], (int)e[2], (int)heading_12(e));
 	return 0;
 #else
+	ARG_UNUSED(argc);
+	ARG_UNUSED(argv);
 	shell_error(sh, "no BMM150 on this board");
 	return -ENODEV;
 #endif
@@ -460,7 +575,8 @@ static int cmd_sens_ppg(const struct shell *sh, size_t argc, char **argv)
 
 SHELL_STATIC_SUBCMD_SET_CREATE(sens_cmds,
 	SHELL_CMD(status, NULL, "battery, steps, skin temperature", cmd_sens_status),
-	SHELL_CMD(compass, NULL, "single forced BMM150 reading", cmd_sens_compass),
+	SHELL_CMD_ARG(compass, NULL, "compass [crown|turn]: heading, or a calibration step",
+		      cmd_sens_compass, 1, 1),
 	SHELL_CMD_ARG(ppg, NULL, "ppg <hr|spo2|off>: MAXM86161 burst", cmd_sens_ppg, 1, 1),
 	SHELL_SUBCMD_SET_END
 );

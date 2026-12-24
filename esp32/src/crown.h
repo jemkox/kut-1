@@ -13,5 +13,7 @@ int crown_init(void);
 /* in the main loop. idle: the screen and the FPGA are off (arm wake-on-turn,
  * slow polling); to_face: the ESP32's face has the screen (turns go to it) */
 void crown_poll(bool idle, bool to_face);
+/* any thread: the crown magnet's field at its sensor now, uT; 0 or <0 */
+int crown_field(float *y_ut, float *z_ut);
 
 #endif

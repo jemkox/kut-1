@@ -1936,6 +1936,14 @@ esp_host_test:
 	./$(B)/esp32/test_compass | tee $(B)/esp32/test_compass.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_compass.log
 	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_magcal tests/esp32/test_magcal.c esp32/w1esp/w1_magcal.c esp32/w1esp/w1_compass.c -lm
+	./$(B)/esp32/test_magcal | tee $(B)/esp32/test_magcal.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_magcal.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_heat tests/esp32/test_heat.c esp32/w1esp/w1_heat.c
+	./$(B)/esp32/test_heat | tee $(B)/esp32/test_heat.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_heat.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
 	  -o $(B)/esp32/test_gauge tests/esp32/test_gauge.c esp32/w1esp/w1_gauge.c
 	./$(B)/esp32/test_gauge | tee $(B)/esp32/test_gauge.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_gauge.log
@@ -2336,7 +2344,7 @@ watch_timing_run:
 
 .PHONY: watch_bitstream
 watch_bitstream: watch_timing
-	$(OSS_BIN)/gowin_pack -d GW5A-25 -o $(WTB)/watch.fs $(WTB)/seed1.pnr.json
+	$(OSS_BIN)/gowin_pack -d GW5A-25A -o $(WTB)/watch.fs $(WTB)/seed1.pnr.json
 	@ls -lh $(WTB)/watch.fs
 
 soc_timing_home:

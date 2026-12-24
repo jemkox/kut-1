@@ -129,8 +129,9 @@ struct w1_esp_game {
 	bool back_home;           /* after it: boot HOME (else stay off: Lite mode) */
 	bool started;             /* CONSOLE_START sent */
 	bool exiting, got_last;   /* PWR_DOWN_REQ sent; the save's last chunk came */
+	bool save_bad;            /* a save chunk was missed, out of order, or overflowed */
 	uint32_t nand_off, len;   /* where the game is (physical byte offset), its size */
-	uint32_t save_len, save_sent, save_got;
+	uint32_t save_len, save_sent, save_got, save_expect;
 };
 
 struct w1_esp {

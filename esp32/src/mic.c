@@ -12,6 +12,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/logging/log.h>
+#include "i2s_bus.h"
 #include "mic.h"
 #include "w1_voice.h"
 
@@ -45,12 +46,14 @@ int mic_record(int16_t *out, size_t max, size_t *n)
 	if (!device_is_ready(dev)) {
 		return -ENODEV;
 	}
+	w1_i2s_bus_acquire(false);
 	r = i2s_configure(dev, I2S_DIR_RX, &cfg);
 	if (r == 0) {
 		r = i2s_trigger(dev, I2S_DIR_RX, I2S_TRIGGER_START);
 	}
 	if (r != 0) {
 		LOG_ERR("I2S would not start (%d)", r);
+		w1_i2s_bus_release();
 		return r;
 	}
 	atomic_set(&stop, 0);
@@ -67,6 +70,7 @@ int mic_record(int16_t *out, size_t max, size_t *n)
 		k_mem_slab_free(&rx_slab, blk);
 	}
 	i2s_trigger(dev, I2S_DIR_RX, I2S_TRIGGER_DROP);   /* clocks off: the microphones sleep */
+	w1_i2s_bus_release();
 	return r;
 }
 

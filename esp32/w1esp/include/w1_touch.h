@@ -11,7 +11,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define W1_TOUCH_REPORT_LEN 15   /* bytes read from register 00h */
+#define W1_TOUCH_REPORT_LEN 15   /* bytes read from register 00h (CST820) */
+#define W1_TOUCH_CHSC_LEN   7    /* bytes read from register 02h (CHSC6540 @ 0x2E) */
 #define W1_TOUCH_MOVE_PX    8    /* a MOVE once the finger has gone this far */
 #define W1_TOUCH_MOVE_MS    20   /* and not more often than this */
 #define W1_TOUCH_LONG_MS    600  /* held this long within LONG_PX: LONG */
@@ -33,6 +34,9 @@ struct w1_touch_event {
 /* fingers, x and y of the first point; false if the report is not one */
 bool w1_touch_parse(const uint8_t r[W1_TOUCH_REPORT_LEN], uint8_t *fingers, uint16_t *x,
 		    uint16_t *y);
+/* Chipsemi CHSC6540 (I2C 0x2E, 7 bytes read starting at reg 0x02) */
+bool w1_touch_parse_chsc6540(const uint8_t r[W1_TOUCH_CHSC_LEN], uint8_t *fingers, uint16_t *x,
+			     uint16_t *y);
 /* one sample; writes up to 2 events, returns how many */
 int w1_touch_sample(struct w1_touch *t, bool pressed, uint16_t x, uint16_t y, uint32_t now_ms,
 		    struct w1_touch_event ev[2]);

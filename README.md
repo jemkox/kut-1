@@ -6,7 +6,7 @@ An open-source smartwatch built around my own 7-stage RISC-V CPU. An ESP32-S3 ha
 
 ![KUT-1 smartwatch 4K Cycles render — Titanium Gr5 case, natural PEEK exhibition back, and leather strap](hw/watch1/render/out/kut1_hero_full_4k.png)
 
-| Close-up dial & anodized Ti Gr5 bezel | Exhibition PEEK back (Ø18 sapphire) | P127 8-layer PCB & internal stack |
+| Close-up dial & anodized Ti Gr5 bezel | Exhibition PEEK back (Ø18 sapphire) | P129 8-layer PCB & internal stack |
 | :---: | :---: | :---: |
 | ![Close-up hero](hw/watch1/render/out/kut1_hero_4k.png) | ![Exhibition back](hw/watch1/render/out/kut1_back_4k.png) | ![PCB and internals](hw/watch1/render/out/kut1_internals_4k.png) |
 
@@ -14,16 +14,16 @@ An open-source smartwatch built around my own 7-stage RISC-V CPU. An ESP32-S3 ha
 
 - **CPU, SoC & timing:** the 7-stage RISC-V core, full SoC, and display engine are verified in Verilator simulation and close timing at **80.54 MHz** on the watch board's real GW5A-LV25 MG121 package and pinout (`fpga/watch/watch.sdc`, against the 75 MHz gate, 73% LUT, 50/56 BSRAM).
 - **Devkit hardware bring-up (Tang Primer 25K + ESP32-S3):** the ESP32-S3 loads the 921 KB GW5A-25 bitstream over 4-wire SSPI from a cold FPGA in **1.59 s** (`Wakeup Done`), boots the Game Boy Color core, transfers a test ROM (`Cgb-Acid2`) in 180 ms, and runs at **~59.6 fps** with 0 bad packets ([BRINGUP.md](docs/watch1/BRINGUP.md)).
-- **Watch hardware (frozen P127 + A10):**
-  - **Main board `P127`** ([hw/watch1/kut1/dfm/P127/](hw/watch1/kut1/dfm/P127/)): Ø39 × 0.8 mm, 8-layer hole-free ENIG board with POFV filled vias-in-pad, 0.12 mm (~52 Ω) RF feed, 188 footprints (153 top-side placements), passing 14/14 automated design checks ([DESIGN_CHECKS.md](docs/kut1/DESIGN_CHECKS.md), [BOARD_DATASHEET.md](docs/kut1/BOARD_DATASHEET.md), [INTERFACE_CHECK.md](docs/kut1/INTERFACE_CHECK.md), [FPGA_CHECK.md](docs/kut1/FPGA_CHECK.md)).
-  - **CNC case `A10`** ([hw/watch1/cnc/a10/](hw/watch1/cnc/a10/)): Ø44.8 × 13.14 mm, Titanium Gr5 (Ti-6Al-4V) mid-case, turning magnetic crown, axle, and badge (bead-blasted, home-anodised bronze-gold) + natural PEEK exhibition back (`3.62 mm`) with Ø18 sapphire window, `Soberton SP-1308` speaker + ~250 mm³ sealed back chambers + 3× Ø0.85 mm side ports, dual PEEK-rim 2.4 GHz antenna seats, and 1.40 × 0.77 mm FKM O-ring gland. `verify.py` passes across all 57 solids and all 188 `P127` component courtyards (0 overlaps).
+- **Watch hardware (audit-fixed P129 + A10-R2):**
+  - **Main board `P129`** ([hw/watch1/kut1/dfm/P129/](hw/watch1/kut1/dfm/P129/)): Ø39 × 0.8 mm, 8-layer hole-free ENIG board with POFV filled vias-in-pad, 0.12 mm (~52 Ω) RF feed on `B.Cu` over `In6` GND, wide power buses (`0.20–0.35 mm`), via-hole-to-copper **≥ 0.125 mm** (204 spots under JLCPCB's 0.20 mm: needs their waiver, STATUS A1), 190 footprints (153 top-side placements), passing all automated design checks ([DESIGN_CHECKS.md](docs/kut1/DESIGN_CHECKS.md), [BOARD_DATASHEET.md](docs/kut1/BOARD_DATASHEET.md), [INTERFACE_CHECK.md](docs/kut1/INTERFACE_CHECK.md), [FPGA_CHECK.md](docs/kut1/FPGA_CHECK.md)).
+  - **CNC case `A10-R2`** ([hw/watch1/cnc/a10/](hw/watch1/cnc/a10/)): Ø44.8 × 13.74 mm, Titanium Gr5 (Ti-6Al-4V) mid-case, turning magnetic crown, and recessed `OQ` badge (bead-blasted, home-anodised bronze-gold) + 316L stainless `M1.6 × 0.35` threaded axle in PTFE/bronze bushing + natural PEEK exhibition back (`3.92 mm`, `0.70 mm` min floor) with Ø18 sapphire window, `Soberton SP-1308` speaker + sealed `sound_cover.step` + ported C-gasket + 3× Ø0.85 mm side ports, dual PEEK-rim 2.4 GHz antenna seats, extended lugs (`53.30 mm` span), and 1.40 × 0.77 mm FKM O-ring gland. `verify.py` passes across all 62 solids and all 190 `P129` component courtyards (0 overlaps).
   - **Next:** main board fabrication & assembly, CNC titanium/PEEK case machining, and back-flex order after display samples arrive in January 2027.
 
 ### Internal Mechanical Architecture
 
-| Caseback & PCB Top-Down Layout | Vertical X-Z Cutaway (13.14 mm stack) |
+| Caseback & PCB Top-Down Layout | Vertical X-Z Cutaway (13.74 mm stack) |
 | :---: | :---: |
-| ![A10 caseback and P127 top-down internals](docs/kut1/img/internals_plan.png) | ![A10 vertical cross-section cutaway](docs/kut1/img/internals_section.png) |
+| ![A10-R2 caseback and P129 top-down internals](docs/kut1/img/internals_plan.png) | ![A10-R2 vertical cross-section cutaway](docs/kut1/img/internals_section.png) |
 
 ## The CPU
 
@@ -47,11 +47,11 @@ The GFX engine composes two tile layers and 64 sprites one line at a time and st
 | Always-on MCU | ESP32-S3-PICO-1-N8R8 (Zephyr RTOS, BLE via Gadgetbridge, MCUboot OTA + 10 s hardware watchdog) |
 | FPGA & memory | Gowin GW5A-LV25 (MG121 6 × 6 mm BGA), 64 MB OPI PSRAM (`APS512XXN`), 512 MB SPI-NAND (`W25N04KVZEIR`) |
 | Display | 1.43″ 466 × 466 AMOLED (`TOH143XRT-01C`, CO5300 QSPI driver, on-cell touch) under Ø42.5 × 1.0 mm flat sapphire |
-| Crown & haptics | Hole-free turning magnetic crown (diametrically magnetised N52 ring read through 0.9 mm solid Ti wall by `TMAG5273A1` at `0x35`), `DRV2605L` + `VG0625002U` LRA (`0.55+ Grms`) |
+| Crown & haptics | Hole-free turning magnetic crown (diametrically magnetised N52 ring on 316L `M1.6 × 0.35` threaded axle read through 0.50 mm solid Ti wall by `TMAG5273A1` at `0x35`), `DRV2605L` (on `BQ_SYS`) + `VG0625002U` LRA (`0.55+ Grms`) |
 | Sensors & audio | `LSM6DSV16X` IMU (`0x6B`), `BMM150` compass (`0x12`), `MAX17048` fuel gauge (`0x36`), `MAXM86161` PPG (`0x62`), `MAX30208` skin temp (`0x51`), 2× `ICS-43434` I2S mics, `MAX98357A` amp + `Soberton SP-1308` speaker |
 | Power & wireless | Ø35 × 4.8 mm round Li-ion (~530 mAh), pin-free Qi charging (`760308101208A` + `BQ51003` → `BQ25180`), `TPS63900` / `TPS62840` / `TPS62841` rails; 2.4 GHz curved PEEK-rim IFA + `Taoglas FXP75` backup (`AE201`) |
-| Main board & flex | `P127` Ø39 × 0.8 mm 8-layer hole-free ENIG PCB + 2-layer 0.12 mm rear sensor flex (`hw/watch1/kut1/`) |
-| Case | `A10` CNC Titanium Gr5 mid-case/crown/axle/badge + natural PEEK caseback (`44.8 × 13.14 mm`, 22 mm lugs, 19.8 g case parts, [CASE_DATASHEET.md](docs/kut1/CASE_DATASHEET.md)) |
+| Main board & flex | `P129` Ø39 × 0.8 mm 8-layer hole-free ENIG PCB + 2-layer 0.12 mm rear sensor flex (`hw/watch1/kut1/`) |
+| Case | `A10-R2` CNC Titanium Gr5 mid-case/crown/badge + 316L stainless axle + natural PEEK caseback (`44.8 × 13.74 mm`, 22 mm lugs, 53.30 mm span, [CASE_DATASHEET.md](docs/kut1/CASE_DATASHEET.md)) |
 
 ### Design Documentation
 
@@ -92,8 +92,8 @@ cd hw/watch1/cnc/a10 && python3 a10.py && python3 verify.py
 | `rtl/v2/`, `rtl/soc/`, `rtl/` | 7-stage RISC-V core, SoC, PSRAM/NAND controllers, GFX sprite engine, original 5-stage core |
 | `fpga/` | Tang Primer 25K devkit & KUT-1 GW5A-LV25 watch top-level, pin constraints (`watch.cst`, `watch.sdc`) |
 | `esp32/` | Zephyr ESP32-S3 firmware (BLE, Lite watch face, crown, charger, haptics, FPGA loader, OTA) |
-| `hw/watch1/kut1/` | Frozen 8-layer `P127` main PCB, Gerbers, BOM/CPL, schematics, and rear sensor flex |
-| `hw/watch1/cnc/a10/` | Frozen `A10` Titanium Gr5 + PEEK CNC case (CadQuery scripts, STEP models, verification) |
+| `hw/watch1/kut1/` | Audit-fixed 8-layer `P129` main PCB, Gerbers, BOM/CPL, schematics, and A10-R2 rear sensor flex |
+| `hw/watch1/cnc/a10/` | Audit-fixed `A10-R2` Titanium Gr5 + 316L axle + PEEK CNC case (CadQuery scripts, STEP models, verification) |
 | `hw/watch1/render/out/` | 4K Cycles OptiX showcase renders (`kut1_hero_full_4k.png`, `kut1_hero_4k.png`, `kut1_back_4k.png`, `kut1_internals_4k.png`) & 360° turntable viewer |
 | `iss/`, `tests/`, `tb/`, `tools/` | Python reference ISS, testbenches, verification suites, and KUT-1 design checkers |
 | `zephyr/`, `doom/`, `bench/` | Zephyr SoC/board/GFX module, DOOM port, and CoreMark/physics/AI benchmarks |
@@ -105,7 +105,7 @@ KUT-1 grew out of [rv32cpu](docs/rv32cpu/README.md) (also published as [agent-ri
 
 ## Honest Limits
 
-- **Hardware bring-up status:** The CPU, SoC, and Game Boy Color core run on real silicon on a **Tang Primer 25K + ESP32-S3** devkit, and the watch FPGA image closes timing at 80.54 MHz. The custom **KUT-1 `P127` boards and `A10` CNC case** have not yet been fabricated or brought up on hardware.
+- **Hardware bring-up status:** The CPU, SoC, and Game Boy Color core run on real silicon on a **Tang Primer 25K + ESP32-S3** devkit, and the watch FPGA image closes timing at 80.54 MHz. The custom **KUT-1 `P129` boards and `A10-R2` CNC case** have not yet been fabricated or brought up on hardware.
 - **Open-source GW5A toolchain:** `nextpnr-himbaechel` checks clock periods (80.54 MHz vs 75 MHz) but not OPI PSRAM I/O timing windows, and has no GW5A clock-gate cell yet (WFI stops issue, not the clock tree).
 - **To be verified on first unit:** Display jumper pin-1 polarity after panels arrive (Jan 2027), `U603` crown magnetic field swing, on-wrist NanoVNA antenna matching (`C210/L201/C211`), `SP-1308` acoustic tuning, and real light-sleep battery draw.
 

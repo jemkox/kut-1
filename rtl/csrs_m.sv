@@ -7,7 +7,9 @@
 // mscratch, mepc, mcause, mtval, mip (read-only), mcycle, minstret(h), mhartid=0, the
 // cycle/instret/time read-only views, and the 0x3ff test-halt CSR.
 `default_nettype none
-module csrs_m (
+module csrs_m #(
+  parameter bit HAS_A = 1'b1          // v1 core has A extension; v2 core sets 0
+) (
   input  logic        clk,
   input  logic        reset,
   input  logic        halt_in,
@@ -37,7 +39,7 @@ module csrs_m (
   input  logic [11:0] idex_rsel,
   input  logic [63:0] cs_time_mt64,
   input  logic [31:0] mip_in,         // live CLINT pending bits (MTIP, MSIP)
-  input  logic [255:0] hpm_in,        // mhpmcounter3..10 (v2 core; v1 ties 0)
+  input  logic [7:0][31:0] hpm_in,     // mhpmcounter3..10 (v2 core; v1 ties 0)
   output logic [31:0] cs_old_idex,
   output logic [31:0] mstatus_next,
   output logic [31:0] irq_mstatus,     // interrupt enables from registered state;
@@ -69,7 +71,7 @@ module csrs_m (
                           CSR_MINSTRTH = 12'hb82, CSR_CYCLE   = 12'hc00,
                           CSR_TIME     = 12'hc01, CSR_INSTRET = 12'hc02,
                           CSR_TIMEH    = 12'hc81, CSR_INSTRETH = 12'hc82;
-  localparam logic [31:0] MISA_VAL = 32'h4000_1101;   // RV32 I M A, M-mode only
+  localparam logic [31:0] MISA_VAL = HAS_A ? 32'h4000_1101 : 32'h4000_1100; // RV32IM(A), M-mode only
   localparam logic [31:0] MS_MASK  = 32'h0000_0088;   // MIE, MPIE writable
   localparam logic [31:0] MS_MPP   = 32'h0000_1800;   // MPP fixed at M
 
@@ -82,7 +84,7 @@ module csrs_m (
   function automatic logic [31:0] rd(input logic [11:0] sel,
       input logic [31:0] ms, mie, mtvec, mscr, mepc, mcause, mtval, mcyc, minst, minsth,
       input logic [2:0] minh, input logic hlt, input logic [63:0] mt, input logic [31:0] mip,
-      input logic [255:0] hpm);
+      input logic [7:0][31:0] hpm);
     case (sel)
       CSR_MSTATUS:  rd = ms | MS_MPP;
       CSR_MISA:     rd = MISA_VAL;
@@ -100,14 +102,8 @@ module csrs_m (
       CSR_TIME:     rd = mt[31:0];
       CSR_TIMEH:    rd = mt[63:32];
       CSR_XHALT:    rd = {31'h0, hlt};
-      12'hb03:      rd = hpm[ 31:  0];
-      12'hb04:      rd = hpm[ 63: 32];
-      12'hb05:      rd = hpm[ 95: 64];
-      12'hb06:      rd = hpm[127: 96];
-      12'hb07:      rd = hpm[159:128];
-      12'hb08:      rd = hpm[191:160];
-      12'hb09:      rd = hpm[223:192];
-      12'hb0a:      rd = hpm[255:224];
+      12'hb03, 12'hb04, 12'hb05, 12'hb06, 12'hb07, 12'hb08, 12'hb09, 12'hb0a:
+                    rd = hpm[3'(sel[3:0] - 4'd3)];
       // the platform ID, in the custom read-only machine range
 `ifndef W1_NO_PLATFORM_ID   // (-DW1_NO_PLATFORM_ID: only make platform_guard_test)
       12'hfc0:      rd = 32'h5EA1_5EA1;

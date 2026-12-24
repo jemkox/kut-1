@@ -23,7 +23,9 @@
 #define R_CONV_STATUS     0x18   /* [4] POR, write 1 to clear */
 
 /*
- * DEVICE_CONFIG_1 0x30: MAG_TEMPCO 1 (0.12 %/C, NdFeB magnet), CONV_AVG 4
+ * DEVICE_CONFIG_1 0x10: MAG_TEMPCO 0 (the true field: the compass sees the
+ *   same magnet weaken as it warms, and w1_magcal.c needs the two to keep
+ *   their ratio; the angle does not depend on the strength), CONV_AVG 4
  *   (16x: about 0.8 kSPS for the two axes, less noise on a 2-4 mT field),
  *   standard 3-byte I2C reads, no CRC.
  * SENSOR_CONFIG_1 0x67: MAG_CH_EN 6 (Y and Z: the plane the crown's field
@@ -37,7 +39,7 @@
  * INT_CONFIG_1 awake 0x00 (no interrupt); asleep 0x44: THRSLD_INT, latched
  *   until the ESP32 addresses the chip, through the INT pin.
  */
-#define CFG1        0x30
+#define CFG1        0x10
 #define SENS1       0x67
 #define SENS2       0x00
 #define CFG2_AWAKE  0x12
@@ -115,6 +117,25 @@ int w1_crown_init(struct w1_crown *c, const struct w1_crown_ops *ops)
 	return r;
 }
 
+int w1_crown_field(struct w1_crown *c, float *y_ut, float *z_ut)
+{
+	uint8_t b[5];
+
+	if (!c->ready) {
+		return -ENODEV;
+	}
+	if (rd(c, R_Y_MSB, b, 5) != 0) {
+		return -EIO;
+	}
+	if (b[4] & 0x10) {
+		return -EAGAIN;                 /* reset: the next poll sets it up again */
+	}
+	/* a code is 40 mT / 32768 */
+	*y_ut = (int16_t)((uint16_t)b[0] << 8 | b[1]) * (40000.0f / 32768.0f);
+	*z_ut = (int16_t)((uint16_t)b[2] << 8 | b[3]) * (40000.0f / 32768.0f);
+	return 0;
+}
+
 bool w1_crown_calibrated(const struct w1_crown *c)
 {
 	return c->ymax - c->ymin >= MIN_SPAN && c->zmax - c->zmin >= MIN_SPAN;
@@ -190,48 +211,54 @@ int w1_crown_poll(struct w1_crown *c, int *steps)
 
 int w1_crown_sleep(struct w1_crown *c)
 {
-	/* the chip compares each axis against its own threshold, in one
-	 * direction for both (MAG_THR_DIR). Of the four choices (Y or Z, above
-	 * or below) take the one with the most room left in the learned swing
-	 * and put the threshold an eighth of the way in (at least 0.5 mT past the
-	 * present field), so a short turn that way crosses it */
+	/* Arm BOTH Y and Z thresholds simultaneously (OR-ed into INT) in the
+	 * single direction (MAG_THR_DIR: above or below) that arms the most
+	 * quadrature axes with the best combined headroom. Arming both axes
+	 * eliminates the single-axis dead arc so a turn in either direction
+	 * crosses a threshold quickly. */
 	const int16_t v[2] = {c->y, c->z};
 	const int16_t lo[2] = {c->ymin, c->zmin}, hi[2] = {c->ymax, c->zmax};
-	int best = -1, best_room = 0, code = 0;
-	bool below = false;
+	int best_dn = -1, best_cnt = 0, best_score = -1;
+	int best_code[2] = {0, 0};
 
-	for (int i = 0; i < 4; i++) {
-		int ax = i >> 1, dn = i & 1;
-		int room = w1_crown_calibrated(c) ? (dn ? v[ax] - lo[ax] : hi[ax] - v[ax])
-						  : RAW_PER_THR * 3;
-		int m = room / 8 > WAKE_MIN ? room / 8 : WAKE_MIN;
-		int t = dn ? v[ax] - m : v[ax] + m;
-		/* to a whole code, rounded away from the present field */
-		int k = dn ? (t >= 0 ? t / RAW_PER_THR : -((-t + RAW_PER_THR - 1) / RAW_PER_THR))
-			   : (t >= 0 ? (t + RAW_PER_THR - 1) / RAW_PER_THR : -(-t / RAW_PER_THR));
+	for (int dn = 0; dn <= 1; dn++) {
+		int code[2] = {0, 0};
+		int cnt = 0, score = 0;
 
-		if (!dn && k * RAW_PER_THR <= v[ax]) k++;
-		if (dn && k * RAW_PER_THR >= v[ax]) k--;
-		if (k == 0) k = dn ? -1 : 1;    /* 0 turns the comparison off */
-		if (k > 127 || k < -128) continue;
-		/* the threshold must lie inside the swing, or no turn reaches it */
-		if (w1_crown_calibrated(c) && (dn ? k * RAW_PER_THR < lo[ax] : k * RAW_PER_THR > hi[ax])) {
-			continue;
+		for (int ax = 0; ax < 2; ax++) {
+			int room = w1_crown_calibrated(c) ? (dn ? v[ax] - lo[ax] : hi[ax] - v[ax])
+							  : RAW_PER_THR * 3;
+			int m = room / 8 > WAKE_MIN ? room / 8 : WAKE_MIN;
+			int t = dn ? v[ax] - m : v[ax] + m;
+			int k = dn ? (t >= 0 ? t / RAW_PER_THR : -((-t + RAW_PER_THR - 1) / RAW_PER_THR))
+				   : (t >= 0 ? (t + RAW_PER_THR - 1) / RAW_PER_THR : -(-t / RAW_PER_THR));
+
+			if (!dn && k * RAW_PER_THR <= v[ax]) k++;
+			if (dn && k * RAW_PER_THR >= v[ax]) k--;
+			if (k == 0) k = dn ? -1 : 1;    /* 0 turns the comparison off */
+			if (k > 127 || k < -128) continue;
+			if (w1_crown_calibrated(c) && (dn ? k * RAW_PER_THR < lo[ax] : k * RAW_PER_THR > hi[ax])) {
+				continue;
+			}
+			code[ax] = k;
+			cnt++;
+			score += room;
 		}
-		if (room > best_room) {
-			best_room = room;
-			best = ax;
-			below = dn;
-			code = k;
+		if (cnt > best_cnt || (cnt == best_cnt && cnt > 0 && score > best_score)) {
+			best_dn = dn;
+			best_cnt = cnt;
+			best_score = score;
+			best_code[0] = code[0];
+			best_code[1] = code[1];
 		}
 	}
-	if (best < 0) {
+	if (best_dn < 0) {
 		return -EINVAL;                 /* field too weak to arm a wake */
 	}
 	if (wr(c, R_DEVICE_CONFIG_2, 0x00) != 0 ||          /* standby while set up */
-	    wr(c, R_SENSOR_CONFIG_2, (uint8_t)(SENS2 | (below ? 0x20 : 0))) != 0 ||
-	    wr(c, best == 0 ? R_Y_THR : R_Z_THR, (uint8_t)(int8_t)code) != 0 ||
-	    wr(c, best == 0 ? R_Z_THR : R_Y_THR, 0) != 0 ||
+	    wr(c, R_SENSOR_CONFIG_2, (uint8_t)(SENS2 | (best_dn ? 0x20 : 0))) != 0 ||
+	    wr(c, R_Y_THR, (uint8_t)(int8_t)best_code[0]) != 0 ||
+	    wr(c, R_Z_THR, (uint8_t)(int8_t)best_code[1]) != 0 ||
 	    wr(c, R_INT_CONFIG_1, INT_ASLEEP) != 0 ||
 	    wr(c, R_DEVICE_CONFIG_2, CFG2_ASLEEP) != 0) {
 		return -EIO;

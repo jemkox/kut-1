@@ -47,10 +47,19 @@ enum {
 	W1_CHG_F_TIMER    = 1u << 8,   /* the 6 h safety timer ran out */
 };
 
+/* STAT1's TS_STAT: what the cell's thermistor says */
+enum w1_charge_ts {
+	W1_CHG_TS_OK,
+	W1_CHG_TS_OUT,       /* too hot or too cold (the chip does not say which): not charging */
+	W1_CHG_TS_COOL,      /* charging with less current */
+	W1_CHG_TS_WARM,      /* charging to a lower voltage */
+};
+
 struct w1_charger_status {
 	bool vin_good;                 /* a charger is on the pins */
 	enum w1_charge_state state;
 	uint16_t faults;               /* W1_CHG_F_* */
+	enum w1_charge_ts ts;          /* the cell's temperature, also without a charger */
 	bool restored;                 /* the settings had been lost and are back */
 };
 
@@ -65,5 +74,9 @@ int w1_charger_init(struct w1_charger *c, const struct w1_charger_ops *ops);
 /* the state, and the faults since the last poll (reading clears them):
  * 0 or -EIO */
 int w1_charger_poll(struct w1_charger *c, struct w1_charger_status *s);
+/* cuts the power to the whole watch; only the charger brings it back.
+ * 0 (the power goes a moment later), -EBUSY (on the charger: nothing done),
+ * -EIO */
+int w1_charger_power_off(struct w1_charger *c);
 
 #endif
