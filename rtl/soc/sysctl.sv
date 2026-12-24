@@ -16,7 +16,7 @@ module sysctl #(
   output logic [31:0] dat_r,
   input  logic        bus_timeout,          // pulse from the interconnect
   input  logic        ram_ready,
-  input  logic [1:0]  ram_cal = 2'b00,      // PSRAM calibration phases [1:0]
+  input  logic [1:0]  ram_cal,              // PSRAM calibration phases [1:0]
   output logic        soft_reset,           // one-cycle pulse
   output logic [5:0]  leds
 );

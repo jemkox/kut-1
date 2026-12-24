@@ -90,7 +90,10 @@ module aps_psram_model #(
   int          nd, nv;
   // four short steps each: one long delay swallows a pulse shorter than itself
   // (Verilator 5.032 does, as the standard says), and CK's halves are 1 unit
+  // (bits of one vector feeding each other: Verilator 5.020 calls that a loop)
+  /* verilator lint_off UNOPTFLAT */
   logic [2:0] d_s, v_s;
+  /* verilator lint_on UNOPTFLAT */
   assign #(t_out / 4) d_s[0] = ck;
   assign #(t_out / 4) d_s[1] = d_s[0];
   assign #(t_out / 4) d_s[2] = d_s[1];
