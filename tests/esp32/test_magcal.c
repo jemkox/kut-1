@@ -1,7 +1,7 @@
 /*
  * test_magcal.c — the crown's magnet out of the compass reading
  * (esp32/w1esp/w1_magcal.c) against a dipole model of the A10 case: the ring
- * magnet on the axle, U603 and U606 at their P130 places, the earth's field
+ * magnet on the axle, U603 and U606 at their P131 places, the earth's field
  * in Turin, a fixed offset, and both chips' noise. Part of `make esp_host_test`.
  * Axes: the compass's, x to 12 o'clock, y to 3 o'clock, z towards the wrist.
  * SPDX-License-Identifier: Apache-2.0

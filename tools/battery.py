@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# battery.py — Watch 1 (KUT-1 / P127 / A10) battery life from a day's use,
+# battery.py — Watch 1 (KUT-1 / P131 / A10) battery life from a day's use,
 # with every current labelled by where it comes from:
 #   D = datasheet or maker, M = measured here, A = assumption to replace
 #   with a measurement on the first KUT-1 board.
@@ -35,7 +35,7 @@ for y in range(h):
         n += 1
 apl = tot / n
 
-# ---- A10 / P127 cell & conversion ----
+# ---- A10 / P131 cell & conversion ----
 BATT_NOM_MAH = 530            # D: round Ø35 x 4.8 mm Li-Po (PowerStream GMT483533-PCB / LPR483535 class)
 BATT_USABLE = 0.90            # A: 90 % usable capacity (cutoff margin + aging)
 BATT_MAH = BATT_NOM_MAH * BATT_USABLE

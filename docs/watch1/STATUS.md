@@ -28,4 +28,4 @@ The board is also drawn in EasyEDA Pro: <https://oshwlab.com/jemko234/project_mq
 
 Battery life, heat, antenna efficiency, water resistance and sound are calculated or simulated (`hw/watch1/sim/`).
 
-The case models in `hw/watch1/cnc/a10/` and the 3D viewer in `hw/watch1/viewer/` are from an earlier, 13.74 mm revision.
+The case (`hw/watch1/cnc/a10/`), the 3D viewer and the pictures show the final design. No water rating: not for diving.

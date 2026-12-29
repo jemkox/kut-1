@@ -82,7 +82,7 @@ const mat={
 // which CAD node gets which material, and which group it belongs to (panel checkbox)
 const role=(n)=>{
  if(/^(midcase|crown|axle|badge)$/.test(n))return['case','body'];
- if(n==='washer')return['steel','Case (midcase, crown, axle, badge)'];
+ if(n==='washer')return['steel','Case (midcase, crown, axle)'];
  if(n==='back')return['peek','Caseback'];
  if(/^screw/.test(n))return['steel','Screws'];
  if(n==='crystal')return['glass','Crystal & window'];
@@ -91,7 +91,7 @@ const role=(n)=>{
  if(n==='board')return['hide','Board'];
  if(n==='cell')return['cell','Battery'];
  if(n==='RX_coil')return['copper','Wireless coil'];
- if(/^(flex|crown_flex|flex_support|tail_|socket)/.test(n))return['flex','Flex & socket'];
+ if(/^(flex|crown_flex|flex_support|tail_|jumper)/.test(n))return['flex','Flex & display cable'];
  if(/^(carrier|pad)/.test(n))return['dark','Carrier & pads'];
  if(/^(gasket|vent|sound_cover|speaker_vent|seal_proxy|front_bond|rear_bond|badge_bond|optical_mask)/.test(n))return['rubber','Seals & bonds'];
  if(/^(mic|mic_flex)/.test(n))return['silver','Microphones'];
@@ -128,13 +128,13 @@ function mergeScene(root,unitOf,matOf,parent,regGroup){
 const unitMeshes=[];
 
 // ---------- case (CAD frame, metres in file -> mm)
-const caseScene=await loadGLB('./assets/case.glb?v=8');
+const caseScene=await loadGLB('./assets/case.glb?v=9');
 const casePivot=new THREE.Group(); casePivot.scale.setScalar(mm); world.add(casePivot); casePivot.add(caseScene);   // case.glb already carries its own Z-up -> Y-up rotation
 const nodeName=(o)=>{ const base=(o.name||'').replace(/_\d+$/,''); if(base&&base!=='KUT1'&&!/^(Scene|root|Sketchfab|mat_|=>)/i.test(base))return base; for(let p=o.parent;p;p=p.parent){ const n=p.name; if(n&&n!=='KUT1'&&!/^(Scene|root|Sketchfab|mat_|=>)/i.test(n))return n.replace(/_\d+$/,''); } return 'part'; };
 caseScene.traverse(o=>{ if(o.isMesh)o.userData.__name=nodeName(o); });
 const caseMeshes=mergeScene(caseScene,o=>o.userData.__name,(o,unit)=>{
   const [m]=role(unit); if(m==='hide')return null; return m==='case'?caseMats.ti_bronze:mat[m]; },casePivot,(m,B)=>{
-  const [r,g]=role(B.unit); if(r==='case')m.userData.isCase=true; reg(r==='case'?'Case (midcase, crown, axle, badge)':g,m); parts.push(m); unitMeshes.push(m); });
+  const [r,g]=role(B.unit); if(r==='case')m.userData.isCase=true; reg(r==='case'?'Case (midcase, crown, axle)':g,m); parts.push(m); unitMeshes.push(m); });
 caseScene.visible=false;
 // a textured disc for the dial on the display
 const bbS=new THREE.Box3(); caseMeshes.forEach(m=>{ if(m.userData.unit==='screen')bbS.expandByObject(m); });
@@ -148,7 +148,7 @@ if(!bbS.isEmpty()){
 
 // ---------- PCB (KiCad frame: metres, y up, x=x_k, z=y_k) -> CAD frame (x-100, 100-z, y+5.25) mm
 const pcbWrap=new THREE.Group(); pcbWrap.rotation.x=Math.PI/2; pcbWrap.scale.setScalar(mm); pcbWrap.position.set(-100,100,5.25); cad.add(pcbWrap);
-const pcb=await loadGLB('./assets/pcb.glb?v=8'); const bodies=await loadGLB('./assets/bodies.glb?v=8');
+const pcb=await loadGLB('./assets/pcb.glb?v=9'); const bodies=await loadGLB('./assets/bodies.glb?v=9');
 const holder=new THREE.Group(); holder.add(pcb); holder.add(bodies);
 pcb.traverse(o=>{ if(o.isMesh){ let nm=o.parent&&/^[A-Z]{1,3}\d+$/.test(o.parent.name)?o.parent.name:(o.name||'board'); o.userData.__name=nm; } });
 bodies.traverse(o=>{ if(o.isMesh)o.userData.__name='part body'; });
@@ -158,11 +158,11 @@ const fixPcbMat=(m)=>{ if(m.userData.fixed)return m; m.userData.fixed=1; const c
   else if(Math.abs(c.r-.3)<.01&&Math.abs(c.g-.3)<.01&&m.metalness<.1){ c.setRGB(.014,.015,.018); m.roughness=.55; }
   else if(m.transparent&&m.opacity<1&&c.r<.08){ m.opacity=1; m.transparent=false; m.roughness=.5; }
   return m; };
-mergeScene(holder,()=>'PCB',(o)=>fixPcbMat(o.material),pcbWrap,(m)=>{reg('Board P127 + parts',m);parts.push(m);unitMeshes.push(m);});
+mergeScene(holder,()=>'PCB',(o)=>fixPcbMat(o.material),pcbWrap,(m)=>{reg('Board P131 + parts',m);parts.push(m);unitMeshes.push(m);});
 holder.visible=false;
 
 // ---------- strap (CAD frame, mm)
-const strap=await loadGLB('./assets/strap.glb?v=8'); const sh=new THREE.Group(); sh.add(strap);
+const strap=await loadGLB('./assets/strap.glb?v=9'); const sh=new THREE.Group(); sh.add(strap);
 strap.traverse(o=>{ if(o.isMesh){ const t=(o.name||'')+(o.parent?o.parent.name:''); o.userData.__name=/buckle/i.test(t)?'buckle':'leather strap'; if(o.material&&o.material.map){ const m=o.material; m.transparent=false; m.alphaTest=.5; m.side=THREE.DoubleSide; m.roughness=.62; m.metalness=0; m.color.setRGB(.82,.8,.78); m.map.anisotropy=8; m.map.colorSpace=THREE.SRGBColorSpace; m.envMapIntensity=.5; } else if(!/buckle/i.test(t)&&o.material){ o.material.roughness=.5; o.material.metalness=0; } } });
 const strapMeshes=mergeScene(sh,(o)=>o.userData.__name,(o,u)=>u==='buckle'?mat.steel:o.material,cad,(m,B)=>{ reg('Strap & buckle',m); parts.push(m); unitMeshes.push(m); });
 sh.visible=false;

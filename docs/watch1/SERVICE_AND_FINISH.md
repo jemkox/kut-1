@@ -1,8 +1,8 @@
 # KUT-1 Serviceability (A14) & Titanium Anodising Touch-Up Plan (A15)
 
 Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
-**A10-R2** case (bead-blasted **Ti-6Al-4V Gr5** mid-case, crown, badge +
-**316L stainless** `M1.6 × 0.35` axle in PTFE/bronze bushing +
+**A10-R2** case (bead-blasted **Ti-6Al-4V Gr5** mid-case, crown and
+`M1.6 × 0.35` axle, bronze bushing,
 **natural PEEK** caseback, 5-segment carrier ring, and `sound_cover.step`) and **P131** main board.
 
 ---
@@ -20,15 +20,15 @@ Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
   **on the bench before gluing the cell or closing the case** (`STATUS B1`).
 
 ### Back-flex tail slack (measured from `hw/watch1/cnc/a10/a10.py`)
-From the A10 CAD geometry (`bd = 0.8 mm`, `pcb = 5.25 mm`, `tzt = 6.54 mm`,
-disc edge at `y = 9.75, z = -1.21 mm`, four `R0.75 mm` bends):
+From the A10 CAD geometry (`bd = 1.10 mm`, `pcb = 5.25 mm`, `tzt = 6.54 mm`,
+disc edge at `y = 9.75, z = -1.51 mm`, four `R0.75 mm` bends):
 
 | Measurement | Value |
 |---|---|
-| Total tail centreline path length (disc edge → `J603` face) | **17.31 mm** |
-| Tail length below PCB bottom edge (`z = 5.25 mm`) | **14.57 mm** |
-| Closed vertical drop (`pcb` to disc edge) | **6.46 mm** |
-| Straight-line vertical lift before tail pulls taut (`-Z` pull) | **4.18 mm** |
+| Total tail centreline path length (disc edge → `J603` face) | **18.38 mm** |
+| Tail length below PCB bottom edge (`z = 5.25 mm`) | **14.99 mm** |
+| Closed vertical drop (`pcb` to disc edge) | **6.76 mm** |
+| Straight-line vertical lift before tail pulls taut (`-Z` pull) | **4.45 mm** |
 
 **Conclusion:** **The caseback CANNOT be pulled straight off without stressing
 the back-flex tail.** Pulling `back.step` more than **~3–4 mm** straight down
@@ -53,8 +53,7 @@ reachable after removing the cell and the carrier segments.
    `1.40 × 0.77 mm` gland for nicks or twists; apply a whisper of silicone
    O-ring grease before closing.
 5. **Fasteners — anti-seize EVERY time (never dry):**
-   - Stainless steel (`A2`/`A4`) in Grade 5 titanium (`Ti-6Al-4V`) galls
-     readily when assembled dry.
+   - Titanium screws in titanium threads gall readily when assembled dry.
    - Apply a tiny wipe of **copper-free nickel or ceramic/PTFE anti-seize**
      (e.g. Loctite LB 8009 or PTFE thread paste; avoid copper anti-seize near
      titanium + sweat due to galvanic corrosion) to every M1.6 screw thread
@@ -68,7 +67,7 @@ reachable after removing the cell and the carrier segments.
    - **Crown axle:** low-strength threadlocker made for passive metals on the M1.6 thread only, none on
      the journal, no anti-seize. Without it, turning the crown can unscrew the axle.
    - **Gall recovery plan:** The four screw bosses at `(±13.3, ±20.5)` sit in
-     ~4.5 mm wide Ti lug feet (currently Ø1.25 mm tap core). If a thread ever
+     ~4.5 mm wide Ti lug feet (Ø1.30 mm holes, threads cut by the shop). If a thread ever
      galls, drill out and install an **M1.6 × 1.5D (2.4 mm) stainless Helicoil /
      wire-thread insert**.
 
@@ -99,10 +98,9 @@ bootloader is masked in ROM):
 ## 2. Titanium Gr5 Anodising (A12) & Touch-Up Test Plan (STATUS A15)
 
 ### Initial batch anodising (before assembly, A12)
-- **Parts:** `midcase`, `crown`, `badge` and the four case screws (all
-  titanium, bead-blasted, bare as-machined). **Not the axle:** it is 316L
-  steel; in this bath it would corrode and draw the current the titanium
-  needs. Fit it afterwards (it is hidden under the badge).
+- **Parts:** `midcase`, `crown`, `axle` and the four case screws (all
+  titanium, bead-blasted, bare as-machined). Mask the axle's journal and
+  thread; its head is visible in the crown.
 - **Equipment:** 0–30 V DC current-limited bench supply (1 A max), 5 % wt baking
   soda (`NaHCO3`) or TSP in distilled water, **titanium wire hangers** (never
   submerge copper, steel, or aluminium on the anode), stainless or titanium
@@ -113,7 +111,7 @@ bootloader is masked in ROM):
 - **Colour calibration:** Run a step ladder on a bead-blasted **Gr5 scrap
   coupon** from **10 V to 17 V in 1 V steps** to lock in the exact warm
   bronze-gold target voltage (`V_bronze`, typically ~12–15 V on Gr5).
-- **Production bath:** Anodise mid-case, crown and badge together in a
+- **Production bath:** Anodise mid-case, crown and axle together in a
   single bath at `V_bronze` so the parts match. Screws of another titanium
   grade may need their own voltage. Rinse in
   distilled water and air-dry.

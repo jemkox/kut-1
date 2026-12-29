@@ -43,7 +43,7 @@ for suffix in ['','_exploded']:
     layer('back','back_mark',lambda u,v:((.5-u)*44.8,(.5-v)*44.8,-2.84),True)
     layer('midcase','flank_mark',lambda u,v:(22.43*cos((8*u-12)/22.4),22.43*sin((8*u-12)/22.4),3.45+(.5-v)*3))
     layer('midcase','flank_right',lambda u,v:(22.43*cos((8*u+4)/22.4),22.43*sin((8*u+4)/22.4),3.45+(.5-v)*3))
-    layer('badge','crown_oq',lambda u,v:(25.49,(u-.5)*2.42,3.45+(.5-v)*2.42))
+    layer('axle','crown_oq',lambda u,v:(25.25,(u-.5)*2.42,3.45+(.5-v)*2.42))
     layer('flex','howling_wolf_cc0',lambda u,v:(5.23+(.5-u)*3.4,1.6+(.5-v)*3.4,-.482),True)
     doc['buffers'][0]['byteLength']=len(data)
     j=json.dumps(doc,separators=(',',':')).encode();j+=b' '*(-len(j)%4)

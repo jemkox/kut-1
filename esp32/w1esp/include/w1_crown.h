@@ -4,7 +4,7 @@
  * two I2C callbacks, tested on the PC against a register model of the chip
  * with a turning magnet (tests/esp32/test_crown.c).
  *
- * Geometry (A10 / P127): the crown turns about the watch's X axis, so the
+ * Geometry (A10 / P131): the crown turns about the watch's X axis, so the
  * magnet's field turns in the Y-Z plane. U603 sits about 8.6 mm along that
  * axis and about 2.5 mm off it, so the Y and Z components it sees trace an
  * ellipse with an offset, not a circle; the driver learns the offset and

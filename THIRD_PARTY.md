@@ -14,6 +14,8 @@ except the parts below, which keep their own licences.
 | `common/`, `esp32/`, `tests/esp32/`, `tests/save/` | Link protocol, ESP32-S3 firmware and save store | Apache-2.0 (SPDX headers), to sit with Zephyr |
 | `bench/ai/model/` | A voice model trained on Google's Speech Commands v0.02 (Pete Warden), and 24 of its test clips as MFCC features | The dataset is CC BY 4.0 ("Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition", arXiv:1804.03209); the model and features derive from it, with this attribution |
 | `hw/watch1/art/` | Howling wolf silhouette for the KUT-1 silkscreen and start-up logo (OpenClipart) | CC0 1.0 Public Domain |
+| `hw/watch1/viewer/vendor/` | three.js r160 and its loaders (Three.js Authors) | MIT |
+| `hw/watch1/cnc/a10/howling_wolf_cc0.png` | Howling wolf silhouette (OpenClipart) | CC0 1.0 Public Domain |
 | `docs/doom/` | Screenshots and recordings of the DOOM shareware game running on the CPU | The game's graphics are © id Software; shown here only to document the port |
 
 Not included and never distributed: the DOOM WAD (`make need_wad` fetches the

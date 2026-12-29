@@ -34,7 +34,7 @@ properties:
   exp-rst-gpios:
     type: phandle-array
     description: the TCA6416A I/O expander's active-low reset pin (GPIO48 on
-      P128/P129), for hardware recovery if the I2C expander wedges
+      P131), for hardware recovery if the I2C expander wedges
   switched-gpios:
     type: phandle-array
     required: true

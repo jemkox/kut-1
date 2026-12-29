@@ -1,8 +1,8 @@
 # Watch 1 — System Contract
 
-> **2026-12-26:** the board is **P131** (same circuit as P129/P130 below; J501 turned, rerouted) and the case is 14.74 mm thick (mid-case 10.82). Current facts: `STATUS.md`.
+> **2026-12-26:** the board is **P131** (same circuit as the P129 named below; J501 turned, rerouted) and the case is 14.74 mm thick (mid-case 10.82). Current facts: `STATUS.md`.
 
-> **Rev 1.34 (2026-12-21):** full technical audit remediated — board **P129** (8 layers, via-hole clearance ≥ 0.125 mm, `U105` Pin-1/3 fixed, `U607` on `BQ_SYS`, `R611` DNP + `R615 = 36.5k` Left Mono, `R801 = 390 Ω` `I_MAX = 447 mA`, `BQ_SYS` ≤ 85 µF + 2×47 µF `VBAT`, `ESP_ANT` on `B.Cu` over `In6` GND) in CNC case **A10-R2** (`13.74 mm` total, `3.92 mm` PEEK back, `0.70 mm` min floor, `M1.6 × 0.35` blind crown thread + 316L axle + PTFE/bronze bushing, `4 × M1.6 × 4 mm` screws, extended lugs `y = ±25.10 mm`, `0.95 mm` bezel lip, `1.65 mm` PCB clamp shelf, `sound_cover.step` + ported C-gasket). Open hardware items: `docs/watch1/STATUS.md`.
+> **Rev 1.34 (2026-12-21):** full technical audit remediated — board **P129** (8 layers, via-hole clearance ≥ 0.125 mm, `U105` Pin-1/3 fixed, `U607` on `BQ_SYS`, `R611` DNP + `R615 = 36.5k` Left Mono, `R801 = 390 Ω` `I_MAX = 447 mA`, `BQ_SYS` ≤ 85 µF + 2×47 µF `VBAT`, `ESP_ANT` on `B.Cu` over `In6` GND) in CNC case **A10-R2** (`14.74 mm` total since 2026-12-26, `3.92 mm` PEEK back, `0.70 mm` min floor, `M1.6 × 0.35` blind crown thread + titanium axle + bronze bushing, `4 × M1.6 × 4 mm` screws, extended lugs `y = ±25.10 mm`, `0.95 mm` bezel lip, `1.65 mm` PCB clamp shelf, `sound_cover.step` + ported C-gasket). Open hardware items: `docs/watch1/STATUS.md`.
 
 | | |
 |---|---|
@@ -434,8 +434,8 @@ While `FPGA_PWR_EN = 0`, the ESP32 **SHALL NOT drive high** any net in the switc
 | MAX17048 | 0x36 | Fuel gauge | Main board |
 | TCA6416A | 0x20 | 16-bit GPIO expander | Main board |
 | BQ25180 | 0x6A | Charger (rev 1.29, was BQ25120A) | Main board |
-| BMM150 | **0x12** on P129 (CSB high, SDO low) | Compass | Main board at 1 o'clock (`(10.5, -12.0)`), >26 mm from `J601` LRA and speaker; hard-iron offsets calibrated in firmware |
-| TMAG5273A1 | 0x35 (the A1's default) | Crown magnet angle (U603, reads diametrically magnetised ring on A10-R2 316L threaded crown axle; `esp32/w1esp/w1_crown.c`) | Main board, separated from magnet by 0.50 mm solid Ti interior wall |
+| BMM150 | **0x12** on P131 (CSB high, SDO low) | Compass | Main board at 1 o'clock (`(10.5, -12.0)`), >26 mm from `J601` LRA and speaker; hard-iron offsets calibrated in firmware |
+| TMAG5273A1 | 0x35 (the A1's default) | Crown magnet angle (U603, reads diametrically magnetised ring on A10-R2 titanium threaded crown axle; `esp32/w1esp/w1_crown.c`) | Main board, separated from magnet by 0.50 mm solid Ti interior wall |
 
 | MAXM86161A | 0x62 | PPG: heart rate, SpO2, HRV (back in, rev 1.9) | Back layer, centre of the Qi coil, under the caseback window |
 | MAX30208 | 0x50 (0x51 until GPIO0 is set to INTB) | Skin temperature (back in, rev 1.9) | Back layer, beside the PPG |
@@ -458,7 +458,7 @@ Addresses are the parts' defaults; confirm them against the exact variants order
 | P1_3 | `PPG_LDO_EN` | out | MAXM86161A's internal LDO on (rev 1.26) |
 | P1_4 | `HAPTIC_EN` | out | DRV2605L EN (rev 1.26) |
 | P1_5 | spare | — | was the BQ25120A's CD (rev 1.27); the BQ25180 has none (rev 1.28) |
-| P1_6 | `BTN_N` | in | J103, 100 kΩ to 3V3_AO. **A10 has no push button (rev 1.32)**: J103 takes a bench switch only (rev 1.29: no longer on the charger's TS/MR) |
+| P1_6 | `BTN_N` | in | J103, 100 kΩ to 3V3_AO. **A10 has no separate button (the crown presses, read by U603)**: J103 takes a bench switch only (rev 1.29: no longer on the charger's TS/MR) |
 | P1_7 | spare | — | |
 
 Touch latency through the expander (interrupt, expander read, touch read) is roughly 0.2 ms, well under a 16 ms frame.
@@ -880,12 +880,12 @@ Console cores keep their own licences (most MiSTer cores are GPL), and the publi
 | D-13 | Console screen fit | **Resolved:** GBC 160 × 144 fits at exact 2× on the 466 × 466 AMOLED and at 1× on the sandbox GC9A01 (§13.5). |
 | D-14 | `TE` routing | Route the panel's TE output to the FPGA through the octal switch and to the ESP32 directly. **Confirmed (rev 1.10):** the TOH143XRT-01CG2 brings TE out on FPC pin 21; it runs only after TEON (35h), which the init sequence sends. |
 | D-15 | DISP_QSPI register map | **Decided (rev 1.16):** §5.6, the framebuffer streamer of the `HOME` image. |
-| D-16 | Case dimensions | **CNC case A10** (`hw/watch1/cnc/a10/`): Ø44.8 × **14.74 mm** (`10.82 mm` Ti Gr5 mid-case + `3.92 mm` tan PEEK back for `SP-1308` speaker + `sound_cover.step` + `0.70 mm` min floor + `1.60 mm` Qi-coil-to-cell gap + `VG0625002U` LRA at `(-9.5, -12.0)`), Ti Gr5 mid-case/crown/recessed `OQ` badge + 316L `M1.6 × 0.35` threaded axle + PTFE/bronze bushing, extended 22 mm lugs (`53.30 mm` span), hole-free Ø39 board clamped on `1.65 mm` Ti shelf (§17). |
+| D-16 | Case dimensions | **CNC case A10** (`hw/watch1/cnc/a10/`): Ø44.8 × **14.74 mm** (`10.82 mm` Ti Gr5 mid-case + `3.92 mm` tan PEEK back for `SP-1308` speaker + `sound_cover.step` + `0.70 mm` min floor + `1.60 mm` Qi-coil-to-cell gap + `VG0625002U` LRA at `(-9.5, -12.0)`), Ti Gr5 mid-case, crown and `M1.6 × 0.35` axle (its head is the `OQ` rune) + bronze bushing, extended 22 mm lugs (`53.30 mm` span), hole-free Ø39 board clamped on `1.65 mm` Ti shelf (§17). |
 | D-17 | Barometer vent | **Resolved (rev 1.8): barometer dropped.** The case stays sealed; weather and pressure come from the phone through Gadgetbridge. |
 | D-18 | Radio path | **Rev 1.33: PEEK-rim dual antenna seats modelled in A10 `back.step`.** Primary custom curved-arc 2.45 GHz IFA FPC (`antenna_arc`, `r = 16.7..19.7`, `+108°..+156°`, to panelize on back-flex order A4) + drop-in backup **Taoglas `FXP75`** (`5.9 × 4.1 × 0.24 mm`, `antenna_fxp75` at `(+16.0, -7.4)`, `-25°`). Fed by stripped Ø0.81 mm 50 Ω coax to `AE201` + `GND`; match `C210/L201/C211` tuned on the wrist with a NanoVNA. |
 | D-19 | Battery | **Rev 1.32: a round Ø35 × 4.8 mm protected Li-Po** (PowerStream GMT483533-PCB / LPR483535 class, ≈530 mAh, TBC), NTC on J101.3, charged to 4.20 V by the BQ25180 (VBATREG to match the confirmed cell). Earlier: **Rev 1.31: EVE PL471822GH (the Amazfit GTS 2 / 2E cell), 3.85 V LiHV (4.4 V charge), 240 mAh, with its PCM and a flex tab** (shops give 23.4 × 17.5 × 4.6 mm; TBC on a cell in hand), in an 18 × 24 mm space turned 10° under the main board's battery side, where a 23.4 × 17.5 mm card lay flat in the real case (2026-12-07). The case's coin motor pocket stays; the LRA moves to the floor below the button (a 6 × 2.5 mm LRA, D-19 rev 1.31). The charger stays at 4.35 V until the cell is measured. Any cell that fits 17.5 × 23.4 × 4.6 mm with its PCM may replace it (4.5 × 17 × 22 mm ones do). Rev 1.30: LiPol LPHV451820 (4.5 × 18 × 20 mm, 200 mAh), dropped for its price (USD 290 for five). Was: a Ø35 × 3.2 mm round cell, 305 mAh (rev 1.9), which the re-measured case cannot hold. |
 | D-20 | Thin LRA | **Rev 1.34: Vybronics `VG0625002U`** (`Ø6.0 × 2.6 mm` wire-lead coin LRA, **`0.55+ Grms`**, `260 Hz`, `0.7 Vrms`), seated in A10-R2's `Ø6.7 × 2.9 mm` PEEK pocket at **`(-9.5, -12.0)`** (`0.70 mm` PEEK floor, `0.72 mm` clear of cell, ~29 mm from `U603`, ~26 mm from `U606`). Driven by `U607` (`DRV2605L`) on `BQ_SYS`; firmware uses `w1_haptic_lra0625`. |
-| D-21 | Component height | **Rev 1.34 (P129): every assembled part on the display side**, only test and coax pads underneath; all 190 footprints verified against A10-R2 by `cnc/a10/verify.py` (`U603` 0.35 mm clear below display underside at TI max height). |
+| D-21 | Component height | **Rev 1.34 (P131): every assembled part on the display side**, only test and coax pads underneath; all 190 footprints verified against A10-R2 by `cnc/a10/verify.py` (smallest gap to the display's back 0.30 mm). |
 | D-22 | RAM size | **64 MB, decided (rev 1.8, was 128 MB in rev 1.2):** one 512 Mbit OPI PSRAM (AP Memory APS512XXN class, exact part TBC) on an 8-bit DDR bus, about 12 FPGA pins. Enough for Zephyr, the apps, frame buffers and the largest (8 MB) Game Boy Color cartridge. The window stays 128 MB; addresses above 64 MB return `ERR`. The RAM is on the switched rail, so it costs nothing in Lite mode. |
 | D-23 | FPGA images for Mode 1 | **Decided (rev 1.15):** `HOME` (CPU with DOT4, framebuffer display, voice and AI) and `GAME` (CPU with the GFX engine) instead of one image, because both do not fit at 75 MHz; `GBC*` console images unchanged (§13.1). |
 
@@ -915,15 +915,14 @@ Console cores keep their own licences (most MiSTer cores are GPL), and the publi
 with the 3.92 mm PEEK back (`0.70 mm` min floor under Soberton `SP-1308` speaker
 and `VG0625002U` LRA at `(-9.5, -12.0)`, sealed `sound_cover.step` + ported C-gasket,
 3 × Ø0.85 mm side ports, `1.60 mm` Qi-coil-to-cell gap), extended 22 mm quick-release
-lugs (`53.30 mm` span, `y = ±25.10 mm`). Titanium Gr5 mid-case, crown, and recessed
-`OQ` badge (`crown_oq` rune), anodised bronze-gold + 316L stainless `M1.6 × 0.35`
-threaded axle in PTFE/bronze bushing; natural PEEK caseback with Ø18 × 0.75 bonded
+lugs (`53.30 mm` span, `y = ±25.10 mm`). Titanium Gr5 mid-case, crown and
+`M1.6 × 0.35` axle (its head is the `OQ` rune), anodised bronze-gold, bronze bushing; natural PEEK caseback with Ø18 × 0.75 bonded
 sapphire window, held by **4 × M1.6 × 4 mm** low-head titanium screws, sealed by a 1.0 mm FKM
 O-ring in a 1.40 × 0.77 mm gland; front Ø42.5 × 1.0 sapphire, bonded. The Ø39
 × 0.8 mm hole-free board is clamped at its rim (r 19.04–19.9); the display
 sits above it, the Ø35 × 4.8 cell below, the back flex and the Qi coil in the
 caseback. The crown turns a magnet ring in a blind bore (no stem through the
-wall) read by U603; there is no push button. Not water-rated.
+wall) read by U603 and presses in 0.22 mm as the button. Not water-rated.
 
 *Superseded, kept for the record:* **Case (rev 1.31): the Zeblaze GTR 3 Pro's.** The watch goes into the donor's
 own case, opened and measured by hand (`hw/watch1/fit/measure_2026-12-07.md`;

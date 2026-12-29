@@ -28,12 +28,12 @@
  * IC_CTRL 0x85: TS_EN 1 (the cell's 10k NTC on TS/MR, J101.3: the chip
  *   stops charging when the cell is too cold or too hot), VLOWV 3.0 V,
  *   recharge at 100 mV under full, safety timer 6 h, watchdog 01:
- *   160 s without I2C and the chip power-cycles the whole watch (P129: every
+ *   160 s without I2C and the chip power-cycles the whole watch (P131: every
  *   load is on BQ_SYS). The poll talks to it every 5 s; it catches a hang the
  *   ESP32's own 10 s watchdog does not.
  *   A cell without an NTC leaves TS/MR open, which the chip reads as too
  *   cold: then set CONFIG_W1_CHG_NO_NTC (writes 0x05, TS_EN 0), or solder
- *   10k from J101.3 to GND (P129 has no R106 footprint). Whether the
+ *   10k from J101.3 to GND (P131 has no R106 footprint). Whether the
  *   PL471822GH's tab carries one is TBC on a cell in hand.
  * VBAT_CTRL 0x46: 3.5 V + 70 × 10 mV = 4.20 V. The A10 pack
  *   (LPR483535 class, A10) is a plain 4.2 V Li-Po; 4.20 V is also safe
@@ -50,7 +50,7 @@
  *   charge state change, ILIM and VDPM interrupts masked (they come in
  *   bursts while a weak supply sags).
  * SHIP_RST 0x00: no ship mode, no shutdown and no hardware reset from TS/MR,
- *   and no pushbutton function (TS/MR has no button). On P129 every load is
+ *   and no pushbutton function (TS/MR has no button). On P131 every load is
  *   on BQ_SYS, so the chip's switch can turn the whole watch off:
  *   w1_charger_power_off writes 0x20 (shutdown mode, about 15 nA), and only
  *   the charger wakes it.

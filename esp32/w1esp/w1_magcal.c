@@ -34,7 +34,7 @@ void w1_magcal_apply(const struct w1_magcal *cal, const float b[3], const float 
 		d[i] = b[i] - cal->k[i][0] * h[0] - cal->k[i][1] * h[1];
 	}
 	/* h holds the earth's field too: Hall Y lies along the compass's x and
-	 * Hall Z along its z (KUT-1 P127-P130, both chips at 0 degrees; from
+	 * Hall Z along its z (KUT-1 P131, both chips at 0 degrees; from
 	 * the axis drawings in SLYS045C fig. 6-1 and BST-BMM150-DS001 fig. 21).
 	 * So d = e - K (e.x, e.z), solved here for e. */
 	a = 1.0f - cal->k[0][0];

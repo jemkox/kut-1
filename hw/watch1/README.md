@@ -6,11 +6,9 @@ Where it stands and what is open: `docs/watch1/STATUS.md`. What to buy: `SHOPPIN
 |---|---|
 | `kut1/dfm/P131/` | the main board: KiCad project, Gerber zip, BOM and placement. **The only current board** |
 | `kut1/flex/` | the back flex and its order files |
-| `cnc/a10/` | the case (`a10.py`, `verify.py`, `cradle.py`), STEP files, `pcbway_resubmit/` |
-| `drawings/` | PDFs of board and case |
+| `cnc/a10/` | the case (`a10.py`, `verify.py`, `cradle.py`), STEP files |
 | `sim/` | simulations (voltage drop, drilling, heat, signals, antenna) |
-| `render/`, `viewer/` | pictures and 3D viewer (current; only the 4K files show the older case with the badge) |
-| `kam/` | drum box and leather work |
+| `render/`, `viewer/` | pictures and 3D viewer, current since 2026-12-29 |
 | `gen/` | only shared helpers are left: `fab.py` (order files), `art.py` (runes), `footprints.py`, `parts.py`, `kicad.py`, `sexp.py` |
 
 The board is locked. Its KiCad files are the source: edit those, no script regenerates them any more. The old generators, routers and boards
@@ -61,7 +59,7 @@ by hand.
 
 | Sheet | What is on it |
 |---|---|
-| Power | BQ25180 charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV74112P (1V2_SW); battery, charging pins, side button |
+| Power | BQ25180 charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV74112P (1V2_SW); battery, Qi receiver |
 | ESP32 | ESP32-S3-PICO-1-N8R8, 32 kHz crystal, antenna match, test pads, the 33 Ω resistors at its SPI2 drivers |
 | FPGA | GW5A-LV25MG121 in six units (banks 0/1, 2/3, configuration, 6/7, power, MIPI), decoupling, configuration pull-ups, 25 MHz oscillator |
 | Memory | APS512XXN PSRAM (1.8 V), W25N04KV NAND (3.3 V) |
@@ -72,7 +70,7 @@ by hand.
 ## Sources
 
 - The FPGA's balls: Gowin UG985 1.9.5E "Pin List MG121N"
-  (`gen/gw5a25_mg121n.csv`). The signals on them come from
+  (`datasheets/`). The signals on them come from
   `fpga/watch/watch.cst` and `docs/watch1/PCB_PLAN.md`.
 - The ESP32's GPIOs: `PCB_PLAN.md`. The pin numbers come from the PICO-1
   datasheet v1.2, table 2-1.
