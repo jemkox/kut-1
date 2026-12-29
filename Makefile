@@ -1928,6 +1928,10 @@ esp_host_test:
 	./$(B)/esp32/test_crown | tee $(B)/esp32/test_crown.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_crown.log
 	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_crown_press tests/esp32/test_crown_press.c esp32/w1esp/w1_crown.c -lm
+	./$(B)/esp32/test_crown_press | tee $(B)/esp32/test_crown_press.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_crown_press.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
 	  -o $(B)/esp32/test_imu tests/esp32/test_imu.c esp32/w1esp/w1_imu.c
 	./$(B)/esp32/test_imu | tee $(B)/esp32/test_imu.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_imu.log

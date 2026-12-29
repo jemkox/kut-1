@@ -1,4 +1,4 @@
-"""Photorealistic 4K Cycles OptiX hero & turntable renderer for KUT-1 (frozen A10 + P127).
+"""Photorealistic 4K Cycles OptiX hero & turntable renderer for KUT-1 (frozen A10 + P131).
 
 Target: RTX 4050 Laptop GPU (6 GB VRAM), Blender 4.3+ Cycles OptiX (GPU only, no CPU).
 Produces:
@@ -13,7 +13,7 @@ Usage:
   blender -b -P render_hero_4k.py -- --assets DIR --out OUTDIR --turntable 36
   blender -b -P render_hero_4k.py -- --assets DIR --out FILE.png --res 1920x1080 --samples 128
 
-Does NOT modify any frozen CAD (a10.py / P127).
+Does NOT modify any frozen CAD (a10.py / P131).
 """
 import argparse
 import base64
@@ -373,7 +373,7 @@ for name, role in case_roles.items():
         o.data.materials.append(M[role])
         case_objs[name] = o
 
-# Load P127 PCB + part bodies inside the case
+# Load P131 PCB + part bodies inside the case
 pcb_root = bpy.data.objects.new("pcb_root", None)
 sc.collection.objects.link(pcb_root)
 pcb_root.location = (-0.1, 0.1, 0.00525)
@@ -708,7 +708,7 @@ floor.data.materials.append(fm)
 if args.view == "back":
     floor.hide_render = True
 elif args.view == "internals":
-    # Hide opaque outer shell & straps to expose the P127 PCB, cell, Qi coil, speaker, LRA & flex
+    # Hide opaque outer shell & straps to expose the P131 PCB, cell, Qi coil, speaker, LRA & flex
     hide_prefixes = ("strap_", "keeper_", "buckle_", "mark_")
     hide_exact = {
         "midcase", "back", "crystal", "window", "screen", "dial",
@@ -826,7 +826,7 @@ if args.view == "back":
 elif args.view == "side":
     cam.location = Vector((0.95, -0.25, 0.18)).normalized() * 0.28
 elif args.view == "internals":
-    # Tight macro 3/4 view filling the frame with the P127 PCB + components + internal stack
+    # Tight macro 3/4 view filling the frame with the P131 PCB + components + internal stack
     cam.location = Vector((0.46, -0.58, 0.66)).normalized() * 0.23
 else:
     # Full flat-lay 3/4 view fitting the entire strap (buckle to tip) with clean margin at 360°

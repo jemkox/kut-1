@@ -1,6 +1,6 @@
-# KUT-1 board P130: generated datasheet
+# KUT-1 board P131: generated datasheet
 
-Generated from `hw/watch1/kut1/dfm/P130/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.
+Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.
 
 ## 1. Summary
 
@@ -12,8 +12,8 @@ Generated from `hw/watch1/kut1/dfm/P130/watch1.kicad_pcb` and its `order/` BOM a
 | Footprints | 190 (166 top, 24 bottom, 4 DNP) |
 | Placed by the assembler (CPL) | 152 |
 | Nets | 221 |
-| Track segments | 5242 |
-| Vias | 712 |
+| Track segments | 5093 |
+| Vias | 703 |
 | Min track width (rule) | 0.090 mm |
 | Min via diameter / drill (rule) | 0.250 / 0.150 mm |
 
@@ -301,10 +301,6 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | 29 | GND |
 | 30 | GND |
 | 31 | GND |
-| MP | (no net) |
-| MP | (no net) |
-| MP | (no net) |
-| MP | (no net) |
 
 ### J601 LRA 0625 (wired)
 

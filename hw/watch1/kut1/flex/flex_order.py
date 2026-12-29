@@ -37,15 +37,15 @@ LCSC = {
 
 STIFFENER_SPEC = """KUT-1 A10-R2 Back Flex — Polyimide Stiffener & Fab Specification
 ================================================================
-Board: backflex.kicad_pcb (19.45 x 41.02 mm overall outline, TAIL_UP = 11.6 mm, 2-layer flex)
+Board: backflex.kicad_pcb (19.45 x 41.62 mm overall outline, TAIL_UP = 12.2 mm, 2-layer flex)
 Base stackup: 0.12 mm polyimide (2-layer flex, ENIG, black coverlay, white silkscreen)
 
 1. ZIF FINGER STIFFENER (REQUIRED for Hirose FH34SRJ-12S-0.5SH(50)):
 - Location: J701 12-pin gold-finger tip at the top of the tail
   Coordinates (KiCad absolute): X = 96.50 .. 103.50 mm (width 7.00 mm),
-                                Y = 70.68 .. 73.08 mm (length 2.40 mm from tip edge)
+                                Y = 70.08 .. 72.48 mm (length 2.40 mm from tip edge)
 - Side: TOP side (F.Cu side, OPPOSITE the bottom-side B.Cu gold contact fingers)
-- Material: Polyimide (PI) stiffener, ~0.18 mm thick (PSA/thermoset bonded)
+- Material: Polyimide (PI) stiffener, 0.20 mm thick (PSA/thermoset bonded)
 - Target total thickness at the gold fingers: 0.30 +/- 0.03 mm (Hirose FH34SRJ spec)
 - Exposed contact tip length: 1.5 mm minimum; 2.40 mm stiffener ends strictly BEFORE bend4 (R0.75 mm)
 
@@ -60,10 +60,10 @@ Base stackup: 0.12 mm polyimide (2-layer flex, ENIG, black coverlay, white silks
   with Ø1.0 mm acoustic relief clearance concentric with each Ø0.75 mm mic NPTH hole
   Material: 0.15 mm Polyimide (PI) stiffener
 
-VERIFIED DFM / RELIABILITY (2026-12-21):
-- Zero vias in tail bend zone (Y = 70.7..84.5 mm) or stepped mic arms.
+VERIFIED DFM / RELIABILITY (2026-12-26):
+- Zero vias in tail bend zone (Y = 70.1..84.5 mm) or stepped mic arms.
 - Zero open vias inside SMT pads (all LGA/MEMS pads fan out cleanly).
-- 3V3_AO and GND routed at 0.30 mm wide (<0.30 ohm round trip on PPG LED pulses).
+- 3V3_AO and GND routed at 0.20 mm wide (about 0.3 ohm round trip to the PPG at 12 um copper).
 - ICS-43434 bottom acoustic holes enlarged to Ø0.75 mm (matches 0.76 mm gasket ID).
 """
 
@@ -75,9 +75,9 @@ ORDER_NOTES = """# KUT-1 A10-R2 Back Flex — Order Settings (STATUS A4)
 - **Coverlay & silkscreen:** **Black coverlay**, white silkscreen
 - **Surface finish:** **ENIG** (gold-plated contact fingers at J701)
 - **Stiffeners (see `stiffener_spec.txt`):**
-  1. **J701 finger stiffener:** **0.18 mm PI** on TOP (F.Cu) side (`7.0 × 2.40 mm`, `X = 96.50..103.50, Y = 70.68..73.08`) → total **`0.30 ± 0.03 mm`** (Hirose `FH34SRJ-12S-0.5SH(50)` spec), ending strictly before `bend4`.
+  1. **J701 finger stiffener:** **0.20 mm PI** on TOP (F.Cu) side (`7.0 × 2.40 mm`, `X = 96.50..103.50, Y = 70.08..72.48`) → total **`0.30 ± 0.03 mm`** (Hirose `FH34SRJ-12S-0.5SH(50)` spec), ending strictly before `bend4`.
   2. **Component backing stiffeners:** **0.15 mm PI** on TOP (F.Cu) behind the Ø14.5 mm sensor disc (`U701`/`U702`/`C701..C704`) and on BOTTOM (B.Cu) behind both microphone pads (`U703`/`U704`, with Ø1.0 mm relief holes concentric with the Ø0.75 mm acoustic ports).
-- **Verified checks:** `TAIL_UP = 11.6 mm` (exact A10 path length), **0 vias in bend zones**, **0 vias inside SMT pads**, **`0.30 mm` `3V3_AO`/`GND` power traces**, **`Ø0.75 mm` mic ports**, **0 DRC / 0 ERC errors**.
+- **Verified checks:** `TAIL_UP = 12.2 mm` (1.5 mm into J603 + 0.3 mm slack), **0 vias in bend zones**, **0 vias inside SMT pads**, **`0.20 mm` `3V3_AO`/`GND` power traces**, **`Ø0.75 mm` mic ports**, **0 DRC / 0 ERC errors**.
 
 ## Assembly BOM (`backflex-bom.csv`, 6 lines / 10 placements)
 - `U701`: `MAXM86161AEFD+T` (active part; LCSC `C3178309` is drop-in-compatible `EFD+T` with low stock — consign `MAXM86161AEFD+T` from DigiKey/Mouser if JLCPCB stock is 0)

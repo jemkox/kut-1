@@ -1,4 +1,4 @@
-# KUT-1: shopping list and parts pass (updated 2026-12-21 for P129 + A10-R2)
+# KUT-1: shopping list and parts pass (updated 2026-12-26: board P131, case A10)
 
 The rule (your call, 2026-12-05): **the best quality per euro.** Spend a
 little where it buys a clear improvement; skip premium parts that cost
@@ -24,12 +24,12 @@ pay.
 | Display bus switch (U501) | SN74CBTLV3245A (RGY), 0 at LCSC | **SN74CB3Q3245RGYR** | the same pinout and package, 3.3 V, in stock | ≈ +$0.60 |
 | 32 kHz crystal (Y201) | Epson FC-12M, 7 pF | **SJK 7RC32768F09UC**, 9 pF, with 15 pF caps | no FC-12M in stock at LCSC; the same 2.0 × 1.2 mm size, ±20 ppm and 90 kΩ ESR | ≈ $0 |
 | 25 MHz oscillator | SiTime SiT1602, 0 at LCSC | **SiTime SiT8008BC-73-33E** | the same maker, 2.0 × 1.6 mm size and pins, in stock | ≈ +$1 |
-| Charger's TS/MR, case button | the button on the charger's TS/MR and the expander | **no R106 on P129; the cell must bring an NTC to J101.3; button on the expander only, 100 kΩ pull-up** | P129 has no R106 footprint. With a cell that has no NTC, set `CONFIG_W1_CHG_NO_NTC` (TS_EN off, bench use only) or solder 10 kΩ from J101.3 to GND; BQ25180 refuses to charge with TS/MR open | ≈ $0 |
-| Charging pins | exposed external charging pins + PESD5V0S1BL ESD diode | **removed (pin-free Qi inductive charging)** | A10-R2 has no exposed charging pins (`J102` and `D101` removed from P129, avoiding 5 V clamp leakage on `BQ51003` `VCHG`) | ≈ −$0.05 |
+| Charger's TS/MR, case button | the button on the charger's TS/MR and the expander | **no R106 on P131; the cell must bring an NTC to J101.3; button on the expander only, 100 kΩ pull-up** | P131 has no R106 footprint. With a cell that has no NTC, set `CONFIG_W1_CHG_NO_NTC` (TS_EN off, bench use only) or solder 10 kΩ from J101.3 to GND; BQ25180 refuses to charge with TS/MR open | ≈ $0 |
+| Charging pins | exposed external charging pins + PESD5V0S1BL ESD diode | **removed (pin-free Qi inductive charging)** | A10-R2 has no exposed charging pins (`J102` and `D101` removed from P131, avoiding 5 V clamp leakage on `BQ51003` `VCHG`) | ≈ −$0.05 |
 | Back-flex socket (J603) | Amphenol F32Q-1A7H1-11012 (2.0 mm tall) | **Hirose FH34SRJ-12S-0.5SH(50)** (`LCSC C424659`) | 1.0 mm tall, dual-contact back-flip, 8.0 × 3.8 mm; 16,800+ in stock at LCSC | ≈ $0.21 |
-| Case metal and back (A10-R2) | 316L stainless / black POM, then CuSn8 bronze | **Titanium Gr5** mid-case, crown, recessed `OQ` badge (`anodised bronze-gold by us`); **316L stainless** `M1.6 × 0.35` axle + PTFE/bronze bushing; **tan PEEK** caseback, 5-segment carrier, and `sound_cover.step` | Bronze look at titanium's weight, anti-galling 316L axle + positive `M1.6 × 0.35` blind thread, plastic back keeps Qi coil and antenna working | PCBWay, see `cnc/a10/QUOTE_REQUEST.md` |
+| Case metal and back (A10-R2) | 316L stainless / black POM, then CuSn8 bronze | **Titanium Gr5** mid-case, crown and `M1.6 × 0.35` axle, whose visible head carries the `OQ` rune (`anodised bronze-gold by us`) + PTFE/bronze bushing; **tan PEEK** caseback, 5-segment carrier, and `sound_cover.step` | Bronze look at titanium's weight, positive `M1.6 × 0.35` blind thread, plastic back keeps Qi coil and antenna working | PCBWay, see `cnc/a10/QUOTE_REQUEST.md` |
 | Case screws (A10-R2) | donor case's M1.2 screws | **4 × M1.6 × 4 mm, titanium (Gr5 or Gr2), low head** (head Ø2.76 × 0.65, 4.00 mm under-head shaft) | The A10-R2 caseback screws into 3.90 mm blind tapped holes in the Ti mid-case (use copper-free anti-seize every time); PCB takes no screws | ≈ $2–4 for a pack |
-| Crown sensor (U603) and crown magnet (A10-R2) | U603 not fitted; magnet not listed | **TI TMAG5273A1QDBVR** fitted (`P129` BOM/CPL) + **NdFeB N52 ring, OD 4.9 × ID 2.84 × 0.82 mm, DIAMETRICALLY magnetised** (`cnc/a10/a10.py` `magnet`) | Without U603 the crown turns but nothing reads it. The ring must be magnetised across its diameter; read through the 0.50 mm solid Ti interior wall | ≈ $1 + magnet sample |
+| Crown sensor (U603) and crown magnet (A10-R2) | U603 not fitted; magnet not listed | **TI TMAG5273A1QDBVR** fitted (`P131` BOM/CPL) + **NdFeB N52 ring, OD 4.9 × ID 2.84 × 0.82 mm, DIAMETRICALLY magnetised** (`cnc/a10/a10.py` `magnet`) | Without U603 the crown turns but nothing reads it. The ring must be magnetised across its diameter; read through the 0.50 mm solid Ti interior wall | ≈ $1 + magnet sample |
 
 **Kept as they are:**
 
@@ -43,16 +43,9 @@ pay.
 
 ## Boards (made by a factory)
 
-Main board **P130**: Gerbers `hw/watch1/kut1/dfm/P130/KUT1_P130_JLCPCB.zip`,
-BOM and placement `kut1/dfm/P130/order/` (`kut1/dfm/p129_order.py` rewrites
-them; all LCSC codes verified, including `R801 = 390 Ω` `C423546`). The A10-R2
-back flex order package is in `hw/watch1/kut1/flex/order/` (`flex_order.py`:
-DRC 0 errors / 0 unconnected, 0 vias in bends or SMT pads, `0.20 mm` power
-traces, `0.75 mm` mic ports, `TAIL_UP = 11.6 mm`, 6/6 LCSC codes; hold ordering
-until Tailor Pixels displays arrive after 10 Jan to panelize the display jumper
-+ curved IFA antenna). Superseded P127/P128 and donor boards were archived to
-Google Drive (`KUT-1/archive-2026-12-21/`). The settings and checks before
-paying are in "Ordering the boards", below.
+Main board **P131**: Gerbers `hw/watch1/kut1/dfm/P131/KUT1_P131_JLCPCB.zip`, BOM and placement `kut1/dfm/P131/order/` (`kut1/dfm/order.py`
+remakes them). Back flex: `kut1/flex/order/`, ordered with the display cable and the antenna once the displays are here (after 10 January).
+Settings and checks before paying: "Ordering the boards", below. Open points and risks: `docs/watch1/STATUS.md` A1 to A5.
 
 | Item | Settings | Estimate |
 |---|---|---|
@@ -64,35 +57,23 @@ paying are in "Ordering the boards", below.
 
 ## Ordering the boards (JLCPCB)
 
-**State (2026-12-23):** **P130** (P129 rerouted with wider hole clearance) is the board to order. P129 supersedes P127/P128 (all critical electrical
-& DFM audit fixes applied: `U105` pin-1/3 fix, `U607` on `BQ_SYS`, `R611` DNP +
-`R615 = 36.5k` Left Mono, `R801 = 390 Ω` `I_MAX = 447 mA`, `BQ_SYS` ≤ 85 µF +
-2×47 µF on `VBAT`, 10 µF 10 V 0603 `C109/C111/C501`, `ESP_ANT` on `B.Cu` over
-`In6` GND with 0 stubs, wide `0.20–0.35 mm` power buses, via-hole-to-copper
-0.20 mm, 53 spots at 0.15-0.195 mm beside BGA pads). **Upload `P130/KUT1_P130_JLCPCB.zip` and
-`P130/order/watch1-{bom,cpl}.csv` before paying** — replace the old P127 file in
-the JLCPCB cart.
+**State (2026-12-26): do not order yet.** It waits for the display heights (STATUS A3) and Bob's review for EasyEDA Spark (A1). Then upload
+`P131/KUT1_P131_JLCPCB.zip` and `P131/order/watch1-{bom,cpl}.csv`, and make sure no older zip is left in the cart.
 
-`PYTHONPATH=/usr/lib/python3/dist-packages python3 hw/watch1/kut1/dfm/p129_order.py`
-writes P129's BOM (JLCPCB's columns plus MPN and LCSC Part #) and placement file
-(all top-side placements); it asserts BOM and CPL match identically.
-`C801/C802/C814/C815` (coil tuning) are left out for hand-soldering after the
-coil `Ls'` is measured in the A10-R2 stack. Buy **47 nF 50 V X7R 0603**
-(`C107093`; the schematic's "C0G" does not exist in this size at JLCPCB) and a few
-smaller values (4.7, 10, 22 nF) to tune with.
+`C801/C802/C814/C815` (coil tuning) are left out of the BOM for hand-soldering after the coil is measured in the case. Buy **47 nF 50 V X7R 0603**
+(`C107093`; "C0G" does not exist in this size at JLCPCB) and a few smaller values (4.7, 10, 22 nF) to tune with.
 
 Main board settings at JLCPCB:
 - **8 layers, 0.8 mm**, 39 × 39 mm, FR4 TG155, 4/4 mil;
 - **via-in-pad, epoxy filled and capped (POFV)**, minimum via 0.15 / 0.25 mm,
-  **wait for JLCPCB's yes before paying** (asked 2026-12-23): P130 has 0.20 mm hole to copper except 53
-  spots of 0.15-0.195 mm beside BGA pads; select **"Confirm Production File"** on the order;
-  Sunkey accepts 0.13 mm;
+  55 places are 0.151-0.195 mm from a hole to copper, under their 0.20 mm: they refused that once (24 December). They review only after the
+  order; if they ask for 1.0 mm board and 0.10 mm drills, see STATUS A1; select **"Confirm Production File"** on the order;
 - ENIG, matte black mask, white silkscreen;
 - assembly on **the top side only** (the underside has only test and coax pads).
 
 Back flex settings (A10-R2):
 - 2-layer flex, 0.12 mm, **black coverlay, white silkscreen**, ENIG;
-- polyimide stiffeners per `kut1/flex/order/stiffener_spec.txt`: `0.18 mm` PI
+- polyimide stiffeners per `kut1/flex/order/stiffener_spec.txt`: `0.20 mm` PI
   on `F.Cu` behind `J701` fingers (`0.30 ± 0.03 mm` total for Hirose `FH34SRJ`),
   plus `0.15 mm` PI component backing stiffeners under the sensor disc (`U701`,
   `U702`, `C701..C704`) and mic pads (`U703`, `U704`);
@@ -125,7 +106,7 @@ Check before paying:
    (STATUS A3, B4).
 4. **POFV** is on for the main board (never open or tented vias in pads),
    and the flex's finger thickness reads 0.30 mm.
-5. **R106** does not exist on P129. The cell must have an NTC on J101.3; for
+5. **R106** does not exist on P131. The cell must have an NTC on J101.3; for
    one without, set `CONFIG_W1_CHG_NO_NTC` or add 10 kΩ J101.3 to GND by hand
    (STATUS A6).
 
@@ -146,7 +127,7 @@ Check before paying:
 | Thermal pad (`U702` skin temp) | **1.0 mm compressible silicone thermal pad** (`≥ 3 W/m·K`, compressed to `0.74 mm` in A10-R2, `2.0 × 2.0 mm` square) bridging `U702` (`MAX30208`) to the rear sapphire window | DigiKey / AliExpress | ≈ $3 |
 | Qi charging dock electronics | **5 W Qi transmitter coil + driver PCB** (`Ø10–15 mm` small wearable TX coil matching `cradle.step` `Ø11 mm` seat, USB-C 5 V input, e.g. Würth `760308101219` / TI `BQ500212A` or wearable Qi TX module) + 3D-printed/CNC `cradle.step` | DigiKey / AliExpress | ≈ $8–15 |
 | Case screws & O-ring (A10-R2) | **4 × M1.6 × 4 mm low-head screws, titanium (Gr5 or Gr2; visible on the back, so no steel: user rule 2026-12-22)** (head Ø2.76 × 0.65 mm, 4.00 mm under-head length; do **not** use 5 mm — they bottom out in the 3.90 mm blind Ti holes); buy 8. Plus **1 × FKM O-ring, 1.0 mm cross-section, ~41.1 mm ID, precision grade (±0.05)** per watch for the `1.40 × 0.77 mm` gland | AliExpress / Amazon + O-ring shop | ≈ $3–6 |
-| Carrier ring pads, crown bushing & washer (A10-R2) | **5 × compliant carrier pads (`pad0..4`)** cut from `0.20 mm` silicone/PORON sheet (on top of the 5-segment CNC PEEK carrier ring `carrier0..4` + CNC PEEK `sound_cover.step` in `QUOTE_REQUEST.md`). Plus **1 × bronze crown bushing** (not PTFE: it must conduct for a possible ECG, STATUS A2) (`OD 2.18 × ID 1.64 × L 1.74 mm`, `0.27 mm` wall) + **1 × crown thrust washer** (`OD 2.56 × ID 1.68 × 0.20 mm`, PTFE) | AliExpress / McMaster / Misumi | ≈ $5 |
+| Carrier ring pads, crown bushing & washer (A10-R2) | **5 × compliant carrier pads (`pad0..4`)** cut from `0.20 mm` silicone/PORON sheet (on top of the 5-segment CNC PEEK carrier ring `carrier0..4` + CNC PEEK `sound_cover.step` in `QUOTE_REQUEST.md`). Plus **1 × bronze crown bushing** (not PTFE: it must conduct for a possible ECG, STATUS A2) (`OD 2.18 × ID 1.64 × L 1.74 mm`, `0.27 mm` wall) + **1 × crown spring washer** for the pressable crown (wave or cone, bronze or beryllium copper foil `0.05-0.08 mm`, **not steel**: the sensor sees it; ID ≥ 1.68, OD ≤ 3.4, `0.32 mm` high free, `0.10 mm` pressed; buy or cut 3-4) + **1 × flat washer as fallback** (`OD 2.56 × ID 1.68 × 0.20 mm`, PTFE; then the crown only turns) | AliExpress / McMaster / Misumi | ≈ $5 |
 | Anodising kit | **0–30 V DC bench power supply** (≥1 A), baking soda or trisodium phosphate, titanium wire for hanging, a titanium or stainless sheet as cathode, a glass or plastic tub, Scotch-Brite, isopropyl alcohol, nitrile gloves; **a Gr5 scrap** to find the bronze-gold voltage | AliExpress / Amazon; titanium wire and scrap from eBay or AliExpress | ≈ €40–55 |
 | Thread anti-seize | a small tube of copper-free anti-seize (or Tef-Gel) for the titanium M1.6 screws in the titanium mid-case (Ti on Ti galls: use it every time) | Amazon / hardware shop | ≈ €8 |
 | Insulation tape | **Thin `0.05 mm` Kapton (polyimide) tape** — one strip across the conductive back foil of the bare `-01C` AMOLED, over the tall parts under it (`L101`, the PSRAM, U603: 0.05–0.30 mm gaps) | AliExpress / Amazon | ≈ $2 |
@@ -160,6 +141,5 @@ factory assembly are the big items, and there's no cheaper way to solder a
 **To lower it:**
 - **Assemble one board instead of two.** The assembly setup cost stays,
   but the parts halve (≈ −$100).
-- **Leave the compass off** (≈ −$2–3 a board): mark U606 not fitted again
-  in `gen/gen_watch1.py` (it is fitted since 2026-12-07).
+- **Leave the compass off** (≈ −$2–3 a board): mark U606 not fitted in the BOM (it is fitted since 2026-12-07).
 - **Order the back flex unassembled** and solder it yourself (≈ −$10).

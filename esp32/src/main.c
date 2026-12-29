@@ -623,6 +623,9 @@ int main(void)
 		heat_guard();
 		/* the crown: its turns go to the face while the FPGA is off */
 		crown_poll(w1_sleep_idle(), esp.st == W1_OFF);
+		if (crown_held_in_game() && w1_esp_in_game(&esp)) {
+			w1_esp_exit_game(&esp);         /* saves, then the face */
+		}
 #ifdef CONFIG_BOOTLOADER_MCUBOOT
 		/* B18 (esp32/ota.conf): confirm a test OTA only once Bluetooth is
 		 * up AND the main loop has survived a full pass of sensors/crown/link. */

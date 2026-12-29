@@ -31,7 +31,7 @@ struct w1_ui_prefs {
 	uint8_t bright_idx;     /* 0..3 -> 25%, 50%, 75%, 100% */
 	uint8_t auto_dim;       /* 1 = dim after idle on watch face */
 	uint8_t face_style;     /* 0 = HUD arc, 1 = minimal stealth */
-	uint8_t rsv;
+	uint8_t crown_hold;     /* holding the crown opens: 0 tools, 1 music, 2 games, 3 inbox */
 };
 void hal_get_ui_prefs(struct w1_ui_prefs *p);
 void hal_set_ui_prefs(const struct w1_ui_prefs *p);
@@ -39,5 +39,10 @@ void hal_set_ui_prefs(const struct w1_ui_prefs *p);
 /* the compass's calibration against the crown's magnet, in NVS (w1/mag) */
 void hal_get_magcal(struct w1_magcal *m);
 void hal_set_magcal(const struct w1_magcal *m);
+
+/* the crown magnet's learned field, in NVS (w1/crown); all zero = none */
+struct w1_crown_cal;
+void hal_get_crowncal(struct w1_crown_cal *k);
+void hal_set_crowncal(const struct w1_crown_cal *k);
 
 #endif

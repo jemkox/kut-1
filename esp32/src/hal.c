@@ -33,6 +33,7 @@
 #include <hal/gpio_ll.h>
 
 #include "hal.h"
+#include "w1_crown.h"
 #include "phone.h"
 #include "haptics.h"
 #include "lite.h"
@@ -82,7 +83,7 @@ static void panel_release(void)
 
 /* Softer edges on the panel's lines (CAP_1, about 10 mA): the board has no
  * series resistors there, and at the default drive the simulated line plus
- * display flex rings to about 4.3 V and -1 V (hw/watch1/sim_p130/sig.py).
+ * display flex rings to about 4.3 V and -1 V (hw/watch1/sim/sig.py).
  * Zephyr's GPIO driver sets full drive on every output, so call this last. */
 static void panel_soft_drive(void)
 {
@@ -118,6 +119,7 @@ static uint64_t time_base_unix;      /* 0: not set */
 static int64_t time_base_up;
 int16_t hal_tz_min;
 static struct w1_magcal magcal;
+static struct w1_crown_cal crowncal;
 static struct w1_ui_prefs ui_prefs = {.bright_idx = 3, .auto_dim = 1, .face_style = 0};
 static bool nvs_ready;
 
@@ -676,6 +678,9 @@ static int slots_set(const char *name, size_t len, settings_read_cb read_cb, voi
 	if (strcmp(name, "mag") == 0 && len == sizeof(magcal)) {
 		return read_cb(cb_arg, &magcal, len) == len ? 0 : -EINVAL;
 	}
+	if (strcmp(name, "crown") == 0 && len == sizeof(crowncal)) {
+		return read_cb(cb_arg, &crowncal, len) == len ? 0 : -EINVAL;
+	}
 	return -ENOENT;
 }
 
@@ -693,6 +698,9 @@ bool hal_load_slots(struct w1_slot_state *s)
 	}
 	if (ui_prefs.face_style > 1) {
 		ui_prefs.face_style = 0;
+	}
+	if (ui_prefs.crown_hold > 3) {
+		ui_prefs.crown_hold = 0;
 	}
 	rtc_load();
 	return ok;
@@ -721,6 +729,19 @@ void hal_set_magcal(const struct w1_magcal *m)
 	magcal = *m;
 	if (nvs_ready) {
 		settings_save_one("w1/mag", &magcal, sizeof(magcal));
+	}
+}
+
+void hal_get_crowncal(struct w1_crown_cal *k)
+{
+	*k = crowncal;
+}
+
+void hal_set_crowncal(const struct w1_crown_cal *k)
+{
+	crowncal = *k;
+	if (nvs_ready) {
+		settings_save_one("w1/crown", &crowncal, sizeof(crowncal));
 	}
 }
 

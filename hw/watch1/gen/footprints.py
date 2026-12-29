@@ -96,12 +96,11 @@ def ok_f302_31115(outdir):
         pads.append(_pad(1 + 2 * i, -4.5 + 0.6 * i, top_y, w, 0.75, "rect"))
     for i in range(15):                                         # even contacts
         pads.append(_pad(2 + 2 * i, -4.2 + 0.6 * i, bot_y, w, 0.55, "rect"))
-    for sx in (-1, 1):
-        pads.append(_pad("MP", sx * (4.5 + 0.9), top_y, 0.9, 0.75, "rect"))
-        pads.append(_pad("MP", sx * (4.2 + 0.75), bot_y, 0.6, 0.55, "rect"))
+    # No solder tabs: the maker's land pattern, STEP and contact count show
+    # metal at the 31 contacts only (2026-12-25).
     _write(outdir, "OCN_OK-F302-31115_1x31_P0.30mm",
            "OCN OK-F302-31115 FPC connector, 0.3 mm (the Tailor Pixels TOH143XRT tail); "
-           "which row holds contact 1 and the tab sizes: check the drawing",
+           "no solder tabs; which row holds contact 1: check on the display",
            pads, (5.5, 1.75), (6.0, 2.1), (-4.5, -2.0))
 
 
@@ -110,6 +109,13 @@ def pads2(outdir):
     _write(outdir, "Pads_2_P2.0mm_1.2x1.6mm",
            "two solder pads for wires or spring contacts (battery, charging pins, button, LRA, speaker)",
            pads, (1.8, 1.0), (2.1, 1.3), (-2.0, -1.1))
+
+
+def pads3(outdir):
+    pads = [_pad(i + 1, -2.0 + 2.0 * i, 0, 1.2, 1.6, paste=False) for i in range(3)]
+    _write(outdir, "Pads_3_P2.0mm_1.2x1.6mm",
+           "three solder pads for wires (the battery with its NTC)",
+           pads, (2.8, 1.0), (3.1, 1.3), (-3.0, -1.1))
 
 
 def max30208(outdir):
@@ -141,8 +147,29 @@ def fpc_tail(outdir):
     pads = [_pad(i + 1, (i - (n - 1) / 2) * 0.5, 0, 0.3, 2.0, "rect", paste=False) for i in range(n)]
     half = n * 0.25 + 0.25
     _write(outdir, "FPC_Tail_1x12_P0.5mm",
-           "FPC tail, 12 fingers at 0.5 mm, for the Amphenol F32Q (0.3 mm wide, 2 mm long, no paste)",
-           pads, (half, 1.25), (half + 0.25, 1.5), (-half, -1.4))
+           "FPC tail, 12 fingers at 0.5 mm, for the Hirose FH34SRJ-12S-0.5SH (0.3 mm wide, 2 mm long, no paste)",
+           # pin-1 dot above finger 1, not outboard of it: there it sat on the
+           # tail's edge (0.15 mm wide margin either side of the fingers)
+           pads, (half, 1.25), (half + 0.25, 1.5), (-(n - 1) / 4, -1.45))
+
+
+def fh34srj_12(outdir):
+    """Hirose FH34SRJ-12S-0.5SH(50) (LCSC C424659): 12-pin 0.5 mm pitch,
+    1.0 mm tall, top+bottom dual-contact back-flip FPC connector (0.3 mm FPC).
+    Land pattern from Hirose's FH34 catalog (Mar. 2025, "Recommended PCB
+    Mounting Pattern"): signal pads 0.30 x 0.80 mm, tabs 0.40 x 0.80 mm
+    (E 7.1 / F 7.9 mm, so x = +-3.75), 3.3 mm from the pads' outer edge to
+    the tabs' outer edge, so the pad and tab centres are 2.5 mm apart (read as
+    3.3 mm from 2026-12-17 to 2026-12-26: the tabs' feet missed their pads,
+    see kut1/dfm/j603_tabs.py). Pin 1 at +2.75 mm, pin 12 at -2.75 mm. The
+    FPC enters from the tab side (+y, unflipped top view) and the contact
+    tails and actuator are at the pads' side."""
+    n = 12
+    pads = [_pad(i + 1, ((n - 1) / 2 - i) * 0.5, -1.25, 0.3, 0.8, "rect") for i in range(n)]
+    pads += [_pad("MP", -3.75, 1.25, 0.4, 0.8, "rect"), _pad("MP", 3.75, 1.25, 0.4, 0.8, "rect")]
+    _write(outdir, "Hirose_FH34SRJ-12S-0.5SH_1x12-1MP_P0.5mm_Horizontal",
+           "Hirose FH34SRJ-12S-0.5SH(50), 12-pin 0.5 mm pitch, 1.0 mm tall, dual-contact back-flip FPC",
+           pads, (4.0, 2.0), (4.3, 2.05), (2.75, -1.9))
 
 
 def screw_hole(outdir):
@@ -163,36 +190,23 @@ def screw_hole(outdir):
     open(os.path.join(outdir, LIB, "MountingHole_1.3mm_M1.2.kicad_mod"), "w").write("\n".join(out) + "\n")
 
 
-# a low-poly grey wolf's head (Bozkurt), facing left, in a 10 x 10 box
-WOLF = [(0.0, 6.0), (3.0, 4.6), (5.0, 3.0), (5.4, 1.8), (6.6, 0.0), (7.4, 2.0), (8.2, 2.6),
-        (9.6, 4.6), (10.0, 9.4), (6.6, 10.0), (4.2, 7.6), (2.6, 7.0), (1.0, 7.3), (0.0, 6.7)]
-
-
 def kut_logo(outdir):
-    """the board's name: KUT-1, "kut" in Old Turkic runes (q-u-t; the script
-    reads right to left, so the string is stored reversed for KiCad's
-    left-to-right text) and the grey wolf's head; silkscreen only"""
-    s = 0.45                            # mm per wolf unit: a 4.5 mm head
-
-    def poly(pts, dx, dy):
-        xy = " ".join(f"(xy {_f(dx + x * s)} {_f(dy + y * s)})" for x, y in pts)
-        return (f'(fp_poly (pts {xy}) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))')
+    """the board's name, KUT-1, in silkscreen. The howling wolf beside it
+    (and "kut" in runes) are traced from art/ by art.py, which draws them
+    on the board: a hand-typed 14-point wolf here printed as a blob"""
 
     out = ['(footprint "KUT1_Logo" (version 20241229) (generator "watch1_gen") (generator_version "1")',
-           '(layer "F.Cu")', '(descr "KUT-1 name, kut in Old Turkic runes, Bozkurt head (silkscreen)")',
+           '(layer "F.Cu")', '(descr "KUT-1 name (silkscreen); art.py adds the wolf and the runes")',
            '(attr board_only exclude_from_pos_files exclude_from_bom)',
            '(property "Reference" "LOGO1" (at 0 0 0) (layer "F.Fab") (hide yes) '
            '(effects (font (size 0.5 0.5) (thickness 0.08))))',
            '(property "Value" "KUT1_Logo" (at 0 0 0) (layer "F.Fab") (hide yes) '
            '(effects (font (size 0.5 0.5) (thickness 0.08))))',
-           poly(WOLF, -6.0, -2.25),
            '(fp_text user "KUT-1" (at 2.6 -0.9 0) (layer "F.SilkS") '
            '(effects (font (face "DejaVu Sans") (size 1.4 1.4) (thickness 0.2) (bold yes))))',
-           '(fp_text user "\U00010c43\U00010c06\U00010c38" (at 2.6 1.2 0) (layer "F.SilkS") '
-           '(effects (font (face "Noto Sans Old Turkic") (size 1.3 1.3) (thickness 0.15))))',
            '(fp_rect (start -6.3 -2.6) (end 6.3 2.6) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))',
            ')']
-    text = "\n".join(out).replace("\\U00010c38\\U00010c06\\U00010c43", "\U00010c43\U00010c06\U00010c38")
+    text = "\n".join(out)
     open(os.path.join(outdir, LIB, "KUT1_Logo.kicad_mod"), "w", encoding="utf-8").write(text + "\n")
 
 
@@ -201,9 +215,11 @@ def main(outdir):
     esp32_s3_pico(outdir)
     ok_f302_31115(outdir)
     pads2(outdir)
+    pads3(outdir)
     max30208(outdir)
     maxm86161a(outdir)
     fpc_tail(outdir)
+    fh34srj_12(outdir)
     screw_hole(outdir)
     kut_logo(outdir)
     bga(outdir, "Gowin_MBGA-121_6x6mm_Layout11x11_P0.5mm",
@@ -213,6 +229,10 @@ def main(outdir):
         "TI YFP DSBGA-25 (BQ25120A), 0.5 mm pitch; pad 0.25 mm NSMD", 5, 5, 0.5, 0.25, (2.5, 2.5))
     bga(outdir, "TI_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm",
         "TI YFP DSBGA-4 (TPS22916), 0.4 mm pitch; pad 0.2 mm NSMD", 2, 2, 0.4, 0.2, (0.78, 0.78))
+    bga(outdir, "TI_DSBGA-8_1.1x1.6mm_Layout2x4_P0.4mm",
+        "TI YBG DSBGA-8 (BQ25180), 1.6 x 1.1 mm body, 0.4 mm pitch; pad 0.2 mm NSMD", 4, 2, 0.4, 0.2, (1.1, 1.6))
+    bga(outdir, "TI_DSBGA-6_0.97x1.47mm_Layout2x3_P0.4mm",
+        "TI YBG WCSP-6 (TPS62840YBG), 1.47 x 0.97 mm body, 0.4 mm pitch; pad 0.2 mm NSMD", 3, 2, 0.4, 0.2, (0.97, 1.47))
     bga(outdir, "APMemory_BGA-24_6x8mm_Layout5x5_P1.0mm",
         "AP Memory 24-ball BGA (APS512XXN-OBR-BG, package BG), 1.0 mm pitch, A1 empty, "
         "0.37 mm pads as in the maker's CAD model", 5, 5, 1.0, 0.37, (6.0, 8.0), skip=("A1",))

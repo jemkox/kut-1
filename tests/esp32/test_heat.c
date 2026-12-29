@@ -1,6 +1,6 @@
 /*
  * test_heat.c — the overheating cut-off (esp32/w1esp/w1_heat.c), with the
- * heat model's cases (hw/watch1/sim_p130/heat.py) as inputs. Part of
+ * heat model's cases (hw/watch1/sim/heat.py) as inputs. Part of
  * `make esp_host_test`.
  * SPDX-License-Identifier: Apache-2.0
  */

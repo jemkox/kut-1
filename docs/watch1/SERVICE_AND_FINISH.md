@@ -3,7 +3,7 @@
 Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
 **A10-R2** case (bead-blasted **Ti-6Al-4V Gr5** mid-case, crown, badge +
 **316L stainless** `M1.6 × 0.35` axle in PTFE/bronze bushing +
-**natural PEEK** caseback, 5-segment carrier ring, and `sound_cover.step`) and **P129** main board.
+**natural PEEK** caseback, 5-segment carrier ring, and `sound_cover.step`) and **P131** main board.
 
 ---
 
@@ -11,7 +11,7 @@ Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
 
 ### Connector durability (`J603`)
 - **Part:** Hirose `FH34SRJ-12S-0.5SH(50)` (0.5 mm pitch, 12-pin, bottom-contact
-  back-flip FPC connector on `F.Cu` of P129).
+  back-flip FPC connector on `F.Cu` of P131).
 - **Official mating-cycle rating:** **20 cycles** (Hirose FH34SRJ catalog:
   contact resistance ≤ 100 mΩ after 20 insertions/withdrawals).
 - **Target in service:** ≤ 5 openings over the watch's life. Never open the
@@ -46,7 +46,7 @@ reachable after removing the cell and the carrier segments.
    (Qi coil leads, speaker/LRA wires) is verified.
 3. **Access `J603` only if full disassembly is required:** Desolder or unplug
    cell/coil/speaker leads as needed, lift out the cell and the five
-   carrier segments (`carrier0..4`), lift out P129 carefully while guiding the tail
+   carrier segments (`carrier0..4`), lift out P131 carefully while guiding the tail
    through the 12 o'clock rim slot, and flip `J603`'s actuator straight up
    (≤ 90°) with a plastic spudger. Never lever sideways on the Hirose actuator.
 4. **O-ring check:** Inspect the `1.0 mm` precision FKM O-ring in the
@@ -91,7 +91,7 @@ bootloader is masked in ROM):
    M1.6 caseback screws, hinge `back.step` from 6 o'clock (≤ 3 mm lift at
    12 o'clock), disconnect `J101` (instant hard power-cycle), or lift out the
    cell to expose **`TP201–TP206`** (USB D+/D−, UART0 TX/RX, `IO0` boot strap,
-   `EN` reset, GND) on the underside of P129 and reflash directly via ESP32-S3
+   `EN` reset, GND) on the underside of P131 and reflash directly via ESP32-S3
    ROM download mode.
 
 ---
@@ -158,7 +158,7 @@ touch-up, run this **scrap-coupon validation test**:
      touch-ups on outer lug/bezel corners if the coupon passes **both** checks
      above, **and** always mask the crystal seam, keep the sponge barely damp,
      and remove the battery (or confirm the Ti mid-case is completely isolated
-     from PCB GND — note the P127 board sits on PEEK carrier/pads with no
+     from PCB GND — note the P131 board sits on PEEK carrier/pads with no
      intentional chassis ground, but verify >10 MΩ continuity between mid-case
      and VBAT/GND before clipping `+V_bronze`!).
    - **Fallback if coupon fails or shows haloing:** Skip assembled touch-ups

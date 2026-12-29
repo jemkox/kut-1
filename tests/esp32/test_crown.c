@@ -161,7 +161,7 @@ int main(void)
 	setup_field(-3000, 700, 1640, 900, 25);
 	CHECK(w1_crown_init(&c, &ops) == 0);
 	CHECK(c.ready && !c.asleep);
-	CHECK(M.r[0x00] == 0x10 && M.r[0x01] == 0x12 && M.r[0x02] == 0x67 && M.r[0x08] == 0x00);
+	CHECK(M.r[0x00] == 0x10 && M.r[0x01] == 0x12 && M.r[0x02] == 0x77 && M.r[0x08] == 0x00);
 	CHECK((M.r[0x18] & 0x10) == 0);  /* POR cleared */
 	{
 		/* the field in uT, for the compass; the turning is not touched */
@@ -230,7 +230,7 @@ int main(void)
 	/* a chip reset: re-set, then turning goes on */
 	m_reset();
 	CHECK(w1_crown_poll(&c, &s) == 0 && s == 0);
-	CHECK(M.r[0x01] == 0x12 && M.r[0x02] == 0x67 && (M.r[0x18] & 0x10) == 0);
+	CHECK(M.r[0x01] == 0x12 && M.r[0x02] == 0x77 && (M.r[0x18] & 0x10) == 0);
 	n = turn(&c, 360, 3);
 	CHECK(n >= 23 && n <= 25);
 
@@ -240,7 +240,7 @@ int main(void)
 			M.th = start;
 			CHECK(w1_crown_poll(&c, &s) == 0);
 			CHECK(w1_crown_sleep(&c) == 0);
-			CHECK(c.asleep && (M.r[0x01] & 3) == 3 && M.r[0x08] == 0x44);
+			CHECK(c.asleep && (M.r[0x01] & 3) == 3 && M.r[0x02] == 0x67 && M.r[0x08] == 0x44);
 			M.int_low = false;
 			for (int i = 0; i < 50; i++) convert();
 			CHECK(!M.int_low);
@@ -249,7 +249,7 @@ int main(void)
 			       start, dir > 0 ? "forward" : "back", a);
 			CHECK(a > 0 && a <= 200);
 			CHECK(w1_crown_wake(&c) == 0);
-			CHECK(!c.asleep && M.r[0x01] == 0x12 && M.r[0x08] == 0x00);
+			CHECK(!c.asleep && M.r[0x01] == 0x12 && M.r[0x02] == 0x77 && M.r[0x08] == 0x00);
 			CHECK(w1_crown_poll(&c, &s) == 0 && s == 0);   /* the wake turn is not steps */
 		}
 	}

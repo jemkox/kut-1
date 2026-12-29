@@ -120,6 +120,7 @@ enum {
 	EV_SET_PAGE,
 	EV_SET_BRIGHT,
 	EV_CROWN,
+	EV_CROWN_HOLD,
 };
 
 /* small queue in DRAM; bulk UI state in PSRAM */
@@ -264,6 +265,7 @@ struct lite_mem {
 	lv_obj_t *tl_dim_lbl;
 	lv_obj_t *tl_face_btn;
 	lv_obj_t *tl_face_lbl;
+	lv_obj_t *tl_hold_lbl;
 
 	/* Modal overlay (reused for Call / Find Watch / Timer Done) */
 	lv_obj_t *mod_layer;
@@ -708,6 +710,12 @@ static void refresh_tools(int64_t now)
 	lv_obj_add_style(lm->tl_dim_btn, lm->prefs.auto_dim ? &lm->st_btn_hi : &lm->st_btn, 0);
 
 	lv_label_set_text(lm->tl_face_lbl, lm->prefs.face_style ? "MINIMAL" : "HUD");
+	{
+		/* what holding the crown opens */
+		static const char *const h[4] = {"TOOLS", "MUSIC", "GAMES", "INBOX"};
+
+		lv_label_set_text_fmt(lm->tl_hold_lbl, "HOLD: %s", h[lm->prefs.crown_hold & 3]);
+	}
 }
 
 static void show_modal(enum modal_kind mk)
@@ -1075,7 +1083,9 @@ static void build_ui(void)
 		lm->tl_face_btn = mk_btn(lm->pg_tools, 240, 298, 150, 52, &lm->st_btn,
 					 &lv_font_montserrat_14, ICE_W, "HUD",
 					 &lm->tl_face_lbl);
-		mk_btn(lm->pg_tools, 168, 362, 130, 38, &lm->st_btn, &lv_font_montserrat_12,
+		mk_btn(lm->pg_tools, 92, 362, 134, 38, &lm->st_btn, &lv_font_montserrat_12,
+		       ICE_W, "HOLD: TOOLS", &lm->tl_hold_lbl);
+		mk_btn(lm->pg_tools, 240, 362, 134, 38, &lm->st_btn, &lv_font_montserrat_12,
 		       SLATE, "POWER OFF", NULL);
 
 		lv_obj_t *f = mk_label(lm->pg_tools, &lv_font_montserrat_12, STEEL, 3);
@@ -1360,7 +1370,11 @@ static void handle_tap(int x, int y)
 			hal_set_ui_prefs(&lm->prefs);
 			apply_face_style();
 			refresh_tools(now);
-		} else if (hit(x, y, 158, 360, 150, 44)) {
+		} else if (hit(x, y, 84, 358, 148, 46)) {
+			lm->prefs.crown_hold = (uint8_t)((lm->prefs.crown_hold + 1) & 3);
+			hal_set_ui_prefs(&lm->prefs);
+			refresh_tools(now);
+		} else if (hit(x, y, 234, 358, 148, 46)) {
 			show_modal(MOD_POWER);
 		}
 		break;
@@ -1576,6 +1590,18 @@ static void handle_ev(const struct lite_ev *e)
 			}
 		} else if (st < 0) {
 			show_page(PG_FACE);
+		}
+		break;
+	}
+	case EV_CROWN_HOLD: {
+		/* holding the crown: the page chosen on the tools page, or back to
+		 * the face if it is already open. A call or alarm stays up. */
+		static const uint8_t to[4] = {PG_TOOLS, PG_MEDIA, PG_GAMES, PG_INBOX};
+		enum page_id pg = (enum page_id)to[lm->prefs.crown_hold & 3];
+
+		wake_screen();
+		if (lm->modal == MOD_NONE) {
+			show_page(lm->page == pg ? PG_FACE : pg);
 		}
 		break;
 	}
@@ -1897,6 +1923,15 @@ void lite_crown(int steps)
 	struct lite_ev e = {.kind = EV_CROWN};
 
 	e.temp_c10 = (int16_t)(steps > 100 ? 100 : steps < -100 ? -100 : steps);
+	post_ev(&e);
+}
+
+void lite_crown_press(bool held)
+{
+	/* a short push does what the side button does: back to the face, close
+	 * what is open, screen off on the face */
+	struct lite_ev e = {.kind = held ? EV_CROWN_HOLD : EV_WAKE_BTN};
+
 	post_ev(&e);
 }
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate docs/kut1/BOARD_DATASHEET.md from the frozen P130 board and its order files.
+"""Generate docs/kut1/BOARD_DATASHEET.md from the frozen P131 board and its order files.
 Run: PYTHONPATH=/usr/lib/python3/dist-packages python3 tools/kut1_docs/board_datasheet.py
 The document is generated, so it cannot drift from the board. Edit this script, not the output."""
 import csv, collections, re, sys, pathlib
 import pcbnew
 root = pathlib.Path(__file__).resolve().parents[2]
-P = root/'hw/watch1/kut1/dfm/P130'
+P = root/'hw/watch1/kut1/dfm/P131'
 b = pcbnew.LoadBoard(str(P/'watch1.kicad_pcb'))
 mm = pcbnew.ToMM
 bom = {}
@@ -24,8 +24,8 @@ tracks = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK']
 vias = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
 o = []
 w = o.append
-w('# KUT-1 board P130: generated datasheet\n')
-w('Generated from `hw/watch1/kut1/dfm/P130/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.\n')
+w('# KUT-1 board P131: generated datasheet\n')
+w('Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM and CPL by `tools/kut1_docs/board_datasheet.py`. Do not edit by hand.\n')
 w('## 1. Summary\n')
 w('| Item | Value |\n|---|---|')
 w(f'| Copper layers | {b.GetCopperLayerCount()} |')

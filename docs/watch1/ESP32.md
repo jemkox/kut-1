@@ -374,15 +374,22 @@ The pins were checked against the board file (U201, U601). What it adds:
   clocks; no playback code yet.
 - **The crown** (2026-12-19): U603, a TMAG5273A1 at 0x35 (`crown@35`),
   reads the diametrically magnetised ring on the A10 crown's axle.
-  `w1esp/w1_crown.c` (tested on the PC: `tests/esp32/test_crown.c`, 1676
-  checks) reads the Y/Z field, learns the off-axis ellipse during the first
+  `w1esp/w1_crown.c` (tested on the PC: `tests/esp32/test_crown.c`, 1681
+  checks) reads the field, learns the off-axis ellipse during the first
   turn and gives 24 steps a turn; `src/crown.c` polls it every 20 ms while
   awake and sends the steps to the Lite face (`lite_crown()`: forward opens
   the inbox and steps through it, back opens the games or returns to the
   face). While idle the chip runs its wake-up-and-sleep mode with a
   threshold on one axis; a turn of about 20–115° pulls HALL_INT_N (the
-  expander's P0_3, `crown-int-gpios`) and wakes the ESP32. A10 has no push
-  button: J103/`button-gpios` is only for a bench switch.
+  expander's P0_3, `crown-int-gpios`) and wakes the ESP32.
+  **Pushing** (2026-12-25, `w1_crown_press`, `tests/esp32/test_crown_press.c`):
+  the crown slides in 0.22 mm and the field gets about 10 % stronger. The
+  driver learns the resting strength at 24 angles while the crown turns
+  (about five turns, then kept in NVS `w1/crown`) and takes a quick rise on
+  a still crown as a push: the motor clicks, a short push acts as the side
+  button, holding it 0.6 s opens the page picked on the tools page, or
+  leaves a game. A push does not wake a sleeping watch. Modelled, not yet
+  proven on hardware. J103/`button-gpios` is only for a bench switch.
 - **The charger** (BQ25180 0x6A): `src/charger.c` writes the watch's
   settings at boot and polls every 5 s (`w1esp/w1_charger.c`).
 - **The other I2C devices** as raw nodes for the application (none read

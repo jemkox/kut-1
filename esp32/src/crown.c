@@ -13,9 +13,11 @@
 
 #include "crown.h"
 #include "hal.h"
+#include "haptics.h"
 #include "lite.h"
 #include "sleep.h"
 #include "w1_crown.h"
+#include "w1_haptic.h"
 
 LOG_MODULE_REGISTER(w1_crown, LOG_LEVEL_INF);
 
@@ -28,7 +30,7 @@ static const struct gpio_dt_spec cint = GPIO_DT_SPEC_GET_OR(FPGA, crown_int_gpio
 static struct gpio_callback cint_cb;
 static struct w1_crown c;
 static int64_t next_poll;
-static bool told_cal;
+static bool told_cal, told_learned, held_in_game;
 
 static int i2c_wr(void *ctx, uint8_t reg, uint8_t v)
 {
@@ -74,7 +76,13 @@ int crown_init(void)
 	} else {
 		LOG_WRN("crown INT not wired: no wake on turn");
 	}
-	LOG_INF("crown sensor up: turn it a full turn to learn the magnet");
+	{
+		struct w1_crown_cal k;
+
+		hal_get_crowncal(&k);
+		w1_crown_load(&c, &k);
+	}
+	LOG_INF("crown sensor up%s", w1_crown_calibrated(&c) ? "" : ": turn it five turns to learn the magnet");
 	next_poll = k_uptime_get() + POLL_MS;
 	return 0;
 }
@@ -118,12 +126,51 @@ void crown_poll(bool idle, bool to_face)
 	}
 	if (!told_cal && w1_crown_calibrated(&c)) {
 		told_cal = true;
-		LOG_INF("crown: magnet learned (Y %d..%d, Z %d..%d)", c.ymin, c.ymax, c.zmin,
-			c.zmax);
+		LOG_INF("crown: magnet learned (Y %d..%d, Z %d..%d)", c.cal.ymin, c.cal.ymax, c.cal.zmin,
+			c.cal.zmax);
+	}
+	switch (w1_crown_press(&c, k_uptime_get_32())) {
+	case W1_CROWN_DOWN:
+		haptics_play(W1_FX_STRONG_CLICK, 0);    /* the click is the motor */
+		break;
+	case W1_CROWN_SHORT:
+		if (to_face) {
+			lite_crown_press(false);
+		}
+		break;
+	case W1_CROWN_LONG:
+		haptics_play(W1_FX_DOUBLE_CLICK, 0);
+		if (to_face) {
+			lite_crown_press(true);
+		} else {
+			held_in_game = true;
+		}
+		break;
+	default:
+		break;
+	}
+	{
+		struct w1_crown_cal k;
+
+		if (w1_crown_learned(&c, &k)) {
+			hal_set_crowncal(&k);
+			if (!told_learned) {
+				told_learned = true;
+				LOG_INF("crown: pushing it works now");
+			}
+		}
 	}
 	if (steps && to_face) {
 		lite_crown(steps);
 	}
+}
+
+bool crown_held_in_game(void)
+{
+	bool h = held_in_game;
+
+	held_in_game = false;
+	return h;
 }
 
 int crown_field(float *y_ut, float *z_ut)
@@ -134,6 +181,11 @@ int crown_field(float *y_ut, float *z_ut)
 int crown_init(void)
 {
 	return -ENODEV;
+}
+
+bool crown_held_in_game(void)
+{
+	return false;
 }
 
 int crown_field(float *y_ut, float *z_ut)

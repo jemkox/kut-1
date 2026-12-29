@@ -1,7 +1,7 @@
 /*
  * w1_heat.h — the watch is too hot: when to stop the FPGA, when to switch off.
  *
- * The heat model (hw/watch1/sim_p130/heat.py) with everything at full power in
+ * The heat model (hw/watch1/sim/heat.py) with everything at full power in
  * 35 C air puts the cell at 56 C and the board under the ESP32 at 62 C; a
  * normal game in 35 C air gives 41 and 42 C. The cell is 1 to 6 C cooler than
  * the board under the ESP32 in every case tried without the charger, and the
