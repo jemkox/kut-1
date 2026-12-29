@@ -33,6 +33,15 @@ void w1_amoled_set_split(struct w1_amoled *a, bool split)
 	a->split = split;
 }
 
+int w1_amoled_set_rotation(struct w1_amoled *a, uint16_t degrees)
+{
+	if (degrees > 270 || degrees % 90) {
+		return -EINVAL;
+	}
+	a->rot = degrees;
+	return 0;
+}
+
 int w1_amoled_cmd(struct w1_amoled *a, uint8_t cmd, const uint8_t *p, size_t n)
 {
 	uint8_t raw[4 + 8], q[sizeof(raw) * 4];
@@ -94,16 +103,36 @@ static const struct step co5300_ws[] = {
 	{0x3A, 1, {0x55}}, {0x51, 1, {0xFF}},
 };
 
+/* the chip's sequence, with the last brightness in place of full; out_ms after
+ * sleep out */
+static int start(struct w1_amoled *a, uint32_t out_ms)
+{
+	const struct step *seq = a->chip == W1_AMOLED_SH8601 ? sh8601
+				 : a->chip == W1_AMOLED_CO5300_WS ? co5300_ws : co5300;
+	size_t n = a->chip == W1_AMOLED_SH8601 ? sizeof(sh8601) / sizeof(sh8601[0])
+		   : a->chip == W1_AMOLED_CO5300_WS ? sizeof(co5300_ws) / sizeof(co5300_ws[0])
+						    : sizeof(co5300) / sizeof(co5300[0]);
+
+	for (size_t i = 0; i < n; i++) {
+		int r = seq[i].cmd == 0x51 ? w1_amoled_cmd(a, 0x51, &a->level, 1)
+					   : w1_amoled_cmd(a, seq[i].cmd, seq[i].p, seq[i].n);
+
+		if (r) {
+			return r;
+		}
+		if (seq[i].cmd == 0x11) {
+			a->ops->sleep_ms(a->ops->ctx, out_ms);
+		}
+	}
+	return 0;
+}
+
 int w1_amoled_init(struct w1_amoled *a, const struct w1_amoled_ops *ops,
 		   enum w1_amoled_chip chip, uint16_t col0, uint16_t row0)
 {
-	const struct step *seq = chip == W1_AMOLED_SH8601 ? sh8601
-				 : chip == W1_AMOLED_CO5300_WS ? co5300_ws : co5300;
-	size_t n = chip == W1_AMOLED_SH8601 ? sizeof(sh8601) / sizeof(sh8601[0])
-		   : chip == W1_AMOLED_CO5300_WS ? sizeof(co5300_ws) / sizeof(co5300_ws[0])
-						 : sizeof(co5300) / sizeof(co5300[0]);
-
 	a->ops = ops;
+	a->chip = chip;
+	a->level = 0xFF;
 	a->col0 = col0;
 	a->row0 = row0;
 	if (ops->power) {
@@ -116,17 +145,7 @@ int w1_amoled_init(struct w1_amoled *a, const struct w1_amoled_ops *ops,
 		ops->reset(ops->ctx, false);
 		ops->sleep_ms(ops->ctx, 120);
 	}
-	for (size_t i = 0; i < n; i++) {
-		int r = w1_amoled_cmd(a, seq[i].cmd, seq[i].p, seq[i].n);
-
-		if (r) {
-			return r;
-		}
-		if (seq[i].cmd == 0x11) {
-			ops->sleep_ms(ops->ctx, 120);   /* after sleep out (datasheet 9.2) */
-		}
-	}
-	return 0;
+	return start(a, 120);           /* after sleep out: datasheet 9.2 */
 }
 
 int w1_amoled_on(struct w1_amoled *a, bool on)
@@ -136,14 +155,21 @@ int w1_amoled_on(struct w1_amoled *a, bool on)
 
 int w1_amoled_brightness(struct w1_amoled *a, uint8_t level)
 {
+	a->level = level;
 	return w1_amoled_cmd(a, 0x51, &level, 1);
 }
 
 int w1_amoled_sleep(struct w1_amoled *a, bool sleep)
 {
-	int r = w1_amoled_cmd(a, sleep ? 0x10 : 0x11, NULL, 0);
+	int r;
 
-	a->ops->sleep_ms(a->ops->ctx, sleep ? 5 : 120);
+	if (!sleep) {
+		/* sleep out reloads the driver's defaults (CO5300 datasheet, 11h):
+		 * the module's settings again. 60 ms: the maker's own code */
+		return start(a, 60);
+	}
+	r = w1_amoled_cmd(a, 0x10, NULL, 0);
+	a->ops->sleep_ms(a->ops->ctx, 5);
 	return r;
 }
 
@@ -151,12 +177,39 @@ int w1_amoled_write(struct w1_amoled *a, uint16_t x, uint16_t y, uint16_t w, uin
 		    const uint16_t *px, uint16_t pitch)
 {
 	const uint8_t hdr[4] = {a->single ? OP_CMD : OP_PIXEL, 0x00, 0x2C, 0x00};
+	const uint16_t *start = px;     /* the window's first pixel, and the steps */
+	ptrdiff_t dcol = 1, drow = pitch;   /* to the next column and row */
 	size_t n = 0;
 	int r;
 
 	if (w == 0 || h == 0 || (x | y | w | h) & 1 || x + w > W1_AMOLED_WIDTH ||
 	    y + h > W1_AMOLED_HEIGHT || pitch < w) {
 		return -EINVAL;
+	}
+	if (a->rot == 90 || a->rot == 270) {
+		uint16_t x0 = x, w0 = w;
+
+		if (a->rot == 90) {
+			start = px + (size_t)(h - 1) * pitch;
+			dcol = -(ptrdiff_t)pitch;
+			drow = 1;
+			x = (uint16_t)(W1_AMOLED_WIDTH - y - h);
+			y = x0;
+		} else {
+			start = px + (w - 1);
+			dcol = pitch;
+			drow = -1;
+			x = y;
+			y = (uint16_t)(W1_AMOLED_HEIGHT - x0 - w);
+		}
+		w = h;
+		h = w0;
+	} else if (a->rot == 180) {
+		start = px + (size_t)(h - 1) * pitch + (w - 1);
+		dcol = -1;
+		drow = -(ptrdiff_t)pitch;
+		x = (uint16_t)(W1_AMOLED_WIDTH - x - w);
+		y = (uint16_t)(W1_AMOLED_HEIGHT - y - h);
 	}
 	r = cmd4(a, 0x2A, (uint16_t)(a->col0 + x), (uint16_t)(a->col0 + x + w - 1));
 	if (r == 0) {
@@ -179,11 +232,13 @@ int w1_amoled_write(struct w1_amoled *a, uint16_t x, uint16_t y, uint16_t w, uin
 		n = spell(hdr, sizeof(hdr), a->buf);
 	}
 	for (uint16_t row = 0; row < h; row++) {
-		const uint16_t *p = px + (size_t)row * pitch;
+		const uint16_t *p = start + (ptrdiff_t)row * drow;
 
 		for (uint16_t col = 0; col < w; col++) {
-			a->buf[n++] = (uint8_t)(p[col] >> 8);
-			a->buf[n++] = (uint8_t)p[col];
+			uint16_t v = p[(ptrdiff_t)col * dcol];
+
+			a->buf[n++] = (uint8_t)(v >> 8);
+			a->buf[n++] = (uint8_t)v;
 			if (n == sizeof(a->buf)) {
 				r = a->ops->write(a->ops->ctx, a->buf, n, false);
 				if (r) {

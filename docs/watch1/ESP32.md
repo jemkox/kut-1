@@ -396,6 +396,15 @@ The pins were checked against the board file (U201, U601). What it adds:
   yet): LSM6DSV16X 0x6B, BMM150 0x12, MAX17048 0x36, BQ25180 0x6A, MAXM86161
   0x62 and MAX30208 0x51 (its GPIO0 is pulled high by R609, `STATUS.md`). The DevKitC overlay's CST820 (0x15, INT on IO4)
   and DRV2605L (0x5A) stay.
+- **Touch and picture (2026-12-29):** the panel sits a quarter turn anticlockwise in the case and cannot scan reversed. `rotation = <90>` in
+  the panel's node turns the Lite pictures while they are written (`w1_amoled_set_rotation()`) and the touch points with them
+  (`w1_touch_turn()`): panel x = 465 - y, panel y = x. The CST820 pulls INT low only for a moment, so an interrupt keeps the edge for the
+  poll. From 21 to 29 December the overlay named a CHSC6540 at 0x2E, without a source: touch would have been dead.
+- **The panel's sleep (2026-12-29):** blanking sends display off and sleep in (10h); before, only the picture went dark. Waking sends the
+  maker's start-up sequence again with the last brightness (about 65 ms, and at least 120 ms after the last change).
+- **An empty cell (2026-12-29):** under 3.30 V at two readings, with no charger, the watch says so and the BQ25180 switches it off until it
+  is on the charger (`battery_guard()` in `main.c`). The screen needs 3.3 V; the charger's own cut-off at 3.0 V lets go again at 3.15 V, so the
+  watch would have started and died in a loop.
 
 ## Light sleep (2026-12-08)
 
@@ -438,8 +447,10 @@ awake). On the Waveshare board the whole board drops from 0.260 W to
     deep-sleep wake address is left alone (this firmware never deep-sleeps).
 - **Known:** the USB console drops while the chip sleeps and the PC finds
   it again as a new `/dev/ttyACM*`; on the PC the shell answers between
-  sleeps. Still to do: the 32.768 kHz crystal on KUT-1 as the radio's
-  sleep clock (then the main crystal can stop), touch and the button by
+  sleeps. On KUT-1 the 32.768 kHz crystal is the radio's sleep clock
+  (`CONFIG_W1_EXT_32K_XTAL`), so the main crystal can stop; if it does not
+  start, `esp32/patches/zephyr-rtc-crystal-fallback.patch` goes on with the
+  RC oscillator instead of stopping. Still to do: touch and the button by
   interrupt (the expander's INT on IO5) instead of the 50 ms poll, and the
   ESP32's own current on KUT-1's VBAT.
 

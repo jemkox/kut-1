@@ -58,7 +58,7 @@ LOG_MODULE_REGISTER(w1_main, LOG_LEVEL_INF);
 #define FPGA DT_NODELABEL(w1_fpga)
 #define ESP_FW_VERSION 0x00010000u      /* 0.1.0 */
 
-static const struct i2c_dt_spec touch_i2c = I2C_DT_SPEC_GET(DT_PHANDLE(FPGA, touch));
+static struct i2c_dt_spec touch_i2c = I2C_DT_SPEC_GET(DT_PHANDLE(FPGA, touch));
 /* no touch-int-gpios: the board leaves the chip's INT unconnected (the Waveshare
  * board), so it is polled */
 static const struct gpio_dt_spec touch_int = GPIO_DT_SPEC_GET_OR(FPGA, touch_int_gpios, {0});
@@ -84,6 +84,16 @@ static int64_t btn_t0;
  * the side button on the expander, whose INT is EXP_INT_N (IO5) */
 static struct gpio_callback touch_cb, btn_cb;
 static bool irq_wake;
+static atomic_t touch_edge;     /* TOUCH_INT pulsed since the last read */
+
+static void touch_isr(const struct device *port, struct gpio_callback *cb, uint32_t pins)
+{
+	ARG_UNUSED(port);
+	ARG_UNUSED(cb);
+	ARG_UNUSED(pins);
+	atomic_set(&touch_edge, 1);
+	hal_wake();
+}
 
 static void irq_isr(const struct device *port, struct gpio_callback *cb, uint32_t pins)
 {
@@ -97,7 +107,7 @@ static void irq_setup(void)
 {
 	if (touch_int.port && gpio_is_ready_dt(&touch_int) &&
 	    gpio_pin_interrupt_configure_dt(&touch_int, GPIO_INT_EDGE_TO_ACTIVE) == 0) {
-		gpio_init_callback(&touch_cb, irq_isr, BIT(touch_int.pin));
+		gpio_init_callback(&touch_cb, touch_isr, BIT(touch_int.pin));
 		gpio_add_callback(touch_int.port, &touch_cb);
 		irq_wake = true;
 		w1_sleep_wake_pin(touch_int.pin);
@@ -127,34 +137,61 @@ static atomic_t play_asset;
 /* the largest cartridge RAM (128 KB) and an MBC3 clock's 14 bytes */
 #define SAVE_CAP (0x20000 + 64)
 
-/* ---- touch: CST820 (0x15 / 0x38) or CHSC6540 (0x2E, KUT-1) on always-on I2C ---- */
+/* ---- touch: CST820 (0x15 on KUT-1, 0x38 on the Waveshare board) on always-on
+ * I2C; a module with a CHSC6540 (0x2E) works too ---- */
+#define TOUCH_ADDR_CST  0x15u
+#define TOUCH_ADDR_CHSC 0x2Eu
+#define TOUCH_TRIES     5       /* unanswered reads in a row before the other address */
+
+/* how far the panel's picture is turned (the display's "rotation"): the touch
+ * chip reports in the panel's own frame */
+#if DT_HAS_CHOSEN(zephyr_display) && DT_NODE_HAS_PROP(DT_CHOSEN(zephyr_display), rotation)
+#define TOUCH_ROT DT_PROP(DT_CHOSEN(zephyr_display), rotation)
+#else
+#define TOUCH_ROT 0
+#endif
+
+static int touch_read(uint8_t *fingers, uint16_t *x, uint16_t *y)
+{
+	static uint8_t silent;
+	uint8_t r[W1_TOUCH_REPORT_LEN];
+	bool chsc = touch_i2c.addr == TOUCH_ADDR_CHSC;
+	uint8_t reg = chsc ? 0x02 : 0x00;
+
+	if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, chsc ? W1_TOUCH_CHSC_LEN : sizeof(r)) != 0) {
+		/* no answer although its INT asked for a read: the other chip? */
+		if (touch_int.port && ++silent >= TOUCH_TRIES &&
+		    (chsc || touch_i2c.addr == TOUCH_ADDR_CST)) {
+			silent = 0;
+			touch_i2c.addr = chsc ? TOUCH_ADDR_CST : TOUCH_ADDR_CHSC;
+			LOG_WRN("touch chip silent, trying 0x%02x", touch_i2c.addr);
+		}
+		return -EIO;
+	}
+	silent = 0;
+	if (!(chsc ? w1_touch_parse_chsc6540(r, fingers, x, y) : w1_touch_parse(r, fingers, x, y))) {
+		return -EINVAL;
+	}
+	w1_touch_turn(TOUCH_ROT, x, y);
+	return 0;
+}
 
 static void touch_poll(void)
 {
-	uint8_t r[W1_TOUCH_REPORT_LEN], fingers = 0;
+	uint8_t fingers = 0;
 	uint16_t x = 0, y = 0;
 	struct w1_touch_event ev[2];
 	int n;
 
-	/* TOUCH_INT is active while the chip has a report; keep reading while
-	 * a finger is down so the release is seen */
-	if (touch_int.port && gpio_pin_get_dt(&touch_int) != 1 && !touch.down) {
+	/* TOUCH_INT says there is a report: a level, or a pulse shorter than one
+	 * turn of this loop (the CST820), which its interrupt has kept. Keep
+	 * reading while a finger is down so the release is seen */
+	if (touch_int.port && !atomic_cas(&touch_edge, 1, 0) &&
+	    gpio_pin_get_dt(&touch_int) != 1 && !touch.down) {
 		return;
 	}
-	if (touch_i2c.addr == 0x2Eu) {
-		uint8_t reg = 0x02;
-
-		if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, W1_TOUCH_CHSC_LEN) != 0 ||
-		    !w1_touch_parse_chsc6540(r, &fingers, &x, &y)) {
-			return;
-		}
-	} else {
-		uint8_t reg = 0x00;
-
-		if (i2c_write_read_dt(&touch_i2c, &reg, 1, r, sizeof(r)) != 0 ||
-		    !w1_touch_parse(r, &fingers, &x, &y)) {
-			return;
-		}
+	if (touch_read(&fingers, &x, &y) != 0) {
+		return;
 	}
 #ifdef CONFIG_W1_DEVKIT_GAME
 	if (devkit_game_running()) {            /* the sandbox's game: its buttons */
@@ -469,7 +506,15 @@ static inline void wdt_kick(void) {}
  * power at 3.0 V: by then the panel is out of its range and a save is lost. */
 #define BATT_LOW_MV 3400
 #define BATT_OK_MV  3550
+/* Under 3.3 V the panel is out of its range (its datasheet: VBAT 3.3 to 4.5 V),
+ * and at 3.0 V the charger chip cuts the power without a word, lets go again
+ * once the resting cell is back over 3.15 V, and the watch would start and die
+ * over and over. So it switches itself off first; the charger starts it again. */
+#define BATT_OFF_MV      3300
+#define BATT_OFF_WAIT_MS 8000   /* to read the message; a game was saved at 3.4 V */
 static bool batt_low;
+static uint8_t batt_empty;      /* readings in a row under BATT_OFF_MV */
+static int64_t batt_off_ms;
 
 /* the FPGA off, from the main loop: a game is saved first */
 static void fpga_stop(void)
@@ -483,6 +528,7 @@ static void fpga_stop(void)
 
 static void battery_guard(void)
 {
+	static uint8_t fuel_seen;
 	struct sensors_state s;
 
 	sensors_snapshot(&s);
@@ -498,6 +544,22 @@ static void battery_guard(void)
 	}
 	if (batt_low && esp.st == W1_RUN) {
 		fpga_stop();
+	}
+	if (s.fuel_n != fuel_seen) {            /* a new reading (15 s, idle 60 s) */
+		fuel_seen = s.fuel_n;
+		batt_empty = s.vcell_mv < BATT_OFF_MV && !charger_present()
+				     ? MIN(batt_empty + 1, 3) : 0;
+		if (batt_empty == 2) {          /* not one sag under a radio burst */
+			LOG_WRN("battery at %u mV: switching off", s.vcell_mv);
+			lite_notify("Battery", "Empty", "Switching off. The charger starts it again.");
+			batt_off_ms = k_uptime_get() + BATT_OFF_WAIT_MS;
+		}
+	}
+	if (batt_empty < 2 || charger_present()) {
+		batt_off_ms = 0;
+	} else if (batt_off_ms && k_uptime_get() >= batt_off_ms) {
+		batt_off_ms = k_uptime_get() + 60000;   /* again if the chip did not answer */
+		charger_request_power_off();
 	}
 }
 

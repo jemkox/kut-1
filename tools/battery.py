@@ -52,7 +52,8 @@ def display(apl_val, bright=1.0):
 
 
 DISP_IDLE = 3.0               # A: CO5300 idle mode (8 colours, low refresh) for AOD
-DISP_OFF = 0.05               # A: panel in sleep-in / LCD_VCI_EN off
+DISP_OFF = 0.68               # D: the module's standby current, typical (TOH143XRT-01C datasheet, section 7).
+                              #    The CO5300 alone: 0.11-0.14 mA in sleep-in, 0.003 mA in deep standby
 
 # ESP32-S3-PICO-1-N8R8 on 3V3_AO (TPS63900):
 ESP_SLEEP = 1.9               # A: realistic BLE-connected light-sleep floor on VBAT
@@ -141,6 +142,10 @@ no_sleep = BATT_MAH / day(45, 20, False, FPGA_MW[1], esp_sleep=ESP_IDLE_NOW) * 2
 print()
 print(f'Typical day sensitivity (BLE sleep 1.5-2.5 mA): {typ_pes:.1f}-{typ_opt:.1f} days')
 print(f'Full mode without a break (a game): {cont_lo:.1f}-{cont_hi:.1f} h')
+# the maker's 80 mA for a full-white panel at 700 cd/m2, in place of our measured 38 mA
+bright = 8.0 + 72.0 * 0.25 - display(0.25)
+print(f"  with the maker's 80 mA for a white screen: "
+      f"{BATT_MAH / (BATT_MAH / cont_lo + bright):.1f}-{BATT_MAH / (BATT_MAH / cont_hi + bright):.1f} h")
 print(f'Lite face on without a break: {lite_cont:.1f} h')
 print(f'Without light sleep, a typical day: {no_sleep:.0f} h')
 print(f'Charge time at 150 mA (BQ25180 ICHG, 0->90 %): ~{BATT_NOM_MAH * 0.9 / 150:.1f} h '

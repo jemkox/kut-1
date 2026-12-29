@@ -58,7 +58,7 @@ w('')
 w('## 4. I2C bus\n')
 w('Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay`.\n')
 w('| Part | Address | SDA pad | SCL pad |\n|---|---|---|---|')
-addr = {'U601': '0x20 TCA6416A', 'U606': '0x12 BMM150', 'U602': '0x6B LSM6DSV16X', 'U102': '0x36 MAX17048', 'U101': '0x6A BQ25180', 'U607': '0x5A DRV2605L', 'U603': '0x35 TMAG5273 (crown)', 'J603': '0x62 MAXM86161 and 0x51 MAX30208 on the back flex', 'J501': '0x2E CHSC6540 touch panel'}
+addr = {'U601': '0x20 TCA6416A', 'U606': '0x12 BMM150', 'U602': '0x6B LSM6DSV16X', 'U102': '0x36 MAX17048', 'U101': '0x6A BQ25180', 'U607': '0x5A DRV2605L', 'U603': '0x35 TMAG5273 (crown)', 'J603': '0x62 MAXM86161 and 0x51 MAX30208 on the back flex', 'J501': '0x15 CST820 touch panel'}
 for ref in sorted({r for r, _ in nets.get('I2C_SDA', [])} | {r for r, _ in nets.get('I2C_SCL', [])}):
     sda = ','.join(p for r, p in nets['I2C_SDA'] if r == ref); scl = ','.join(p for r, p in nets['I2C_SCL'] if r == ref)
     w(f'| {ref} | {addr.get(ref, "pull-up or host")} | {sda} | {scl} |')

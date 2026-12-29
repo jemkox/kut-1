@@ -1,0 +1,19 @@
+--- a/drivers/clock_control/clock_control_esp32.c
++++ b/drivers/clock_control/clock_control_esp32.c
+@@ -596,8 +596,14 @@
+ 					if (retry_32k_xtal-- > 0) {
+ 						continue;
+ 					}
+-					LOG_ERR("32 kHz XTAL not found");
+-					return -ENODEV;
++					/* Watch 1: a closed watch has no button and no cable. A crystal
++					 * that does not start (cold, damp) must not stop it for good:
++					 * go on with the RC oscillator; Bluetooth then takes the main
++					 * crystal as its sleep clock */
++					LOG_ERR("32 kHz XTAL not found, using the RC oscillator");
++					rtc_clk_32k_enable(false);
++					rtc_slow_clk_src = SOC_RTC_SLOW_CLK_SRC_RC_SLOW;
++					continue;
+ 				}
+ 			}
+ #if defined(CONFIG_SOC_SERIES_ESP32C6)

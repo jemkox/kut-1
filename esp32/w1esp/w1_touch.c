@@ -35,6 +35,28 @@ bool w1_touch_parse_chsc6540(const uint8_t r[W1_TOUCH_CHSC_LEN], uint8_t *finger
 	return *fingers <= 2 && *x < 466 && *y < 466;
 }
 
+void w1_touch_turn(uint16_t rot, uint16_t *x, uint16_t *y)
+{
+	uint16_t px = *x, py = *y;
+
+	switch (rot) {
+	case 90:
+		*x = py;
+		*y = 465u - px;
+		break;
+	case 180:
+		*x = 465u - px;
+		*y = 465u - py;
+		break;
+	case 270:
+		*x = 465u - py;
+		*y = px;
+		break;
+	default:
+		break;
+	}
+}
+
 static struct w1_touch_event ev_at(uint8_t event, uint16_t x, uint16_t y, uint32_t t)
 {
 	struct w1_touch_event e = {event, (uint8_t)(x / 2), (uint8_t)(y / 2), t};

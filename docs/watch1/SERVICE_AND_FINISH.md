@@ -85,7 +85,7 @@ bootloader is masked in ROM):
    and MCUboot automatically reverts to the previous working slot.
 2. **Layer 2 — No-tools power reset (if a known-good image somehow deadlocks
    with WDT disabled):** wait for the cell to discharge past the pack PCM /
-   `BQ25180` BUVLO cutoff, then place the watch on a Qi pad to cold-boot.
+   `BQ25180` BUVLO cutoff, then put the watch on its charging dock to cold-boot.
 3. **Layer 3 — Service-port ROM reflash (guaranteed unbrick):** remove the four
    M1.6 caseback screws, hinge `back.step` from 6 o'clock (≤ 3 mm lift at
    12 o'clock), disconnect `J101` (instant hard power-cycle), or lift out the

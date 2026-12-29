@@ -17,6 +17,7 @@ struct sensors_state {
 	bool have_gauge;
 	uint16_t vcell_mv;
 	uint16_t soc_deci_pct; /* 0..1000 (0.1% units) */
+	uint8_t fuel_n;        /* counts the gauge's readings */
 	int16_t crate_deci_ph;
 	bool have_imu;
 	uint16_t steps;

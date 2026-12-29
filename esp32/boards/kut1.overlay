@@ -71,8 +71,9 @@
 
 /* Y201, 32.768 kHz on IO15 / IO16: the RTC's slow clock. The BT controller
  * takes it as its sleep clock (CONFIG_W1_EXT_32K_XTAL) only when it runs the
- * RTC; on the RC oscillator it falls back to the main crystal. If a board does
- * not start with "32 kHz XTAL not found" on the console, build without this. */
+ * RTC; on the RC oscillator it falls back to the main crystal. A crystal that
+ * does not start ("32 kHz XTAL not found" on the console) no longer stops the
+ * watch: patches/zephyr-rtc-crystal-fallback.patch goes on with the RC. */
 &clock {
 	slow-clk-src = <ESP32_RTC_SLOW_CLK_SRC_XTAL32K>;
 };
@@ -146,10 +147,10 @@
 	status = "okay";
 };
 
-/* KUT-1 TOH143XRT-01CG2 uses Chipsemi CHSC6540 at 0x2E (overrides devkit CST820 0x15) */
-&w1_touch {
-	reg = <0x2e>;
-};
+/* Touch: the module's chip is a Hynitron CST820 at 0x15, the base's w1_touch
+ * (Tailor Pixels' mail of 13 November 2026 and its drawing). From 21 to
+ * 29 December this file said CHSC6540 at 0x2E, without a source: with it the
+ * touch would have been dead. main.c still tries 0x2E if 0x15 stays silent. */
 
 / {
 	chosen {
@@ -172,6 +173,9 @@
 		width = <466>;
 		height = <466>;
 		column-offset = <6>;
+		/* the panel's flex lies at 9 o'clock (its 31-pin cable at 6): a quarter
+		 * turn anticlockwise. Its own frame: x = 465 - Y, y = X of the watch */
+		rotation = <90>;
 		/* Split QSPI framing: 1-line commands/headers on D0, 4-line pixels (CO5300 native) */
 		split;
 		reset-gpios = <&w1_exp 0 GPIO_ACTIVE_LOW>;		/* P0_0 LCD_RST_N */

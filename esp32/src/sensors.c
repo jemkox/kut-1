@@ -179,6 +179,7 @@ static void fuel_service(bool idle)
 	st.vcell_mv = rd.vcell_mv;
 	st.soc_deci_pct = rd.soc_deci_pct;
 	st.crate_deci_ph = rd.crate_deci_ph;
+	st.fuel_n++;
 	if (rd.alert) {
 		LOG_WRN("battery low alert: %u.%u%% (%u mV)", rd.soc_deci_pct / 10,
 			rd.soc_deci_pct % 10, rd.vcell_mv);

@@ -29,7 +29,7 @@ struct amoled_cfg {
 	struct spi_dt_spec spi;
 	struct gpio_dt_spec reset, power;
 	enum w1_amoled_chip chip;
-	uint16_t col0;
+	uint16_t col0, rotation;
 	bool probe, single, split;
 };
 
@@ -40,6 +40,8 @@ struct amoled_data {
 	struct spi_config spi_cfg[2];
 	struct spi_config spi_cfg1;   /* single-line, for split mode */
 	int cur;
+	bool asleep;
+	int64_t changed_ms;           /* the last sleep in or out */
 	struct k_mutex lock;
 	const struct device *dev;
 };
@@ -135,13 +137,35 @@ static int amoled_write(const struct device *dev, const uint16_t x, const uint16
 	return r;
 }
 
+/* the CO5300 wants 120 ms between sleep in and sleep out, either way round */
+#define SLEEP_CHANGE_MS 120
+
+static void sleep_change(struct amoled_data *d, bool sleep)
+{
+	int64_t left = d->changed_ms + SLEEP_CHANGE_MS - k_uptime_get();
+
+	if (left > 0) {
+		k_msleep((int32_t)left);
+	}
+	if (w1_amoled_sleep(&d->a, sleep) == 0) {
+		d->asleep = sleep;
+	}
+	d->changed_ms = k_uptime_get();
+}
+
 static int amoled_blank(const struct device *dev, bool on)
 {
 	struct amoled_data *d = dev->data;
 	int r;
 
 	k_mutex_lock(&d->lock, K_FOREVER);
+	if (!on && d->asleep) {
+		sleep_change(d, false);
+	}
 	r = w1_amoled_on(&d->a, !on);
+	if (on && r == 0 && !d->asleep) {
+		sleep_change(d, true);
+	}
 	k_mutex_unlock(&d->lock);
 	return r;
 }
@@ -219,6 +243,7 @@ static int amoled_init(const struct device *dev)
 			chip == W1_AMOLED_SH8601 ? "SH8601" : "CO5300", col0);
 	}
 	ops = (struct w1_amoled_ops){(void *)dev, a_write, a_sleep, a_power, a_reset, a_write1};
+	(void)w1_amoled_set_rotation(&d->a, cfg->rotation);
 	r = w1_amoled_init(&d->a, &ops, chip, col0, 0);
 	if (r) {
 		LOG_ERR("panel init failed (%d)", r);
@@ -233,6 +258,7 @@ static int amoled_init(const struct device *dev)
 		.power = GPIO_DT_SPEC_INST_GET_OR(n, power_gpios, {0}),                   \
 		.chip = DT_INST_PROP(n, sh8601) ? W1_AMOLED_SH8601 : W1_AMOLED_CO5300,     \
 		.col0 = DT_INST_PROP(n, column_offset),                                   \
+		.rotation = DT_INST_PROP(n, rotation),                                    \
 		.probe = DT_INST_PROP(n, probe_id),                                       \
 		.single = DT_INST_PROP(n, single_line),                                   \
 		.split = DT_INST_PROP(n, split),                                          \

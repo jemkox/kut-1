@@ -2,7 +2,7 @@
 
 ## 1. What `check_design.py` tests (all pass today; the pin and bank checks are in `INTERFACE_CHECK.md` and `FPGA_CHECK.md`)
 
-1. BOM and CPL list the same 153 parts (152 until U603 was fitted on 2026-12-19).
+1. BOM and CPL list the same 152 parts (the four coil capacitors are soldered by hand).
 2. Every fitted board part is in the BOM, except eight that are soldered by hand: C801, C802 (coil capacitors), J101 (cell), J103 (bench button; A10 has none), J601 (vibration motor), J602 (speaker), J801 (coil), J802 (coil thermistor).
 3. No BOM part is missing from the board.
 4. No net has a single pad (a dead-end signal).
@@ -17,9 +17,10 @@
 |---|---|---|---|
 | 1 | The cell may come without a thermistor wire (R106 is not on P131) | The watch never charges | Ask the supplier for the NTC wire, or build with `CONFIG_W1_CHG_NO_NTC=y` (bench only), or solder 10 kΩ from J101.3 to GND |
 | 2 | Cell voltage 3.7 V (page) vs 3.8 V / 4.35 V (test report) | Less capacity only; 4.20 V is safe for both | Confirm with the supplier before raising the charge voltage |
-| 3 | BOM LCSC part numbers (`P131` & `backflex`) | Added & live-verified 2026-12-20 (55/55 `P131`, 6/6 `backflex`) | Check `U106` (`C2071139`, 1 in stock) and `U701` (`C3178309`, 4 in stock) before PCBA checkout; consign `U401` and `J501` |
+| 3 | BOM LCSC part numbers (`P131` & `backflex`) | Checked again 2026-12-29 (55 lines `P131`, 6 `backflex`) | Stock list in `hw/watch1/SHOPPING.md`; `U401` by global sourcing, `J501` consigned, `U701` from Mouser or DigiKey |
 | 4 | PSRAM APS512XXN is not stocked at LCSC | Assembly order stalls | Buy elsewhere, send to the assembler, mark DNP |
 | 5 | `3V3_SW` stub near (94.95, 83.35) and a silkscreen circle on J603 | Cosmetic | Leave unless there is a respin |
+| 13 | A normal phone pad does not start the wireless receiver (calculated 2026-12-29: 1.1 V at the first ping, 2.7 V needed) | The watch never charges, and it has no other way to charge | Its own dock with the Würth 760308101104 transmitter coil (`SHOPPING.md`); test it before the case is closed |
 | 6 | Crown magnet field about 2 to 4 mT at the sensor | Crown sensing may be marginal | Measure on the first unit (see 12) |
 | 7 | Coil and cell lead paths are not modelled in the case CAD | Fit may fail on assembly | Check on the first unit |
 | 8 | Firmware has built but never run on hardware | Unknown bring-up bugs | Follow `docs/watch1/BRINGUP.md` |

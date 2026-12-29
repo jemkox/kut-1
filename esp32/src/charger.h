@@ -14,6 +14,8 @@ void charger_poll(void);
 /* from any thread: the next poll turns the whole watch off (only the charger
  * wakes it), or says on the face why not */
 void charger_request_power_off(void);
+/* the charger is connected, at the last poll (every 5 s) */
+bool charger_present(void);
 /* the cell is too hot or too cold, by its thermistor, at the last poll */
 bool charger_cell_out(void);
 

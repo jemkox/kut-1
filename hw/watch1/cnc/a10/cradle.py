@@ -1,4 +1,6 @@
-"""Passive orientation fixture. Tx winding and electronics not defined."""
+"""Charging dock: holds the watch so that its receiver coil lies over the transmitter coil.
+Transmitter coil: Wuerth 760308101104 (dia 20.5 x 2.8 mm, 6.5 uH) on a 5 V Qi transmitter board of type A11 outside the
+dock. A normal phone pad's coil (dia 44) couples too weakly to start the watch's dia 10 receiver (calculated 2026-12-29)."""
 from pathlib import Path
 import cadquery as cq
 import os
@@ -13,8 +15,14 @@ guide=guide.intersect(W('XY').box(56,24,12))
 key=W('XY',origin=(25,0,1)).box(9,7.3,10)
 guide=guide.cut(key).edges('|Z').fillet(.55).edges('>Z').fillet(.35)
 base=base.union(guide)
-# Bottom access envelope Ø19 x 5.48 for prototyping a dock transmitter.
-base=base.cut(W('XY',origin=(0,-13.5,-11.1)).circle(9.5).extrude(6.48))
+# Pocket for the transmitter coil, open at the bottom: Ø21.5 x 5.48. The coil lies against the 0.70 mm membrane.
+rx=cq.importers.importStep('RX_coil.step').val().BoundingBox().center
+assert abs(rx.x)<.01 and abs(rx.y+13.5)<.01,(rx.x,rx.y)
+base=base.cut(W('XY',origin=(0,-13.5,-11.1)).circle(10.75).extrude(6.48))
+# Groove for its two wires in the underside, 5 x 3, out at 6 o'clock
+base=base.cut(W('XY',origin=(0,-24,-10.1)).box(5,8,6))
+tx=W('XY',origin=(0,-13.5,-4.62)).circle(10.25).extrude(-2.8)
+assert base.val().intersect(tx.val()).Volume()<1e-6
 assert base.val().isValid() and base.solids().size()==1
 s=cq.importers.importStep('KUT1_A10.step').solids().vals()
 # Check midcase, back, crown, axle, washer, bushing, magnet, and 4 screws (indices 0,1,2,25..32 in 62-solid A10-R2)

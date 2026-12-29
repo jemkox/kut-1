@@ -100,6 +100,11 @@ void charger_request_power_off(void)
 	atomic_set(&off_req, 1);
 }
 
+bool charger_present(void)
+{
+	return last.vin_good;
+}
+
 bool charger_cell_out(void)
 {
 	return !IS_ENABLED(CONFIG_W1_CHG_NO_NTC) && last.ts == W1_CHG_TS_OUT;
@@ -116,6 +121,11 @@ void charger_poll(void)
 
 void charger_request_power_off(void)
 {
+}
+
+bool charger_present(void)
+{
+	return false;
 }
 
 bool charger_cell_out(void)

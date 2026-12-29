@@ -14,6 +14,13 @@ properties:
     type: int
     default: 6
     description: the module's first visible driver column
+  rotation:
+    type: int
+    default: 0
+    enum: [0, 90, 180, 270]
+    description: how far the picture is turned clockwise on the panel, in degrees
+      (KUT-1's panel is mounted a quarter turn anticlockwise and cannot turn the
+      picture itself); src/main.c turns the touch points back
   sh8601:
     type: boolean
     description: an SH8601 controller (the Waveshare board) rather than the CO5300

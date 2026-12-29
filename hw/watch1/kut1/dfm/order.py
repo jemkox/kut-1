@@ -5,6 +5,7 @@
 
 Runs gen/fab.py's export on P131 (dfm/P131/watch1.kicad_pcb and its schematics)
 and writes dfm/P131/order/: watch1-bom.csv and watch1-cpl.csv in JLCPCB's columns.
+The angles are JLCPCB's, not KiCad's (jlc_rot.py).
 """
 import csv
 import os
@@ -17,6 +18,7 @@ BOARD = sys.argv[1] if len(sys.argv) > 1 else "P131"      # folder under dfm/
 KUT1 = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(KUT1, "..", "gen"))
 import fab  # noqa: E402
+import jlc_rot  # noqa: E402
 
 MPN = {   # Comment -> (Manufacturer, MPN)
     "10n 25V": ("Murata", "GRM155R71E103KA01D"),
@@ -34,12 +36,11 @@ MPN = {   # Comment -> (Manufacturer, MPN)
 
 MPN_OVERRIDE = {
     "CL10A476MQ8NRNC": ("Murata", "GRM188R60J476ME15D"),
-    "RC0201FR-0736K5L": ("UNI-ROYAL", "0201WMF3652TEE"),
+    "RC0201FR-0736K5L": ("FH", "RC-01W3652FT"),           # C423557 (UNI-ROYAL): 38 left at JLCPCB (2026-12-29)
     "RC0201FR-0716K2L": ("UNI-ROYAL", "0201WMF1622TEE"),
     "RC0201FR-07390RL": ("UNI-ROYAL", "0201WMF3900TEE"),
     "RC0201FR-072K87L": ("UNI-ROYAL", "0201WMF2871TEE"),  # C138155: 0 at LCSC, 18 at JLCPCB (2026-12-22)
     "TPS22916CYFPT": ("Texas Instruments", "TPS22916CYFPR"),
-    "TLV74112PDQNR": ("Texas Instruments", "TLV75512PDQNR"),
 }
 
 LCSC = {
@@ -47,6 +48,7 @@ LCSC = {
     "GRM155R61A105KE15D": "C76999",
     "GRM188R61A106KE69D": "C77044",
     "GRM155R60J106ME15D": "C412251",
+    "GRM155R60J226ME11D": "C415703",
     "GRM188R60J226MEA0D": "C77042",
     "GRM155R60J475ME47D": "C82453",
     "GRM033R61A104KE15D": "C76934",
@@ -62,7 +64,7 @@ LCSC = {
     "DFE252012F-2R2M=P2": "C576403",
     "DFE201610E-2R2M=P2": "C337891",
     "RC0201JR-070RL": "C106228",
-    "0201WMF3652TEE": "C423557",
+    "RC-01W3652FT": "C320869",
     "0201WMF1622TEE": "C784128",
     "0201WMF3900TEE": "C423546",
     "RC0201FR-0710KL": "C106225",
@@ -97,7 +99,7 @@ LCSC = {
     "SIT8008BC-73-33E-25.000000": "C17661849",
     "7RC32768F09UC": "C54221337",
 }
-# C801, C814, C815 (3x parallel 0603 C0G resonant tank) and C802 (CD_TUNE): hand-tuned after coil Ls' measurement
+# C801, C814, C815 (3 x 47 nF X7R 0603 in parallel, about 141 nF) and C802 (CD_TUNE, about 1.4 nF C0G): hand-tuned after coil Ls' measurement
 HAND = {"C801", "C802", "C814", "C815"}
 
 
@@ -139,6 +141,8 @@ def main():
 
     cpl = [r for r in csv.DictReader(open(os.path.join(src, "watch1-cpl.csv")))
            if r["Designator"] not in HAND]
+    jlc_rot.correct(os.path.join(HERE, BOARD, "watch1.kicad_pcb"), cpl,
+                    {x: r["LCSC Part #"] for r in keep for x in r["Designator"].split(",")})
     with open(os.path.join(out, "watch1-cpl.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writeheader()

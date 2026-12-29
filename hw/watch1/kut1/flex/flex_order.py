@@ -14,10 +14,13 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "dfm"))
+import jlc_rot  # noqa: E402
 PCB = os.path.join(HERE, "backflex.kicad_pcb")
 SCH = os.path.join(HERE, "backflex.kicad_sch")
 OUT = os.path.join(HERE, "order")
@@ -150,12 +153,16 @@ def main():
             "--exclude-dnp", "--smd-only", "-o", raw_pos, PCB)
         pos_rows = list(csv.DictReader(open(raw_pos)))
         out_cpl = os.path.join(OUT, "backflex-cpl.csv")
+        cpl = [{"Designator": r["Ref"], "Mid X": f'{float(r["PosX"]):.3f}mm', "Mid Y": f'{float(r["PosY"]):.3f}mm',
+                "Layer": "Top" if r["Side"] == "top" else "Bottom", "Rotation": f'{float(r["Rot"]):.1f}'}
+               for r in pos_rows]
+        # JLCPCB's angles, not KiCad's
+        jlc_rot.correct(PCB, cpl, {x: LCSC[MPN_OVERRIDE.get(m := r["MPN"].strip(), ("", m))[1]]
+                                   for r in bom_rows for x in r["Designator"].split(",")})
         with open(out_cpl, "w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-            for r in pos_rows:
-                w.writerow([r["Ref"], f'{float(r["PosX"]):.3f}mm', f'{float(r["PosY"]):.3f}mm',
-                            "Top" if r["Side"] == "top" else "Bottom", f'{float(r["Rot"]):.1f}'])
+            w = csv.DictWriter(f, ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+            w.writeheader()
+            w.writerows(cpl)
 
         bom_refs = {x for r in bom_rows for x in r["Designator"].split(",")}
         cpl_refs = {r["Ref"] for r in pos_rows}

@@ -37,6 +37,9 @@ bool w1_touch_parse(const uint8_t r[W1_TOUCH_REPORT_LEN], uint8_t *fingers, uint
 /* Chipsemi CHSC6540 (I2C 0x2E, 7 bytes read starting at reg 0x02) */
 bool w1_touch_parse_chsc6540(const uint8_t r[W1_TOUCH_CHSC_LEN], uint8_t *fingers, uint16_t *x,
 			     uint16_t *y);
+/* a point in the panel's own frame to the watch's, for a picture turned
+ * rot degrees clockwise on the panel (0, 90, 180, 270; w1_amoled_set_rotation) */
+void w1_touch_turn(uint16_t rot, uint16_t *x, uint16_t *y);
 /* one sample; writes up to 2 events, returns how many */
 int w1_touch_sample(struct w1_touch *t, bool pressed, uint16_t x, uint16_t y, uint32_t now_ms,
 		    struct w1_touch_event ev[2]);

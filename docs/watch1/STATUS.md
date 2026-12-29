@@ -20,9 +20,17 @@ The board is also drawn in EasyEDA Pro: <https://oshwlab.com/jemko234/project_mq
 ## Left to do
 
 1. Outside review of the board, then order it assembled.
-2. Check pin 1 and the socket on a real display, then order the display cable and the back flex.
+2. Check the socket, picture direction and touch axes on a real display, then order the display cable and the back flex.
 3. Machine the case, anodise the titanium.
-4. Bring-up: power rails, charging, FPGA load, display, sensors, sound, antenna tuning, compass calibration, sleep current.
+4. Turn the FPGA's own pictures (menus, games) by 90 degrees; the panel sits a quarter turn in the case. The ESP32's face is done.
+5. Test wireless charging on its own dock (`cradle.py`) before the case is closed: by calculation a normal phone pad does not start the receiver.
+6. Bring-up: power rails, charging, FPGA load, display, sensors, sound, antenna tuning, compass calibration, sleep current.
+
+## Audit of 2026-12-29
+
+Checked against the makers' datasheets and drawings. Chip pins, connectors, supplies and case fit were right; the copper did not change. Fixed: touch chip
+address, picture direction, panel sleep, switch-off on an empty cell, start without the 32 kHz crystal, three FPGA supply capacitors (C110, C112, C113),
+the charging dock, and the placement angles of 15 chips. **Do not use order files older than this date.**
 
 ## Not measured yet
 

@@ -31,10 +31,10 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | C107 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C108 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C109 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
-| C110 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
+| C110 | 22u | C_0402_1005Metric | top |  | Murata | GRM155R60J226ME11D |
 | C111 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
-| C112 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
-| C113 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
+| C112 | 22u | C_0402_1005Metric | top |  | Murata | GRM155R60J226ME11D |
+| C113 | 10u | C_0402_1005Metric | top |  | Murata | GRM155R60J106ME15D |
 | C114 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C115 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
 | C116 | 22u | C_0603_1608Metric | top |  | Murata | GRM188R60J226MEA0D |
@@ -91,7 +91,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | C607 | 1u | C_0402_1005Metric | top |  | Murata | GRM155R61A105KE15D |
 | C608 | 10u | C_0603_1608Metric | top |  | Murata | GRM188R61A106KE69D |
 | C609 | 100n | C_0201_0603Metric | top |  | Murata | GRM033R61A104KE15D |
-| C801 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
+| C801 | 47n 50V X7R | C_0603_1608Metric | top |  |  |  |
 | C802 | CD_TUNE | C_0402_1005Metric | top |  |  |  |
 | C803 | 10n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E103KA01D |
 | C804 | 470n 25V | C_0603_1608Metric | top |  | Samsung | CL10B474KA8NNNC |
@@ -104,8 +104,8 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | C811 | 100n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E104KE14D |
 | C812 | 10u 25V | C_0603_1608Metric | top |  | Samsung | CL10A106MA8NRNC |
 | C813 | 100n 25V | C_0402_1005Metric | top |  | Murata | GRM155R71E104KE14D |
-| C814 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
-| C815 | 47n 50V C0G | C_0603_1608Metric | top |  |  |  |
+| C814 | 47n 50V X7R | C_0603_1608Metric | top |  |  |  |
+| C815 | 47n 50V X7R | C_0603_1608Metric | top |  |  |  |
 | J101 | PACK_1S_NTC | Pads_3_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J103 | BTN_LAB | Pads_2_P2.0mm_1.2x1.6mm | top |  |  |  |
 | J501 | OK-F302-31115 | OCN_OK-F302-31115_1x31_P0.30mm | top |  | OCN | OK-F302-31115 |
@@ -118,7 +118,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | L102 | 2.2u | L_Cenker_CKCS201610 | top |  | Murata | DFE201610E-2R2M=P2 |
 | L103 | 2.2u | L_Cenker_CKCS201610 | top |  | Murata | DFE201610E-2R2M=P2 |
 | L201 | 0R | L_0201_0603Metric | top |  | Yageo | RC0201JR-070RL |
-| R101 | 36.5k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3652TEE |
+| R101 | 36.5k | R_0201_0603Metric | top |  | FH | RC-01W3652FT |
 | R102 | 0 | R_0201_0603Metric | top |  | Yageo | RC0201JR-070RL |
 | R103 | 16.2k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF1622TEE |
 | R104 | 10k | R_0201_0603Metric | top |  | Yageo | RC0201FR-0710KL |
@@ -160,7 +160,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | R612 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R613 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R614 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
-| R615 | 36.5k | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3652TEE |
+| R615 | 36.5k | R_0201_0603Metric | top |  | FH | RC-01W3652FT |
 | R616 | 100k | R_0201_0603Metric | top |  | Yageo | RC0201FR-07100KL |
 | R801 | 390 | R_0201_0603Metric | top |  | UNI-ROYAL | 0201WMF3900TEE |
 | R802 | 196 | R_0201_0603Metric | top |  | GiantOhm | GR0201F196RTAG00 |
@@ -195,7 +195,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | U104 | TPS22916CYFPR | TI_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm | top |  | Texas Instruments | TPS22916CYFPR |
 | U105 | TPS62841DLC | VSON-8_1.5x2mm_P0.5mm | top |  | Texas Instruments | TPS62841DLCR |
 | U106 | TPS62840YBGR | TI_DSBGA-6_0.97x1.47mm_Layout2x3_P0.4mm | top |  | Texas Instruments | TPS62840YBGR |
-| U107 | TLV74112PDQNR | Texas_X2SON-4_1x1mm_P0.65mm | top |  | Texas Instruments | TLV75512PDQNR |
+| U107 | TLV75512PDQNR | Texas_X2SON-4_1x1mm_P0.65mm | top |  | Texas Instruments | TLV75512PDQNR |
 | U201 | ESP32-S3-PICO-1-N8R8 | ESP32-S3-PICO-1_LGA56_7x7mm_P0.4mm | top |  | Espressif | ESP32-S3-PICO-1-N8R8 |
 | U301 | GW5A-LV25MG121NC1/I0 | Gowin_MBGA-121_6x6mm_Layout11x11_P0.5mm | top |  | Gowin | GW5A-LV25MG121NC1/I0 |
 | U401 | APS512XXN-OBR-BG | APMemory_BGA-24_6x8mm_Layout5x5_P1.0mm | top |  | AP Memory | APS512XXN-OBR-BG |
@@ -236,7 +236,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 
 | Part | Address | SDA pad | SCL pad |
 |---|---|---|---|
-| J501 | 0x2E CHSC6540 touch panel | 4 | 5 |
+| J501 | 0x15 CST820 touch panel | 4 | 5 |
 | J603 | 0x62 MAXM86161 and 0x51 MAX30208 on the back flex | 3 | 4 |
 | R601 | pull-up or host | 2 |  |
 | R602 | pull-up or host |  | 2 |
@@ -425,7 +425,7 @@ Shared nets `I2C_SDA`, `I2C_SCL`. Addresses come from `esp32/boards/kut1.overlay
 | C1 | FPGA_PWR_EN |
 | C2 | GND |
 
-### U107 TLV74112PDQNR
+### U107 TLV75512PDQNR
 
 | Pad | Net |
 |---|---|

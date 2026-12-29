@@ -1,6 +1,6 @@
 # KUT-1 Battery Life Estimate (P131 / A10-R2, 530 mAh round cell)
 
-Status (2026-12-21): estimate for the audit-fixed **P131** main board and **A10-R2**
+Status (2026-12-29): estimate for the audit-fixed **P131** main board and **A10-R2**
 case with the round **Ø35 × 4.8 mm ≈530 mAh** Li-Po cell (PowerStream
 `GMT483533-PCB` / `LPR483535` class), computed by `python3 tools/battery.py`.
 Every input is tagged **D** (datasheet / manufacturer), **M** (measured on
@@ -14,20 +14,24 @@ on the first KUT-1 board).
 
 Assumes **530 mAh nominal, 90 % usable (477 mAh)** at 3.7 V nominal (charged to
 4.20 V by `BQ25180`), a realistic **1.9 mA ESP32-S3 BLE light-sleep floor**
-(total sleep floor **2.20 mA** including sensors, crown W&S, PMIC quiescent,
-and panel sleep), and **FPGA + PSRAM power-gated off** (`TPS22916` / `FPGA_PWR_EN`
+(total sleep floor **2.83 mA** including sensors, crown W&S, PMIC quiescent,
+and the sleeping panel), and **FPGA + PSRAM power-gated off** (`TPS22916` / `FPGA_PWR_EN`
 low) outside Full mode (apps and games):
 
 | Day | Screen (Lite) | Full mode | Always-on | mAh / day | Battery life |
 |---|---|---|---|---|---|
-| Light: checks the time | 30 min | 0 min | no | 77 | **6.2 days** |
-| Typical: notifications, a few apps | 45 min | 20 min | no | 108–115 | **4.1–4.4 days** |
+| Light: checks the time | 30 min | 0 min | no | 92 | **5.2 days** |
+| Typical: notifications, a few apps | 45 min | 20 min | no | 123–130 | **3.7–3.9 days** |
 | Typical with always-on face (AOD) | 45 min | 20 min | yes | 176–183 | **2.6–2.7 days** |
-| Heavy: an hour of games | 60 min | 60 min | no | 157–179 | **2.7–3.0 days** |
+| Heavy: an hour of games | 60 min | 60 min | no | 171–193 | **2.5–2.8 days** |
 
 - **BLE light-sleep sensitivity (typical day):** spanning 1.5 mA (optimistic)
-  to 2.5 mA (pessimistic) gives **3.7–4.8 days**.
-- **Continuous Full mode (a game without a break):** **6.0–8.3 h**.
+  to 2.5 mA (pessimistic) gives **3.3–4.2 days**.
+- **Continuous Full mode (a game without a break):** **6.0–8.3 h** with the panel current
+  we measured; 5.3–7.0 h with its maker's 80 mA for a full-white screen at 700 cd/m².
+- **Changed 2026-12-29:** the sleeping panel now counts 0.68 mA (the module maker's typical
+  standby current) instead of an assumed 0.05 mA. Before that day the firmware did not put
+  the panel to sleep at all, it only switched the picture off.
 - **Continuous Lite-mode watch face:** **9.3 h**.
 - **Without light sleep (ESP32 awake/idle at ~30 mA):** a typical day drops to
   **~15 h** — proving BLE light sleep (`esp32/src/sleep.c`) is mandatory.
@@ -52,7 +56,7 @@ FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
 | AMOLED (`TOH143XRT-01C`, W1 Clock) | 9.0 mA | **M + A:** 8 mA black floor + `30 mA × APL` (3.19 % linear APL, 15.5 % pixels lit); Waveshare CO5300 measured +4 mA face, +26–33 mA full white |
 | AMOLED (apps / games, 25 % APL) | 15.5 mA | **M + A:** `8 + 30 × 0.25` mA |
 | AMOLED always-on (AOD idle) | 3.0 mA | **A:** CO5300 8-colour low-refresh idle mode |
-| AMOLED off (sleep-in / VCI off) | 0.05 mA | **A:** panel gated off when asleep |
+| AMOLED asleep (sleep-in) | 0.68 mA | **D:** `TOH143XRT-01C` standby, typical; the CO5300 alone 0.11–0.14 mA |
 | FPGA + PSRAM (Full mode only) | 25–46 mA | **M:** 80–150 mW at rails (Tang Primer 25K USB measurement 2026-12-07) ÷ 3.7 V ÷ 88 % buck efficiency; **0 mA** outside Full mode |
 | `LSM6DSV16X` IMU (30 Hz LP1) | 0.065 mA | **D:** pedometer + double-tap + wrist-tilt wake |
 | `TMAG5273A1` crown Hall (W&S) | 0.030 mA | **D:** wake-up & sleep @ 100 ms interval (~18–30 µA); rises to **2.30 mA** (16× low-noise continuous) only while screen is awake |
@@ -62,7 +66,7 @@ FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
 | `CST820` touch standby | 0.010 mA | **D:** standby between touches |
 | `MAX17048` fuel gauge | 0.023 mA | **D:** active (3 µA in hibernate) |
 | `TCA6416A` + `BQ25180` + `TPS63900` + `3V3_SW` off-leakage | 0.020 mA | **D:** combined always-on quiescent floor |
-| **Total sleep floor (panel off)** | **2.20 mA** | `1.90` ESP + `0.25` sensors/PMIC + `0.05` panel (**52.8 mAh/day** if asleep 24 h) |
+| **Total sleep floor (panel asleep)** | **2.83 mA** | `1.90` ESP + `0.25` sensors/PMIC + `0.68` panel (**67.9 mAh/day** if asleep 24 h) |
 
 Audio (`MAX98357A` + `SP-1308`) and haptics (`DRV2605L` + `VG0625002U`) run for
 seconds per day (~0.5–1 mAh/day total) and are negligible in the daily budget.
@@ -91,7 +95,7 @@ the cell or closing the case:
      to Gadgetbridge at target connection interval (compare 100 ms vs 500 ms vs
      1000 ms), `LSM6DSV16X` in 30 Hz LP1, `TMAG5273A1` in 100 ms W&S, `BMM150`
      suspended, `MAXM86161` in shutdown.
-   - **Target:** ≤ 2.5 mA average (model assumes 2.20 mA). If > 3 mA, check
+   - **Target:** ≤ 2.5 mA average with the panel off (the model has 2.15 mA without the panel). If > 3 mA, check
      `ESP32-S3` flash/PSRAM power-down in light sleep, `EXP_INT_N` stuck low,
      or pull-ups draining through low-driven GPIOs.
 2. **Power-gating leakage (`3V3_SW` / `FPGA_PWR_EN` low):**
@@ -101,6 +105,8 @@ the cell or closing the case:
 3. **AMOLED true black & AOD idle current (`TOH143XRT-01C`):**
    - Measure VBAT delta for: panel VCI off vs sleep-in vs active 0 % black vs
      W1 Clock face vs AOD idle mode vs 100 % white at 50 % and 100 % brightness.
+   - If sleep-in really takes about 0.68 mA, try the CO5300's deep standby (`4Fh`; it leaves it by a
+     reset pulse of at least 3 ms and the whole start-up sequence): up to half a day more on a typical day.
 4. **Crown sensor (`U603` `TMAG5273A1`):**
    - Verify W&S current delta (target ≤ 35 µA) and active 16× low-noise delta
      (target ≤ 2.5 mA), and confirm `HALL_INT_N` cleanly wakes ESP32 from light

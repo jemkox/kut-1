@@ -59,7 +59,7 @@ by hand.
 
 | Sheet | What is on it |
 |---|---|
-| Power | BQ25180 charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV74112P (1V2_SW); battery, Qi receiver |
+| Power | BQ25180 charger, MAX17048 fuel gauge, TPS63900 (3V3_AO), TPS22916 (3V3_SW), TPS62841 (1V0_SW), TPS62840 (1V8_SW), TLV75512P (1V2_SW); battery, Qi receiver |
 | ESP32 | ESP32-S3-PICO-1-N8R8, 32 kHz crystal, antenna match, test pads, the 33 Ω resistors at its SPI2 drivers |
 | FPGA | GW5A-LV25MG121 in six units (banks 0/1, 2/3, configuration, 6/7, power, MIPI), decoupling, configuration pull-ups, 25 MHz oscillator |
 | Memory | APS512XXN PSRAM (1.8 V), W25N04KV NAND (3.3 V) |

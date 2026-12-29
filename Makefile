@@ -1916,6 +1916,10 @@ esp_host_test:
 	./$(B)/esp32/test_gb | tee $(B)/esp32/test_gb.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_gb.log
 	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
+	  -o $(B)/esp32/test_amoled tests/esp32/test_amoled.c esp32/w1esp/w1_amoled.c esp32/w1esp/w1_touch.c
+	./$(B)/esp32/test_amoled | tee $(B)/esp32/test_amoled.log
+	@grep -q "TEST PASSED" $(B)/esp32/test_amoled.log
+	cc -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined $(W1ESP_INC) \
 	  -o $(B)/esp32/test_haptic tests/esp32/test_haptic.c esp32/w1esp/w1_haptic.c
 	./$(B)/esp32/test_haptic | tee $(B)/esp32/test_haptic.log
 	@grep -q "TEST PASSED" $(B)/esp32/test_haptic.log
@@ -2051,6 +2055,9 @@ esp32_patches:
 	@for p in $(CURDIR)/esp32/patches/hal_espressif-*.patch; do \
 	  if git -C $(HAL_ESPRESSIF) apply --reverse --check $$p 2>/dev/null; then echo "in place: $$(basename $$p)"; \
 	  else git -C $(HAL_ESPRESSIF) apply $$p && echo "applied: $$(basename $$p)"; fi; done
+	@for p in $(CURDIR)/esp32/patches/zephyr-*.patch; do \
+	  if git -C $(ZEPHYR_BASE) apply --reverse --check $$p 2>/dev/null; then echo "in place: $$(basename $$p)"; \
+	  else git -C $(ZEPHYR_BASE) apply $$p && echo "applied: $$(basename $$p)"; fi; done
 
 # `make esp32_build_waveshare`: the same firmware for the Waveshare
 # ESP32-S3-Touch-AMOLED-1.43 (no FPGA; its pins in
