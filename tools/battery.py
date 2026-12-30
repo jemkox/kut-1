@@ -36,7 +36,7 @@ for y in range(h):
 apl = tot / n
 
 # ---- A10 / P131 cell & conversion ----
-BATT_NOM_MAH = 530            # D: round Ø35 x 4.8 mm Li-Po (PowerStream GMT483533-PCB / LPR483535 class)
+BATT_NOM_MAH = 450            # D: round 35 mm Li-Po, 4.4-4.6 mm (what can be bought: 445-480 mAh, offers of 2026-12-30; was 530)
 BATT_USABLE = 0.90            # A: 90 % usable capacity (cutoff margin + aging)
 BATT_MAH = BATT_NOM_MAH * BATT_USABLE
 CELL_V = 3.7                  # D: nominal 3.7 V Li-Po (charged to 4.20 V by BQ25180 at 150 mA)

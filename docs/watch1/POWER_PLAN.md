@@ -3,7 +3,7 @@
 > **2026-12-26:** the board is **P131** (same circuit as the P129 named below; J501 turned, rerouted) and the case is 14.74 mm thick (mid-case 10.82). Current facts: `STATUS.md`.
 
 > **Current power tree (board P131, same as P129; read from the board's nets).** Most of this page was written for the earlier design (240 mAh cell, BQ25120A, 6 layers) and is kept for its reasoning. Now:
-> - **Cell** (round Ø35 × 4.8 mm, ≈530 mAh, TBC) on **VBAT**, through J101 (VBAT, GND, NTC) with 2 × 47 µF bulk caps (`C117/C118`) and fuel gauge **MAX17048** (`U102`).
+> - **Cell** (round Ø35 mm, 4.4–4.6 mm, ≈450 mAh, TBC) on **VBAT**, through J101 (VBAT, GND, NTC) with 2 × 47 µF bulk caps (`C117/C118`) and fuel gauge **MAX17048** (`U102`).
 > - **Charging:** Würth `760308101208A` coil → **BQ51003** (`U801`, 3 × parallel 0603 C0G resonant tank `C801/C814/C815`, `R801 = 390 Ω` + `R802 = 196 Ω` → `I_MAX = 447 mA`; `R804` to `VCHG` left open DNP until load-tested) → **BQ25180** (`U101`) charger on `VCHG`, `4.20 V` / `150 mA` `ICHG` / `400 mA` `TMR_ILIM`.
 > - **BQ_SYS power-path:** All system loads hang on **`BQ_SYS`** (total nominal capacitance `83.1 µF`, safely below `BQ25180`'s `100 µF` `C_SYS` max; `C109/C111/C501` upgraded to 10 µF 10 V 0603): **TPS63900** buck-boost (`3V3_AO`), **TPS62841** (`1V0_SW`), **TPS62840** (`1V8_SW`), **J501** AMOLED `VCI`, **DRV2605L** (`U607` haptic — kept off 400 mA `3V3_AO`), and **MAX98357A** (`U608` audio amp).
 > - **3V3_AO:** **TPS63900** buck-boost from `BQ_SYS` (400 mA): ESP32, I2C devices, expander, display logic, back-flex sensors/mics.

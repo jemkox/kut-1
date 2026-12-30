@@ -42,7 +42,7 @@ for p in sorted(A.glob('*.stl')):
 o += ['', '## 4. Fixed design numbers (from `a10.py` A10-R2 and the README)\n',
       '| Item | Value |', '|---|---|',
       '| Overall dimensions | dia 44.8 mm body, 14.74 mm thick (10.82 mm Ti mid-case + 3.92 mm PEEK back), 53.30 mm lug span (y = ±25.10 mm spring bars) |',
-      '| Board | dia 39 mm, 0.8 mm (z 5.25 to 6.05), clamped at rim: 1.65 mm rigid Ti shelf from r 19.04 on top, 5-segment PEEK carrier + compliant pad below |',
+      '| Board | dia 39 mm, 1.0 mm (z 5.05 to 6.05), clamped at rim: 1.65 mm rigid Ti shelf from r 19.04 on top, 5-segment PEEK carrier + compliant pad below |',
       '| Crystal | dia 42.5 x 1.0 mm flat sapphire, z 9.77 to 10.77, protected by 0.95 mm radial Ti bezel lip |',
       '| Fasteners | 4 x M1.6 x 4 mm titanium low-head screws into 3.90 mm blind Ti holes (anti-seize required) |',
       '| O-ring groove | r 20.365 to 21.765 (1.40 wide), 0.77 deep; 1.0 mm precision FKM ring, 23 % nominal squeeze, 73 % fill (84 % worst case) |',

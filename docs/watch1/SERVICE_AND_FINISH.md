@@ -20,19 +20,19 @@ Locked-down assembly, opening, and surface-finishing rules for the audit-fixed
   **on the bench before gluing the cell or closing the case** (`STATUS B1`).
 
 ### Back-flex tail slack (measured from `hw/watch1/cnc/a10/a10.py`)
-From the A10 CAD geometry (`bd = 1.10 mm`, `pcb = 5.25 mm`, `tzt = 6.54 mm`,
+From the A10 CAD geometry (`bd = 1.10 mm`, `pcb = 5.05 mm`, `tzt = 6.54 mm`,
 disc edge at `y = 9.75, z = -1.51 mm`, four `R0.75 mm` bends):
 
 | Measurement | Value |
 |---|---|
 | Total tail centreline path length (disc edge → `J603` face) | **18.38 mm** |
-| Tail length below PCB bottom edge (`z = 5.25 mm`) | **14.99 mm** |
-| Closed vertical drop (`pcb` to disc edge) | **6.76 mm** |
+| Tail length below PCB bottom edge (`z = 5.05 mm`) | **14.79 mm** |
+| Closed vertical drop (`pcb` to disc edge) | **6.56 mm** |
 | Straight-line vertical lift before tail pulls taut (`-Z` pull) | **4.45 mm** |
 
 **Conclusion:** **The caseback CANNOT be pulled straight off without stressing
 the back-flex tail.** Pulling `back.step` more than **~3–4 mm** straight down
-(`-Z`) traps the tail against the PCB rim (`y = 19.7, z = 5.25 mm`) and puts
+(`-Z`) traps the tail against the PCB rim (`y = 19.7, z = 5.05 mm`) and puts
 direct shear/peel load on `J603`. Moreover, `J603` sits on the **display side
 (`F.Cu`)** of the PCB behind the Ø35 × 4.8 mm battery, so its actuator is only
 reachable after removing the cell and the carrier segments.

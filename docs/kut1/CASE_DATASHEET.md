@@ -6,7 +6,7 @@ Generated from the STL files in `hw/watch1/cnc/a10/` by `tools/kut1_docs/case_da
 
 | Part | Size X x Y x Z (mm) | Volume (mm3) | Area (mm2) |
 |---|---|---|---|
-| midcase | 44.80 x 53.30 x 10.82 | 4203.9 | 4682.3 |
+| midcase | 44.80 x 53.30 x 10.82 | 4165.1 | 4614.5 |
 | back | 44.44 x 45.30 x 3.92 | 3583.9 | 4115.8 |
 | crown | 2.74 x 6.18 x 6.18 | 51.9 | 153.1 |
 | axle | 4.74 x 2.52 x 2.52 | 11.0 | 35.7 |
@@ -17,12 +17,12 @@ Mass in grams if the part were made of the material. The caseback is shown in PE
 
 | Material (g/cm3) | midcase | back | crown | axle | metal set (back in metal) |
 |---|---|---|---|---|---|
-| titanium Gr5 (4.43) | 18.62 | 15.88 | 0.23 | 0.05 | 34.78 |
-| titanium Gr2 (4.51) | 18.96 | 16.16 | 0.23 | 0.05 | 35.41 |
-| bronze CuSn8 (8.8) | 36.99 | 31.54 | 0.46 | 0.10 | 69.09 |
-| 316L steel (7.99) | 33.59 | 28.64 | 0.41 | 0.09 | 62.73 |
-| PEEK (1.3) | 5.47 | 4.66 | 0.07 | 0.01 | 10.21 |
-| aluminium 6061 (2.7) | 11.35 | 9.68 | 0.14 | 0.03 | 21.20 |
+| titanium Gr5 (4.43) | 18.45 | 15.88 | 0.23 | 0.05 | 34.61 |
+| titanium Gr2 (4.51) | 18.78 | 16.16 | 0.23 | 0.05 | 35.23 |
+| bronze CuSn8 (8.8) | 36.65 | 31.54 | 0.46 | 0.10 | 68.74 |
+| 316L steel (7.99) | 33.28 | 28.64 | 0.41 | 0.09 | 62.42 |
+| PEEK (1.3) | 5.41 | 4.66 | 0.07 | 0.01 | 10.16 |
+| aluminium 6061 (2.7) | 11.25 | 9.68 | 0.14 | 0.03 | 21.09 |
 
 ## 3. Other solids in the assembly
 
@@ -47,7 +47,7 @@ Mass in grams if the part were made of the material. The caseback is shown in PE
 | Item | Value |
 |---|---|
 | Overall dimensions | dia 44.8 mm body, 14.74 mm thick (10.82 mm Ti mid-case + 3.92 mm PEEK back), 53.30 mm lug span (y = ±25.10 mm spring bars) |
-| Board | dia 39 mm, 0.8 mm (z 5.25 to 6.05), clamped at rim: 1.65 mm rigid Ti shelf from r 19.04 on top, 5-segment PEEK carrier + compliant pad below |
+| Board | dia 39 mm, 1.0 mm (z 5.05 to 6.05), clamped at rim: 1.65 mm rigid Ti shelf from r 19.04 on top, 5-segment PEEK carrier + compliant pad below |
 | Crystal | dia 42.5 x 1.0 mm flat sapphire, z 9.77 to 10.77, protected by 0.95 mm radial Ti bezel lip |
 | Fasteners | 4 x M1.6 x 4 mm titanium low-head screws into 3.90 mm blind Ti holes (anti-seize required) |
 | O-ring groove | r 20.365 to 21.765 (1.40 wide), 0.77 deep; 1.0 mm precision FKM ring, 23 % nominal squeeze, 73 % fill (84 % worst case) |

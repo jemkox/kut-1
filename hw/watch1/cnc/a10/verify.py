@@ -48,7 +48,7 @@ def intersects(a,b):
     return a.intersect(b).Volume()>1e-6
 def readpart(r):
     x,y,w,l,h=map(float,[r[i] for i in ('x','y','width','length','height')])
-    z=6.05 if r['side']=='F' else 5.25-h
+    z=6.05 if r['side']=='F' else 5.05-h
     return cq.Workplane('XY',origin=(x,-y,z)).box(w,l,h,centered=(True,True,False)).val()
 # Board P131: every footprint (190, DNP included) from its KiCad courtyards
 rows=list(csv.DictReader(open('../../kut1/courtyards.csv')))
@@ -60,7 +60,7 @@ for name,x in boxes.items():
     # Circumscribed radius proves separation from the wall, shoulder and carrier.
     assert hypot(max(abs(b.xmin),abs(b.xmax)),max(abs(b.ymin),abs(b.ymax)))<=18.841,name
     # U603 (TMAG5273, SOT-23-6) is 1.45 mm at TI's maximum; the display's back is checked as a solid below (part of 'screen')
-    assert b.zmin>=5.19 and b.zmax<=(7.50 if name=='U603' else 7.26),(name,b.zmin,b.zmax)
+    assert b.zmin>=4.99 and b.zmax<=(7.50 if name=='U603' else 7.26),(name,b.zmin,b.zmax)
     for i,y in enumerate(s):
         if i in clamp or (name,N[i]) in {('J501','jumper'),('J603','tail_top')}:continue      # cables plugged into their sockets
         assert not intersects(x,y),(name,i)
@@ -77,10 +77,10 @@ for name,x in dnp.items():
     hits=[i for i,y in enumerate(s) if i not in clamp and intersects(x,y)]
     hits+=[k for k,y in boxes.items() if intersects(x,y)]
     print('DNP',name,'top z %.2f'%b.zmax,'(limit 7.26)','collides with',hits if hits else 'nothing')
-for dia,t in [(37,4.3),(37,4.7),(35,4.8),(35,4.9),(35,5.3)]:
+for dia,t in [(37,4.3),(37,4.7),(35,4.5),(35,4.6),(35,4.8),(35,4.9),(35,5.3)]:
     cell=cq.Workplane('XY',origin=(0,0,.25-drop)).circle(dia/2).extrude(t).val()
     hits=[k for k,x in boxes.items() if intersects(x,cell)]
-    print('cell',dia,t,'to bare PCB',round(5+drop-t,3),'to lowest rear box',round(4.95+drop-t,3),'box conflicts',len(hits),'back conflict',intersects(cell,s[1]))
+    print('cell',dia,t,'to bare PCB',round(4.8+drop-t,3),'to lowest rear box',round(4.75+drop-t,3),'box conflicts',len(hits),'back conflict',intersects(cell,s[1]))
 a=cq.Assembly(name='A10_review')
 for i,x in enumerate(s):
     a.add(x,name='A10_'+str(i),color=cq.Color(.52,.6,.69,.2 if i in [0,1,3,9] else 1.))

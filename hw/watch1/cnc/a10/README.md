@@ -11,6 +11,8 @@ open item 3). Only `midcase`, `crystal`, `front_bond` and `screen` changed; `jum
 
 ## What changed
 
+- **2026-12-29, mid-case:** the four shelf openings end flush with the bore (no undercut), corners R0.75, 8.40 wide at 12 o'clock; the line under the
+  bezel is a plain round groove R0.50, 0.40 deep. Five plain Ø1.30 holes, to be tapped M1.6. Drawing Rev E.
 - **2026-12-29, caseback:** each microphone bore is one straight blind Ø1.20 hole (the old stepped one broke through beside the vent, a leak), deeper
   microphone pockets, and room for the back flex's two arms. Outside shape unchanged. `verify.py` checks all three now.
 - **2026-12-26, PCBWay changes to the mid-case:** R1.0 where the lugs meet the wall (`lug.py`), strap-bar holes Ø1.10 straight through, the five M1.6 holes drawn plain Ø1.30 (thread milling asked from the shop; see STATUS A2). Drawing Rev D (2026-12-28) has all of it.

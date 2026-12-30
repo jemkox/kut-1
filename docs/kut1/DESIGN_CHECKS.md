@@ -8,7 +8,7 @@
 4. No net has a single pad (a dead-end signal).
 5. R106 is absent as documented, and the charger thermistor net reaches J101 pad 3.
 6. The I2C addresses in the firmware overlay are unique, both lines have pull-ups, and the BMM150's address in the overlay matches its CSB/SDO straps on the board (0x12; added 2026-12-19).
-7. KiCad DRC with `--all-track-errors`: no unconnected items, nothing but library notes and the known copper-to-hole places (at most 102 reports, none under 0.15 mm).
+7. KiCad DRC with `--all-track-errors`: no unconnected items, nothing but library notes and the known copper-to-hole places (at most 75 reports, none under 0.176 mm; 1.0 mm board, 0.10 mm drills).
 8. The charger firmware writes 4.20 V.
 
 ## 2. Known open items (not bugs in the files, but they can break the build)

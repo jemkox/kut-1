@@ -61,7 +61,7 @@
 			)
 			(layer "dielectric 2"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -83,7 +83,7 @@
 			)
 			(layer "dielectric 4"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -105,7 +105,7 @@
 			)
 			(layer "dielectric 6"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)

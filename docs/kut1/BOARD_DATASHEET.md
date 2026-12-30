@@ -7,7 +7,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | Item | Value |
 |---|---|
 | Copper layers | 8 |
-| Thickness | 0.80 mm |
+| Thickness | 1.00 mm |
 | Outline | circle, diameter 39.00 mm (Edge.Cuts) |
 | Footprints | 190 (166 top, 24 bottom, 4 DNP) |
 | Placed by the assembler (CPL) | 152 |
@@ -15,7 +15,7 @@ Generated from `hw/watch1/kut1/dfm/P131/watch1.kicad_pcb` and its `order/` BOM a
 | Track segments | 5093 |
 | Vias | 703 |
 | Min track width (rule) | 0.090 mm |
-| Min via diameter / drill (rule) | 0.250 / 0.150 mm |
+| Min via diameter / drill (rule) | 0.250 / 0.100 mm |
 
 ## 2. Parts
 

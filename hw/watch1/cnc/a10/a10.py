@@ -21,13 +21,17 @@ def box(x,y,z,w,l,h):
 
 lift=1.0                    # extra height above the board for what sits on the display's back (final 2026-12-28: 0.30 mm nominal gap, module tolerance +-0.15)
 seat=8.67+lift
-pcb=5.25                    # board top 6.05; panel back at seat-.82 = 8.85, so the gap over the board is 2.80 mm
+bt=1.0                      # board thickness (1.0 mm since 2026-12-30, was 0.8: it grows towards the cell, the top stays)
+pcb=6.05-bt                 # board top 6.05; panel back at seat-.82 = 8.85, so the gap over the board is 2.80 mm
 top=seat+1.15
 # Machined Ti midcase: 0.95 mm front bezel lip (21.35..22.30), rigid 1.65 mm internal PCB clamp shelf (z=6.05..7.70)
-body=turn([(19.9,0),(22.22,0),(22.4,.35),(22.4,6.55),(22.04,6.91),
-           (21.88,6.91),(21.88,7.18),(22.40,7.50),(22.40,top-.15),
-           (22.30,top),(21.35,top),(21.35,seat),(19.9,seat),
-           (19.9,pcb+2.45),(19.04,pcb+2.45),(19.04,pcb+.8),(19.9,pcb+.8)])
+# Decorative line under the bezel: a plain round groove R0.50, 0.40 deep (Ø1 ball cutter or R0.5 turning tool; the old
+# stepped one could not be cut). Its lower edge, z 6.53, stays above the lugs.
+LINE_Z,LINE_R=7.02,.50
+LINE_D=.40; _h=math.sqrt(LINE_R**2-(LINE_R-LINE_D)**2)
+body=(W('XZ').moveTo(19.9,0).lineTo(22.22,0).lineTo(22.4,.35).lineTo(22.4,LINE_Z-_h)
+      .threePointArc((22.4-LINE_D,LINE_Z),(22.4,LINE_Z+_h)).lineTo(22.4,top-.15).lineTo(22.30,top).lineTo(21.35,top).lineTo(21.35,seat)
+      .lineTo(19.9,seat).lineTo(19.9,pcb+bt+1.65).lineTo(19.04,pcb+bt+1.65).lineTo(19.04,pcb+bt).lineTo(19.9,pcb+bt).close().revolve())
 # Tangent to vertical skirt and widened flat central land (r=18.6) so outer SP-1308/LRA PEEK floors stay >=0.60 mm.
 lid=(W('XZ').moveTo(0,0).lineTo(22.22,0).lineTo(22.22,-.95)
      .bezier([(22.22,-1.75-bd*.55),(20.2,-2.32-drop-bd),(18.6,-2.32-drop-bd)],includeCurrent=True)
@@ -51,14 +55,19 @@ GROOVE_RI,GROOVE_RO,GROOVE_DEPTH=20.365,21.765,.77
 body=body.cut(ring(GROOVE_RO,GROOVE_RI,-.1,GROOVE_DEPTH+.1))
 # Flex tail relief (12 o'clock) + 3 aligned wire-routing reliefs in Ti PCB clamp shelf (exact P131 pad angles:
 # -50 deg J101/AE201, -128 deg J601/J801/J802, +176 deg J602 speaker). Note: rotate() CCW from +Y (90 deg).
-body=body.cut(box(0,19.30,pcb+.78,7.6,1.60,1.72))
+# Each opening ends flush with the Ø39.80 bore and has R0.75 corners, so an end mill can cut it straight down (until
+# 2026-12-29 they went 0.2 mm into the wall behind the shelf, an undercut no tool could reach).
+def shelf_cut(width,rot=0):
+    s=box(0,18.6,pcb+bt-.10,width,3.0,1.85).rotate((0,0,0),(0,0,1),rot).intersect(d(19.9,pcb+bt-.8,4))     # turned first: the cylinder's seam then matches the bore's
+    return s.edges('|Z').filter(lambda e: math.hypot(e.Center().x,e.Center().y)>19.85).fillet(.75)
+body=body.cut(shelf_cut(8.4))
 # The display's two flexes (display at 9 o'clock, touch at 3 o'clock) fold round the panel's edge and stick out 0.5 mm at
 # y +-3.75 (maker's drawing, page 5): corner radius 20.45, more than the 19.9 bore. Flat-walled pockets, R0.6 corners, open to the seat.
 fold=[W('XY',origin=(s*19.35,0,seat-1.40)).box(2.0,8.6,1.40,centered=(True,True,False)).edges('|Z').fillet(.6) for s in (-1,1)]
 for f in fold: body=body.cut(f)
 for cad_deg, width in [(-50, 4.4), (-128, 5.2), (176, 4.0)]:
     rot_from_y = cad_deg - 90.0
-    wcut=box(0,19.30,pcb+.76,width,1.60,1.75).rotate((0,0,0),(0,0,1),rot_from_y)
+    wcut=shelf_cut(width,rot_from_y)
     body=body.cut(wcut)
 # Offset toward twelve and the crown to clear the offset coil and speaker.
 cx,cy=.70,1.60
@@ -112,7 +121,7 @@ rear=rear.union(box(-8.3,11.75,seat-2.12,3.8,3.7,1.31))               # 6-pin to
 rear=rear.union(box(12.45,0,seat-1.82,4.3,4.0,1.01))                    # touch chip on its flex
 for s in (-1,1): rear=rear.union(box(s*18.9,0,pb-.30,2.42,7.5,.90)) # the two folds, out to 20.11
 # J501 on the board (opening towards the wall too) and the short jumper folded once between the two sockets
-jr=(pb-.55-(pcb+.8+.25))/2; jz=pcb+.8+.25+jr; je=-16.50      # centreline bend radius 1.0, bend starts 1.2 mm outside the sockets
+jr=(pb-.55-(pcb+bt+.25))/2; jz=pcb+bt+.25+jr; je=-16.50      # centreline bend radius 1.0, bend starts 1.2 mm outside the sockets
 def strand(r,y0,y1):
     return [(y0,jz+r),(je,jz+r)]+[(je-r*sin(i*pi/16),jz+r*cos(i*pi/16)) for i in range(1,16)]+[(je,jz-r),(y1,jz-r)]
 jumper=W('YZ',origin=(-.37-4.8,0,0)).polyline(strand(jr+.10,-15.10,-15.35)+strand(jr-.10,-15.10,-15.35)[::-1]).close().extrude(9.6)
@@ -120,7 +129,7 @@ parts=dict(midcase=body,back=lid,crown=crown,
            crystal=d(21.25,seat+.10,1.0),window=d(9,-2.22-bd,.75,cx,cy),
            front_bond=ring(21.25,19.9,seat,.10).cut(fold[0].translate((0,0,.7))).cut(fold[1].translate((0,0,.7))),rear_bond=ring(9,7.6,-1.47-bd,.15).translate((cx,cy,0)),
            seal_proxy=ring(21.065+pi/(8*.77),21.065-pi/(8*.77),0,.77),
-           board=d(19.5,pcb,.8),screen=d(19.615,seat-.82,.82).union(rear),
+           board=d(19.5,pcb,bt),screen=d(19.615,seat-.82,.82).union(rear),
            jumper=jumper,
            cell=d(17.5 if drop else 18.5,.60,4.3+drop),VG0625002U_proxy=d(3.0,-1.62-bd,2.60,lra_x,lra_y),
            sensor=box(cx,cy,-1.37-bd,2.9,4.3,1.4),flex=d(8.1,.03-bd,.12,cx,cy))
@@ -145,7 +154,7 @@ t=.12
 TR=.75                                  # inner bend radius
 TRC=TR+t/2                              # centreline radius
 tzf=-.71                                # floor (centreline) under the cell edge: pocket floor -.8
-tyr1,tzm,tyr2,tzt=17.7,1.0,19.70,pcb+1.35-t/2     # riser 1, outward run height, riser 2, top run (centreline)
+tyr1,tzm,tyr2,tzt=17.7,1.0,19.70,pcb+bt+.55-t/2     # riser 1, outward run height, riser 2, top run (centreline)
 lid=lid.cut(box(0,13.95,-.80,7.6,8.3,.32)).cut(box(0,10.6,-.41-bd-.12,7.6,4.4,bd+.45))
 from features import round_inner
 lid=round_inner(lid)
@@ -208,4 +217,4 @@ for (k,v),(j,u) in combinations(parts.items(),2):
 a.export(str(out/'KUT1_A10.step'))
 import json;(out/'parts.json').write_text(json.dumps(list(parts)))   # solid order of the STEP, for verify.py
 assert cq.importers.importStep(str(out/'KUT1_A10.step')).solids().size()==len(parts)
-print('Checked',len(parts),'solids, height',top+2.32+drop+bd,'PCB area',parts['board'].val().Volume()/.8)
+print('Checked',len(parts),'solids, height',top+2.32+drop+bd,'PCB area',parts['board'].val().Volume()/bt)

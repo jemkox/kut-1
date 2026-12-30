@@ -1,8 +1,8 @@
-# KUT-1 Battery Life Estimate (P131 / A10-R2, 530 mAh round cell)
+# KUT-1 Battery Life Estimate (P131 / A10-R2, 450 mAh round cell)
 
-Status (2026-12-29): estimate for the audit-fixed **P131** main board and **A10-R2**
-case with the round **Ø35 × 4.8 mm ≈530 mAh** Li-Po cell (PowerStream
-`GMT483533-PCB` / `LPR483535` class), computed by `python3 tools/battery.py`.
+Status (2026-12-30): estimate for the audit-fixed **P131** main board and **A10-R2**
+case with a round **Ø35 mm, 4.4–4.6 mm, ≈450 mAh** Li-Po cell (what can really be
+bought; the 530 mAh planned before is not for sale in ones), computed by `python3 tools/battery.py`.
 Every input is tagged **D** (datasheet / manufacturer), **M** (measured on
 devkit / Waveshare panel), or **A** (assumption to replace with a measurement
 on the first KUT-1 board).
@@ -12,7 +12,7 @@ on the first KUT-1 board).
 
 ## Result
 
-Assumes **530 mAh nominal, 90 % usable (477 mAh)** at 3.7 V nominal (charged to
+Assumes **450 mAh nominal, 90 % usable (405 mAh)** at 3.7 V nominal (charged to
 4.20 V by `BQ25180`), a realistic **1.9 mA ESP32-S3 BLE light-sleep floor**
 (total sleep floor **2.83 mA** including sensors, crown W&S, PMIC quiescent,
 and the sleeping panel), and **FPGA + PSRAM power-gated off** (`TPS22916` / `FPGA_PWR_EN`
@@ -20,25 +20,25 @@ low) outside Full mode (apps and games):
 
 | Day | Screen (Lite) | Full mode | Always-on | mAh / day | Battery life |
 |---|---|---|---|---|---|
-| Light: checks the time | 30 min | 0 min | no | 92 | **5.2 days** |
-| Typical: notifications, a few apps | 45 min | 20 min | no | 123–130 | **3.7–3.9 days** |
-| Typical with always-on face (AOD) | 45 min | 20 min | yes | 176–183 | **2.6–2.7 days** |
-| Heavy: an hour of games | 60 min | 60 min | no | 171–193 | **2.5–2.8 days** |
+| Light: checks the time | 30 min | 0 min | no | 92 | **4.4 days** |
+| Typical: notifications, a few apps | 45 min | 20 min | no | 123–130 | **3.1–3.3 days** |
+| Typical with always-on face (AOD) | 45 min | 20 min | yes | 176–183 | **2.2–2.3 days** |
+| Heavy: an hour of games | 60 min | 60 min | no | 171–193 | **2.1–2.4 days** |
 
 - **BLE light-sleep sensitivity (typical day):** spanning 1.5 mA (optimistic)
-  to 2.5 mA (pessimistic) gives **3.3–4.2 days**.
-- **Continuous Full mode (a game without a break):** **6.0–8.3 h** with the panel current
-  we measured; 5.3–7.0 h with its maker's 80 mA for a full-white screen at 700 cd/m².
+  to 2.5 mA (pessimistic) gives **2.8–3.6 days**.
+- **Continuous Full mode (a game without a break):** **5.1–7.0 h** with the panel current
+  we measured; 4.5–5.9 h with its maker's 80 mA for a full-white screen at 700 cd/m².
 - **Changed 2026-12-29:** the sleeping panel now counts 0.68 mA (the module maker's typical
   standby current) instead of an assumed 0.05 mA. Before that day the firmware did not put
   the panel to sleep at all, it only switched the picture off.
-- **Continuous Lite-mode watch face:** **9.3 h**.
+- **Continuous Lite-mode watch face:** **7.9 h**.
 - **Without light sleep (ESP32 awake/idle at ~30 mA):** a typical day drops to
-  **~15 h** — proving BLE light sleep (`esp32/src/sleep.c`) is mandatory.
+  **~13 h** — proving BLE light sleep (`esp32/src/sleep.c`) is mandatory.
 - **Charging (`BQ25180` + `BQ51003`):** `w1_charger.c` sets `ICHG = 150 mA`
   (`0x2A`) and `TMR_ILIM = 400 mA` (`0x4C`, safely below P131 `BQ51003`
   `I_MAX = 447 mA` from `R801 = 390 Ω` + `R802 = 196 Ω`) with a 6 h safety
-  timer. On a 530 mAh cell, 0→100 % takes ~4.2 h. Verify coil temperature rise
+  timer. On a 450 mAh cell, 0→100 % takes ~3.7 h. Verify coil temperature rise
   on the Qi bench test before increasing further.
 
 "Screen (Lite)" means the ESP32-S3 draws the watch face over QSPI while the
@@ -49,7 +49,7 @@ FPGA, PSRAM, and NAND rails are completely power-gated off. "Full mode" means
 
 | Subsystem / State | Current at VBAT | Source & Basis |
 |---|---|---|
-| Cell capacity | 530 mAh (477 mAh usable) | **D / A:** Ø35 × 4.8 mm round Li-Po (`GMT483533-PCB` class), 3.7 V nom, 90 % usable |
+| Cell capacity | 450 mAh (405 mAh usable) | **D / A:** Ø35 mm round Li-Po, 4.4–4.6 mm, 3.7 V nom, 90 % usable |
 | ESP32-S3 BLE light sleep | **1.90 mA** | **A:** 380 µA datasheet light sleep + BLE connection events + `TPS63900` overhead (range 1.5–2.5 mA) |
 | ESP32-S3 active (Lite mode) | 40.0 mA | **A:** 160 MHz drawing face over SPI3 |
 | ESP32-S3 beside FPGA (Full mode) | 15.0 mA | **A:** UART link + BLE active |

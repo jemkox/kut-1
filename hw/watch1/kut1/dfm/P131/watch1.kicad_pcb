@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(general
-		(thickness 0.8)
+		(thickness 1.0)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -70,7 +70,7 @@
 			)
 			(layer "dielectric 2"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -92,7 +92,7 @@
 			)
 			(layer "dielectric 4"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -114,7 +114,7 @@
 			)
 			(layer "dielectric 6"
 				(type "core")
-				(thickness 0.1)
+				(thickness 0.167)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -34177,7 +34177,7 @@
 	(via
 		(at 88.12 87.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34188,7 +34188,7 @@
 	(via
 		(at 96 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34199,7 +34199,7 @@
 	(via
 		(at 92.05 99.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34210,7 +34210,7 @@
 	(via
 		(at 91 101.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34221,7 +34221,7 @@
 	(via
 		(at 96.5 98)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34232,7 +34232,7 @@
 	(via
 		(at 85.625 96.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34243,7 +34243,7 @@
 	(via
 		(at 94 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34254,7 +34254,7 @@
 	(via
 		(at 98.8 100.32)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34265,7 +34265,7 @@
 	(via
 		(at 95.68 95.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34276,7 +34276,7 @@
 	(via
 		(at 96 97.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34287,7 +34287,7 @@
 	(via
 		(at 83.7 96.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34298,7 +34298,7 @@
 	(via
 		(at 85.975 95.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34309,7 +34309,7 @@
 	(via
 		(at 96.5 98.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34320,7 +34320,7 @@
 	(via
 		(at 88.5375 88.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34331,7 +34331,7 @@
 	(via
 		(at 91 86.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34502,7 +34502,7 @@
 	(via
 		(at 92.65 87.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34513,7 +34513,7 @@
 	(via
 		(at 92.4 94.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34524,7 +34524,7 @@
 	(via
 		(at 92.2 96.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34535,7 +34535,7 @@
 	(via
 		(at 91.35 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34546,7 +34546,7 @@
 	(via
 		(at 91.9 102.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34557,7 +34557,7 @@
 	(via
 		(at 93.5 101)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -34568,7 +34568,7 @@
 	(via
 		(at 92.175 92.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35067,7 +35067,7 @@
 	(via
 		(at 95 100.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35078,7 +35078,7 @@
 	(via
 		(at 87.9 95.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35089,7 +35089,7 @@
 	(via
 		(at 102.5 87)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35100,7 +35100,7 @@
 	(via
 		(at 105 86.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35111,7 +35111,7 @@
 	(via
 		(at 93.95 94.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35122,7 +35122,7 @@
 	(via
 		(at 93 104.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35133,7 +35133,7 @@
 	(via
 		(at 87.45 94.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35144,7 +35144,7 @@
 	(via
 		(at 96.7 102.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35155,7 +35155,7 @@
 	(via
 		(at 98.5 91.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35166,7 +35166,7 @@
 	(via
 		(at 99.7 100.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35177,7 +35177,7 @@
 	(via
 		(at 98.3 94.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35188,7 +35188,7 @@
 	(via
 		(at 99 89.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35199,7 +35199,7 @@
 	(via
 		(at 108.45 85.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35210,7 +35210,7 @@
 	(via
 		(at 98.05 92.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35221,7 +35221,7 @@
 	(via
 		(at 97 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35232,7 +35232,7 @@
 	(via
 		(at 95.7 94.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -35243,7 +35243,7 @@
 	(via
 		(at 84.45 94.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36278,7 +36278,7 @@
 	(via
 		(at 92.48 83.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36289,7 +36289,7 @@
 	(via
 		(at 116.4 93.72)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36300,7 +36300,7 @@
 	(via
 		(at 104.5 102.499999)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36311,7 +36311,7 @@
 	(via
 		(at 114.68 90.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36322,7 +36322,7 @@
 	(via
 		(at 113.8 96.12)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36333,7 +36333,7 @@
 	(via
 		(at 109.5 88)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36344,7 +36344,7 @@
 	(via
 		(at 107.4 88.72)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36355,7 +36355,7 @@
 	(via
 		(at 91.28 84.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36366,7 +36366,7 @@
 	(via
 		(at 103.35 107.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36377,7 +36377,7 @@
 	(via
 		(at 81.88 97.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36388,7 +36388,7 @@
 	(via
 		(at 118.12 102.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36399,7 +36399,7 @@
 	(via
 		(at 107 85.52)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36410,7 +36410,7 @@
 	(via
 		(at 115.7 97.5125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36421,7 +36421,7 @@
 	(via
 		(at 108.425 93.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36432,7 +36432,7 @@
 	(via
 		(at 116.48 94.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36443,7 +36443,7 @@
 	(via
 		(at 117.7375 100.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36454,7 +36454,7 @@
 	(via
 		(at 106.6 116.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36465,7 +36465,7 @@
 	(via
 		(at 101.925 100.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36476,7 +36476,7 @@
 	(via
 		(at 84.6 100.52)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36487,7 +36487,7 @@
 	(via
 		(at 82.88 93.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36498,7 +36498,7 @@
 	(via
 		(at 111.32 86.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36509,7 +36509,7 @@
 	(via
 		(at 83.88 104.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36520,7 +36520,7 @@
 	(via
 		(at 111.075 88.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36531,7 +36531,7 @@
 	(via
 		(at 106 86.12)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36542,7 +36542,7 @@
 	(via
 		(at 101.9 114.3133)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36553,7 +36553,7 @@
 	(via
 		(at 97.75 85.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36564,7 +36564,7 @@
 	(via
 		(at 89.08 85.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36575,7 +36575,7 @@
 	(via
 		(at 108.4 87.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36586,7 +36586,7 @@
 	(via
 		(at 113.8 105.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36597,7 +36597,7 @@
 	(via
 		(at 104 92.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36608,7 +36608,7 @@
 	(via
 		(at 113.8 91.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36619,7 +36619,7 @@
 	(via
 		(at 107.48 116.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36630,7 +36630,7 @@
 	(via
 		(at 112.92 91.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36641,7 +36641,7 @@
 	(via
 		(at 83.92 103.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36652,7 +36652,7 @@
 	(via
 		(at 115.0375 95.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36663,7 +36663,7 @@
 	(via
 		(at 117.3625 97.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36674,7 +36674,7 @@
 	(via
 		(at 116.7 95.6875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36685,7 +36685,7 @@
 	(via
 		(at 115.68 92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36696,7 +36696,7 @@
 	(via
 		(at 102.8 112.4867)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36707,7 +36707,7 @@
 	(via
 		(at 107.75 90.3125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36718,7 +36718,7 @@
 	(via
 		(at 110.625 90.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36729,7 +36729,7 @@
 	(via
 		(at 102.85 96.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36740,7 +36740,7 @@
 	(via
 		(at 113.4 90.32)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36751,7 +36751,7 @@
 	(via
 		(at 89 114.52)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -36762,7 +36762,7 @@
 	(via
 		(at 114.28 89.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37101,7 +37101,7 @@
 	(via
 		(at 89.5 100.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37112,7 +37112,7 @@
 	(via
 		(at 94.6 83.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37123,7 +37123,7 @@
 	(via
 		(at 93 98)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37134,7 +37134,7 @@
 	(via
 		(at 105.9 84.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37145,7 +37145,7 @@
 	(via
 		(at 111.95 94.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37156,7 +37156,7 @@
 	(via
 		(at 112.45 103.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37167,7 +37167,7 @@
 	(via
 		(at 108.3 88.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37178,7 +37178,7 @@
 	(via
 		(at 110.75 114.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37189,7 +37189,7 @@
 	(via
 		(at 104.45 101.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37200,7 +37200,7 @@
 	(via
 		(at 109.5 84.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37211,7 +37211,7 @@
 	(via
 		(at 112.8 88.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37222,7 +37222,7 @@
 	(via
 		(at 100.95 101)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37233,7 +37233,7 @@
 	(via
 		(at 111.4 92.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37244,7 +37244,7 @@
 	(via
 		(at 92.975 102.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37255,7 +37255,7 @@
 	(via
 		(at 109.8 112.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37266,7 +37266,7 @@
 	(via
 		(at 104.85 83.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37277,7 +37277,7 @@
 	(via
 		(at 106.7 84)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37288,7 +37288,7 @@
 	(via
 		(at 94 98)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37299,7 +37299,7 @@
 	(via
 		(at 93.5 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37310,7 +37310,7 @@
 	(via
 		(at 93.5 99.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37321,7 +37321,7 @@
 	(via
 		(at 110.45 89.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37332,7 +37332,7 @@
 	(via
 		(at 90.55 95.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37343,7 +37343,7 @@
 	(via
 		(at 113.4 100.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37354,7 +37354,7 @@
 	(via
 		(at 102.6 102.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37365,7 +37365,7 @@
 	(via
 		(at 116.1 107.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37376,7 +37376,7 @@
 	(via
 		(at 100.95 99.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37387,7 +37387,7 @@
 	(via
 		(at 96.5 100.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37398,7 +37398,7 @@
 	(via
 		(at 111.4 90.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37409,7 +37409,7 @@
 	(via
 		(at 93.775 96.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37420,7 +37420,7 @@
 	(via
 		(at 91.7 95.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37431,7 +37431,7 @@
 	(via
 		(at 106.7 87)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37442,7 +37442,7 @@
 	(via
 		(at 112.25 100.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37453,7 +37453,7 @@
 	(via
 		(at 107.45 99.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37464,7 +37464,7 @@
 	(via
 		(at 115.2 94.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37475,7 +37475,7 @@
 	(via
 		(at 96.5 99.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37486,7 +37486,7 @@
 	(via
 		(at 95 99.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37497,7 +37497,7 @@
 	(via
 		(at 114.35 96.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37508,7 +37508,7 @@
 	(via
 		(at 113.55 88.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37519,7 +37519,7 @@
 	(via
 		(at 100.8 98.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -37530,7 +37530,7 @@
 	(via
 		(at 90.95 85.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -38693,7 +38693,7 @@
 	(via
 		(at 103.325 87.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -38704,7 +38704,7 @@
 	(via
 		(at 87.75 100.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -38715,7 +38715,7 @@
 	(via
 		(at 101.4 87.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39686,7 +39686,7 @@
 	(via
 		(at 106.025 88.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39697,7 +39697,7 @@
 	(via
 		(at 88.15 94.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39708,7 +39708,7 @@
 	(via
 		(at 91.625 91.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39719,7 +39719,7 @@
 	(via
 		(at 88.4 97.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39962,7 +39962,7 @@
 	(via
 		(at 88.55 89.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39973,7 +39973,7 @@
 	(via
 		(at 90.95 88.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -39984,7 +39984,7 @@
 	(via
 		(at 89.55 88.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40115,7 +40115,7 @@
 	(via
 		(at 85.225 93.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40126,7 +40126,7 @@
 	(via
 		(at 86.4 95.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40449,7 +40449,7 @@
 	(via
 		(at 109.35 114.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40460,7 +40460,7 @@
 	(via
 		(at 110 108.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40519,7 +40519,7 @@
 	(via
 		(at 107.35 114.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40530,7 +40530,7 @@
 	(via
 		(at 108.85 110.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40541,7 +40541,7 @@
 	(via
 		(at 110 108)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40896,7 +40896,7 @@
 	(via
 		(at 90.65 97.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40907,7 +40907,7 @@
 	(via
 		(at 85.35 94.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40918,7 +40918,7 @@
 	(via
 		(at 90.6 99.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40929,7 +40929,7 @@
 	(via
 		(at 101.6 112.5917)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40940,7 +40940,7 @@
 	(via
 		(at 85.95 90.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40951,7 +40951,7 @@
 	(via
 		(at 95.9 102.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40962,7 +40962,7 @@
 	(via
 		(at 90.85 94.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40973,7 +40973,7 @@
 	(via
 		(at 97.6 109.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40984,7 +40984,7 @@
 	(via
 		(at 87.45 89.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -40995,7 +40995,7 @@
 	(via
 		(at 98 109)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41006,7 +41006,7 @@
 	(via
 		(at 98.1 103.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41017,7 +41017,7 @@
 	(via
 		(at 114.95 109.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41028,7 +41028,7 @@
 	(via
 		(at 90.05 90)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41039,7 +41039,7 @@
 	(via
 		(at 110.3 109.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41050,7 +41050,7 @@
 	(via
 		(at 112.7 109.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41061,7 +41061,7 @@
 	(via
 		(at 110.9 109.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41072,7 +41072,7 @@
 	(via
 		(at 91 95.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41083,7 +41083,7 @@
 	(via
 		(at 113.6 108.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41094,7 +41094,7 @@
 	(via
 		(at 96.1 106.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41105,7 +41105,7 @@
 	(via
 		(at 90.25 93.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41116,7 +41116,7 @@
 	(via
 		(at 113.3 109.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41127,7 +41127,7 @@
 	(via
 		(at 87.05 95.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41138,7 +41138,7 @@
 	(via
 		(at 112.25 106.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41701,7 +41701,7 @@
 	(via
 		(at 105 95.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41712,7 +41712,7 @@
 	(via
 		(at 102.525 92.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41723,7 +41723,7 @@
 	(via
 		(at 107 85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -41734,7 +41734,7 @@
 	(via
 		(at 115.325 105.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42233,7 +42233,7 @@
 	(via
 		(at 97.425 89.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42244,7 +42244,7 @@
 	(via
 		(at 94.425 92.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42255,7 +42255,7 @@
 	(via
 		(at 88.95 102.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42266,7 +42266,7 @@
 	(via
 		(at 94.225 103.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42277,7 +42277,7 @@
 	(via
 		(at 106.725 89.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42288,7 +42288,7 @@
 	(via
 		(at 88.075 98.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42299,7 +42299,7 @@
 	(via
 		(at 101.525 90.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42862,7 +42862,7 @@
 	(via
 		(at 96.15 107.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42873,7 +42873,7 @@
 	(via
 		(at 104.35 110.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42884,7 +42884,7 @@
 	(via
 		(at 110.925 110.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42895,7 +42895,7 @@
 	(via
 		(at 97.75 110.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -42906,7 +42906,7 @@
 	(via
 		(at 101.1 110.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43125,7 +43125,7 @@
 	(via
 		(at 109.25 94.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43136,7 +43136,7 @@
 	(via
 		(at 99.25 107.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43147,7 +43147,7 @@
 	(via
 		(at 108.9 91.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43158,7 +43158,7 @@
 	(via
 		(at 107.675 101.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43169,7 +43169,7 @@
 	(via
 		(at 104.575 107.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43468,7 +43468,7 @@
 	(via
 		(at 101.4 98.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43479,7 +43479,7 @@
 	(via
 		(at 103 94.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43570,7 +43570,7 @@
 	(via
 		(at 109.75 93.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43581,7 +43581,7 @@
 	(via
 		(at 110.65 92.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43592,7 +43592,7 @@
 	(via
 		(at 115.2 90.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43603,7 +43603,7 @@
 	(via
 		(at 104.7 95.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43782,7 +43782,7 @@
 	(via
 		(at 114.7 92.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43793,7 +43793,7 @@
 	(via
 		(at 113.1 96.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -43804,7 +43804,7 @@
 	(via
 		(at 104.75 99.925)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44215,7 +44215,7 @@
 	(via
 		(at 101.05 96.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44226,7 +44226,7 @@
 	(via
 		(at 96.225 93.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44237,7 +44237,7 @@
 	(via
 		(at 82.9 98.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44248,7 +44248,7 @@
 	(via
 		(at 87.675 93.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44259,7 +44259,7 @@
 	(via
 		(at 104.7 99.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44774,7 +44774,7 @@
 	(via
 		(at 114.825 93.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -44785,7 +44785,7 @@
 	(via
 		(at 106.925 99.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45156,7 +45156,7 @@
 	(via
 		(at 104.475 92.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45167,7 +45167,7 @@
 	(via
 		(at 108.3 87.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45178,7 +45178,7 @@
 	(via
 		(at 103.675 96.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45189,7 +45189,7 @@
 	(via
 		(at 105.275 94.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45440,7 +45440,7 @@
 	(via
 		(at 98.775 85.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45451,7 +45451,7 @@
 	(via
 		(at 105.725 92.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45462,7 +45462,7 @@
 	(via
 		(at 110.3 98.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45769,7 +45769,7 @@
 	(via
 		(at 86.075 96.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45780,7 +45780,7 @@
 	(via
 		(at 91.275 91.375)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45791,7 +45791,7 @@
 	(via
 		(at 101.325 87.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45802,7 +45802,7 @@
 	(via
 		(at 84.075 99.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45813,7 +45813,7 @@
 	(via
 		(at 102.5 87.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -45824,7 +45824,7 @@
 	(via
 		(at 105.725 88.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46315,7 +46315,7 @@
 	(via
 		(at 97.375 105.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46326,7 +46326,7 @@
 	(via
 		(at 94.275 100.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46337,7 +46337,7 @@
 	(via
 		(at 102.975 106.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46676,7 +46676,7 @@
 	(via
 		(at 97.1 102.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46687,7 +46687,7 @@
 	(via
 		(at 95.7 99.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46698,7 +46698,7 @@
 	(via
 		(at 102.175 103.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -46709,7 +46709,7 @@
 	(via
 		(at 102.9 106.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47160,7 +47160,7 @@
 	(via
 		(at 97.625 104.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47171,7 +47171,7 @@
 	(via
 		(at 103.15 106.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47182,7 +47182,7 @@
 	(via
 		(at 94.75 101.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47401,7 +47401,7 @@
 	(via
 		(at 97.975 101.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47412,7 +47412,7 @@
 	(via
 		(at 99.975 102.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47423,7 +47423,7 @@
 	(via
 		(at 95.725 99.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47794,7 +47794,7 @@
 	(via
 		(at 95.8 100.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -47805,7 +47805,7 @@
 	(via
 		(at 100.025 103.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48016,7 +48016,7 @@
 	(via
 		(at 101.95 107.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48027,7 +48027,7 @@
 	(via
 		(at 94.5 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48462,7 +48462,7 @@
 	(via
 		(at 101.95 103.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48473,7 +48473,7 @@
 	(via
 		(at 94.5 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48484,7 +48484,7 @@
 	(via
 		(at 97.75 106.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -48495,7 +48495,7 @@
 	(via
 		(at 97.075 105.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49218,7 +49218,7 @@
 	(via
 		(at 95.275 98.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49229,7 +49229,7 @@
 	(via
 		(at 101.7 102.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49240,7 +49240,7 @@
 	(via
 		(at 94.75 96.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49251,7 +49251,7 @@
 	(via
 		(at 103.625 98.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49262,7 +49262,7 @@
 	(via
 		(at 95.9 96.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49273,7 +49273,7 @@
 	(via
 		(at 99.5 96.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49572,7 +49572,7 @@
 	(via
 		(at 100.6 90.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49583,7 +49583,7 @@
 	(via
 		(at 92.125 101.375)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49594,7 +49594,7 @@
 	(via
 		(at 91.375 96.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -49605,7 +49605,7 @@
 	(via
 		(at 112.05 87.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50112,7 +50112,7 @@
 	(via
 		(at 92.125 100.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50123,7 +50123,7 @@
 	(via
 		(at 108.9 112.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50134,7 +50134,7 @@
 	(via
 		(at 91.9 104.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50145,7 +50145,7 @@
 	(via
 		(at 99.104 111.5211)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50156,7 +50156,7 @@
 	(via
 		(at 96.275 107.925)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50575,7 +50575,7 @@
 	(via
 		(at 93 101)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50586,7 +50586,7 @@
 	(via
 		(at 94.5 104.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -50597,7 +50597,7 @@
 	(via
 		(at 117.525 104.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51056,7 +51056,7 @@
 	(via
 		(at 86.05 99.875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51067,7 +51067,7 @@
 	(via
 		(at 82.575 96.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51278,7 +51278,7 @@
 	(via
 		(at 105.925 94.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51289,7 +51289,7 @@
 	(via
 		(at 93.425 91.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51300,7 +51300,7 @@
 	(via
 		(at 110.55 93.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51311,7 +51311,7 @@
 	(via
 		(at 101.65 100.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51322,7 +51322,7 @@
 	(via
 		(at 88.575 91.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51333,7 +51333,7 @@
 	(via
 		(at 100.65 96.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51344,7 +51344,7 @@
 	(via
 		(at 108.35 92.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51355,7 +51355,7 @@
 	(via
 		(at 88.575 94.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51366,7 +51366,7 @@
 	(via
 		(at 95.4 93.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51377,7 +51377,7 @@
 	(via
 		(at 107.275 92.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51388,7 +51388,7 @@
 	(via
 		(at 113.05 94.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51839,7 +51839,7 @@
 	(via
 		(at 96.4 96.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -51850,7 +51850,7 @@
 	(via
 		(at 96 98.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52149,7 +52149,7 @@
 	(via
 		(at 109.075 88)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52160,7 +52160,7 @@
 	(via
 		(at 98.375 101.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52171,7 +52171,7 @@
 	(via
 		(at 98.9 103.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52182,7 +52182,7 @@
 	(via
 		(at 96 98)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52193,7 +52193,7 @@
 	(via
 		(at 102.7 98.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52204,7 +52204,7 @@
 	(via
 		(at 102.5 94.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52655,7 +52655,7 @@
 	(via
 		(at 92.975 96.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52666,7 +52666,7 @@
 	(via
 		(at 99.375 100.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52677,7 +52677,7 @@
 	(via
 		(at 84.575 93.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52688,7 +52688,7 @@
 	(via
 		(at 87.825 94.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -52699,7 +52699,7 @@
 	(via
 		(at 99.775 98.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -53446,7 +53446,7 @@
 	(via
 		(at 111.7 113.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -53457,7 +53457,7 @@
 	(via
 		(at 106.05 103.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -53468,7 +53468,7 @@
 	(via
 		(at 103.25 102.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -53479,7 +53479,7 @@
 	(via
 		(at 92.175 97.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -53490,7 +53490,7 @@
 	(via
 		(at 94.625 102.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54157,7 +54157,7 @@
 	(via
 		(at 93 100.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54312,7 +54312,7 @@
 	(via
 		(at 101.75 98.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54323,7 +54323,7 @@
 	(via
 		(at 97.75 102.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54334,7 +54334,7 @@
 	(via
 		(at 91.75 101.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54801,7 +54801,7 @@
 	(via
 		(at 93 98.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54812,7 +54812,7 @@
 	(via
 		(at 97.375 91.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54823,7 +54823,7 @@
 	(via
 		(at 94.4 96.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -54834,7 +54834,7 @@
 	(via
 		(at 106.7 83.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56069,7 +56069,7 @@
 	(via
 		(at 96.5 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56080,7 +56080,7 @@
 	(via
 		(at 89.08 87.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56091,7 +56091,7 @@
 	(via
 		(at 97.32 94.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56102,7 +56102,7 @@
 	(via
 		(at 115.4625 100.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56113,7 +56113,7 @@
 	(via
 		(at 88.52 86.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56124,7 +56124,7 @@
 	(via
 		(at 113.4 89.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56135,7 +56135,7 @@
 	(via
 		(at 84.8 108.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56146,7 +56146,7 @@
 	(via
 		(at 106.3 97)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56157,7 +56157,7 @@
 	(via
 		(at 98.8 99.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56168,7 +56168,7 @@
 	(via
 		(at 93.52 103.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56179,7 +56179,7 @@
 	(via
 		(at 87.17 87.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56190,7 +56190,7 @@
 	(via
 		(at 86.2 98.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56201,7 +56201,7 @@
 	(via
 		(at 107.68 86.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56212,7 +56212,7 @@
 	(via
 		(at 98.05 97.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56223,7 +56223,7 @@
 	(via
 		(at 113.8 91.28)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56234,7 +56234,7 @@
 	(via
 		(at 115.7 95.6875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56245,7 +56245,7 @@
 	(via
 		(at 97 92.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56256,7 +56256,7 @@
 	(via
 		(at 94 97)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56267,7 +56267,7 @@
 	(via
 		(at 97.48 103)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56278,7 +56278,7 @@
 	(via
 		(at 100.88 98.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56289,7 +56289,7 @@
 	(via
 		(at 111.4 91.48)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56300,7 +56300,7 @@
 	(via
 		(at 108.7 98.2)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56311,7 +56311,7 @@
 	(via
 		(at 117.48 102.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56322,7 +56322,7 @@
 	(via
 		(at 112.5 103)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56333,7 +56333,7 @@
 	(via
 		(at 115.4625 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56344,7 +56344,7 @@
 	(via
 		(at 93.5 100.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56355,7 +56355,7 @@
 	(via
 		(at 100.8 105.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56366,7 +56366,7 @@
 	(via
 		(at 91 100.72)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56377,7 +56377,7 @@
 	(via
 		(at 116 103.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56388,7 +56388,7 @@
 	(via
 		(at 105 85.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56399,7 +56399,7 @@
 	(via
 		(at 109.8 111.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56410,7 +56410,7 @@
 	(via
 		(at 103.12 97.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56421,7 +56421,7 @@
 	(via
 		(at 100.825 109.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56432,7 +56432,7 @@
 	(via
 		(at 94.425 105.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56443,7 +56443,7 @@
 	(via
 		(at 103 95.72)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56454,7 +56454,7 @@
 	(via
 		(at 92.88 116.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56465,7 +56465,7 @@
 	(via
 		(at 83.6 97.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56476,7 +56476,7 @@
 	(via
 		(at 107.88 84.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56487,7 +56487,7 @@
 	(via
 		(at 112.4 95.425)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56498,7 +56498,7 @@
 	(via
 		(at 94.6 83.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56509,7 +56509,7 @@
 	(via
 		(at 83.4 96.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56520,7 +56520,7 @@
 	(via
 		(at 91.92 112.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56531,7 +56531,7 @@
 	(via
 		(at 106.08 87)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56542,7 +56542,7 @@
 	(via
 		(at 97.5 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56553,7 +56553,7 @@
 	(via
 		(at 90.6 98.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56564,7 +56564,7 @@
 	(via
 		(at 117.12 94.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56575,7 +56575,7 @@
 	(via
 		(at 117.3625 96.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56586,7 +56586,7 @@
 	(via
 		(at 97.48 104.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56597,7 +56597,7 @@
 	(via
 		(at 85.6 105.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56608,7 +56608,7 @@
 	(via
 		(at 88.5375 89.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56619,7 +56619,7 @@
 	(via
 		(at 100.2 100.28)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56630,7 +56630,7 @@
 	(via
 		(at 93.5 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56641,7 +56641,7 @@
 	(via
 		(at 96.5 97.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56652,7 +56652,7 @@
 	(via
 		(at 89.575 101.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56663,7 +56663,7 @@
 	(via
 		(at 110.4 91.52)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56674,7 +56674,7 @@
 	(via
 		(at 113.48 110.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56685,7 +56685,7 @@
 	(via
 		(at 100.8 103.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56696,7 +56696,7 @@
 	(via
 		(at 117.3625 96.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56707,7 +56707,7 @@
 	(via
 		(at 92.85 95.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56718,7 +56718,7 @@
 	(via
 		(at 107.5 95.8)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56729,7 +56729,7 @@
 	(via
 		(at 99.225 102.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56740,7 +56740,7 @@
 	(via
 		(at 95.5 97.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56751,7 +56751,7 @@
 	(via
 		(at 102.8 99.32)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56762,7 +56762,7 @@
 	(via
 		(at 86 89.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56773,7 +56773,7 @@
 	(via
 		(at 104.8 84.28)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56784,7 +56784,7 @@
 	(via
 		(at 116.4 93.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56795,7 +56795,7 @@
 	(via
 		(at 94.8 94.28)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56806,7 +56806,7 @@
 	(via
 		(at 91.575 90)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56817,7 +56817,7 @@
 	(via
 		(at 113 92.88)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56828,7 +56828,7 @@
 	(via
 		(at 112.28 91.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56839,7 +56839,7 @@
 	(via
 		(at 84.6 99.88)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56850,7 +56850,7 @@
 	(via
 		(at 89.8 93)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56861,7 +56861,7 @@
 	(via
 		(at 106.5 105.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56872,7 +56872,7 @@
 	(via
 		(at 113.8 104.425)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56883,7 +56883,7 @@
 	(via
 		(at 82.6 100.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56894,7 +56894,7 @@
 	(via
 		(at 100.75 85.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56905,7 +56905,7 @@
 	(via
 		(at 99.175 109.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56916,7 +56916,7 @@
 	(via
 		(at 112.6 101.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56927,7 +56927,7 @@
 	(via
 		(at 90.299999 96.489999)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56938,7 +56938,7 @@
 	(via
 		(at 110.68 86.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56949,7 +56949,7 @@
 	(via
 		(at 93.52 102.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56960,7 +56960,7 @@
 	(via
 		(at 114.32 94.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56971,7 +56971,7 @@
 	(via
 		(at 88.88 95.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56982,7 +56982,7 @@
 	(via
 		(at 111.275 88.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -56993,7 +56993,7 @@
 	(via
 		(at 90.12 95.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57004,7 +57004,7 @@
 	(via
 		(at 113.6 101.52)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57015,7 +57015,7 @@
 	(via
 		(at 106.6 116.28)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57026,7 +57026,7 @@
 	(via
 		(at 87.4625 88.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57037,7 +57037,7 @@
 	(via
 		(at 93.8 85.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57048,7 +57048,7 @@
 	(via
 		(at 103.0236 113.8094)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57059,7 +57059,7 @@
 	(via
 		(at 114.68 102.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57070,7 +57070,7 @@
 	(via
 		(at 101.88 87)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57081,7 +57081,7 @@
 	(via
 		(at 84.6 96.92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57092,7 +57092,7 @@
 	(via
 		(at 113.6 88.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57103,7 +57103,7 @@
 	(via
 		(at 113.4 98.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57114,7 +57114,7 @@
 	(via
 		(at 95.1269 111.7635)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57125,7 +57125,7 @@
 	(via
 		(at 102.6 101.32)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57136,7 +57136,7 @@
 	(via
 		(at 83.8 94.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57147,7 +57147,7 @@
 	(via
 		(at 91.28 102.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57158,7 +57158,7 @@
 	(via
 		(at 116.2 95.6875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57169,7 +57169,7 @@
 	(via
 		(at 108.7 97)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57180,7 +57180,7 @@
 	(via
 		(at 110.68 104.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57191,7 +57191,7 @@
 	(via
 		(at 96.6 93.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57202,7 +57202,7 @@
 	(via
 		(at 95 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57213,7 +57213,7 @@
 	(via
 		(at 99 88.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57224,7 +57224,7 @@
 	(via
 		(at 108.7 95.8)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57235,7 +57235,7 @@
 	(via
 		(at 86.45 96.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57246,7 +57246,7 @@
 	(via
 		(at 110.8 112.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57257,7 +57257,7 @@
 	(via
 		(at 89.975 103.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57268,7 +57268,7 @@
 	(via
 		(at 92.9 85.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57279,7 +57279,7 @@
 	(via
 		(at 112 93.12)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57290,7 +57290,7 @@
 	(via
 		(at 107.5 98.2)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57301,7 +57301,7 @@
 	(via
 		(at 86.875 94.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57312,7 +57312,7 @@
 	(via
 		(at 107.5 97)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57323,7 +57323,7 @@
 	(via
 		(at 96.5 99)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57334,7 +57334,7 @@
 	(via
 		(at 113.8 95.48)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57345,7 +57345,7 @@
 	(via
 		(at 93.5 98)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57356,7 +57356,7 @@
 	(via
 		(at 90.35 107.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57367,7 +57367,7 @@
 	(via
 		(at 102.75 85.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57378,7 +57378,7 @@
 	(via
 		(at 86.8 108.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57389,7 +57389,7 @@
 	(via
 		(at 113.4 111.48)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57400,7 +57400,7 @@
 	(via
 		(at 107.4 88.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57411,7 +57411,7 @@
 	(via
 		(at 106.3 98.2)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57422,7 +57422,7 @@
 	(via
 		(at 115 107.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57433,7 +57433,7 @@
 	(via
 		(at 110.625 106)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57444,7 +57444,7 @@
 	(via
 		(at 108.92 88.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57455,7 +57455,7 @@
 	(via
 		(at 108.405 109.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57466,7 +57466,7 @@
 	(via
 		(at 116.32 92)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57477,7 +57477,7 @@
 	(via
 		(at 104.2 90.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57488,7 +57488,7 @@
 	(via
 		(at 112.175 90.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57499,7 +57499,7 @@
 	(via
 		(at 114 93.08)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57510,7 +57510,7 @@
 	(via
 		(at 106.3 95.8)
 		(size 0.3)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57521,7 +57521,7 @@
 	(via
 		(at 106.25 111.73)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57532,7 +57532,7 @@
 	(via
 		(at 94.5 97.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57543,7 +57543,7 @@
 	(via
 		(at 112.08 88.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57554,7 +57554,7 @@
 	(via
 		(at 97.25 85.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57565,7 +57565,7 @@
 	(via
 		(at 111.8 108.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57576,7 +57576,7 @@
 	(via
 		(at 82.52 97.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57587,7 +57587,7 @@
 	(via
 		(at 82.92 104.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57598,7 +57598,7 @@
 	(via
 		(at 94.4862 115.3131)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57609,7 +57609,7 @@
 	(via
 		(at 95.2 104.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57620,7 +57620,7 @@
 	(via
 		(at 109.4 85.68)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57631,7 +57631,7 @@
 	(via
 		(at 109.05 92.0875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57642,7 +57642,7 @@
 	(via
 		(at 91.88 85.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57821,7 +57821,7 @@
 	(via
 		(at 117.125 99.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57832,7 +57832,7 @@
 	(via
 		(at 107.25 90.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57843,7 +57843,7 @@
 	(via
 		(at 94.925 111.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57854,7 +57854,7 @@
 	(via
 		(at 105.425 102.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -57865,7 +57865,7 @@
 	(via
 		(at 99.65 108.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58308,7 +58308,7 @@
 	(via
 		(at 90.925 90.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58319,7 +58319,7 @@
 	(via
 		(at 86.775 91.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58330,7 +58330,7 @@
 	(via
 		(at 87.225 98.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58677,7 +58677,7 @@
 	(via
 		(at 88.075 98.925)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58688,7 +58688,7 @@
 	(via
 		(at 94.575 103.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58699,7 +58699,7 @@
 	(via
 		(at 103.1 114.3133)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58710,7 +58710,7 @@
 	(via
 		(at 103.2 92.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58721,7 +58721,7 @@
 	(via
 		(at 110.075 87.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58732,7 +58732,7 @@
 	(via
 		(at 100.375 88.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58743,7 +58743,7 @@
 	(via
 		(at 104.925 96.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58754,7 +58754,7 @@
 	(via
 		(at 97.279 106.9696)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58765,7 +58765,7 @@
 	(via
 		(at 113.8 97.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58776,7 +58776,7 @@
 	(via
 		(at 110.3 95.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58787,7 +58787,7 @@
 	(via
 		(at 104.075 93.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -58798,7 +58798,7 @@
 	(via
 		(at 102.15 95.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -59945,7 +59945,7 @@
 	(via
 		(at 85.525 98.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -59956,7 +59956,7 @@
 	(via
 		(at 98.3 86.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -59967,7 +59967,7 @@
 	(via
 		(at 89.65 86.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -59978,7 +59978,7 @@
 	(via
 		(at 104.2 93.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -59989,7 +59989,7 @@
 	(via
 		(at 103.5 94.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60000,7 +60000,7 @@
 	(via
 		(at 94.575 103.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60011,7 +60011,7 @@
 	(via
 		(at 109.55 90)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60022,7 +60022,7 @@
 	(via
 		(at 103.4 112.4867)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60033,7 +60033,7 @@
 	(via
 		(at 116.675 97.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60044,7 +60044,7 @@
 	(via
 		(at 95.4064 111.3095)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60055,7 +60055,7 @@
 	(via
 		(at 87.9 91.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60066,7 +60066,7 @@
 	(via
 		(at 86.525 98.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60077,7 +60077,7 @@
 	(via
 		(at 83.2 98.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60088,7 +60088,7 @@
 	(via
 		(at 115.025 95.375)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60723,7 +60723,7 @@
 	(via
 		(at 98.7 86.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60734,7 +60734,7 @@
 	(via
 		(at 101.2 86.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60745,7 +60745,7 @@
 	(via
 		(at 95.05 88.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -60756,7 +60756,7 @@
 	(via
 		(at 107.65 99.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61183,7 +61183,7 @@
 	(via
 		(at 112.95 93.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61194,7 +61194,7 @@
 	(via
 		(at 106.1 88.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61205,7 +61205,7 @@
 	(via
 		(at 109.55 91.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61216,7 +61216,7 @@
 	(via
 		(at 102.275 86.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61227,7 +61227,7 @@
 	(via
 		(at 110 99.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61462,7 +61462,7 @@
 	(via
 		(at 105.925 93.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61473,7 +61473,7 @@
 	(via
 		(at 88.925 92.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61484,7 +61484,7 @@
 	(via
 		(at 91.225 91.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61775,7 +61775,7 @@
 	(via
 		(at 108.475 99.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61786,7 +61786,7 @@
 	(via
 		(at 97.5 90.425)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -61797,7 +61797,7 @@
 	(via
 		(at 100.975 86.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62112,7 +62112,7 @@
 	(via
 		(at 105.125 96.925)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62123,7 +62123,7 @@
 	(via
 		(at 117.2 95.875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62134,7 +62134,7 @@
 	(via
 		(at 112 96.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62425,7 +62425,7 @@
 	(via
 		(at 99.275 108.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62436,7 +62436,7 @@
 	(via
 		(at 99.4409 106.9742)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62447,7 +62447,7 @@
 	(via
 		(at 109.75 96.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62458,7 +62458,7 @@
 	(via
 		(at 99.3475 112.9502)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62933,7 +62933,7 @@
 	(via
 		(at 108 93.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62944,7 +62944,7 @@
 	(via
 		(at 105.825 99.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62955,7 +62955,7 @@
 	(via
 		(at 98.9 108)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62966,7 +62966,7 @@
 	(via
 		(at 100.1 115.3967)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62977,7 +62977,7 @@
 	(via
 		(at 114.175 90.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62988,7 +62988,7 @@
 	(via
 		(at 105.25 95.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -62999,7 +62999,7 @@
 	(via
 		(at 109.55 92.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63602,7 +63602,7 @@
 	(via
 		(at 100.3617 110.8759)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63613,7 +63613,7 @@
 	(via
 		(at 109.675 94.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63736,7 +63736,7 @@
 	(via
 		(at 108.7 94.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63747,7 +63747,7 @@
 	(via
 		(at 98.7 105.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63758,7 +63758,7 @@
 	(via
 		(at 99.5 114.2533)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63769,7 +63769,7 @@
 	(via
 		(at 104 100.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -63780,7 +63780,7 @@
 	(via
 		(at 101.8 103.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64311,7 +64311,7 @@
 	(via
 		(at 103.4 100.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64322,7 +64322,7 @@
 	(via
 		(at 103.35 103.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64333,7 +64333,7 @@
 	(via
 		(at 98.675 105.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64344,7 +64344,7 @@
 	(via
 		(at 100.3617 113.5809)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64355,7 +64355,7 @@
 	(via
 		(at 103.35 106.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64366,7 +64366,7 @@
 	(via
 		(at 108.15 94.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64689,7 +64689,7 @@
 	(via
 		(at 104.7 95.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64700,7 +64700,7 @@
 	(via
 		(at 105.25 94.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64711,7 +64711,7 @@
 	(via
 		(at 98.9 114.2533)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64722,7 +64722,7 @@
 	(via
 		(at 108.025 94.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -64733,7 +64733,7 @@
 	(via
 		(at 97.775 105.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65328,7 +65328,7 @@
 	(via
 		(at 106.175 91.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65339,7 +65339,7 @@
 	(via
 		(at 107.25 89.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65350,7 +65350,7 @@
 	(via
 		(at 104.5032 111.751)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65553,7 +65553,7 @@
 	(via
 		(at 98.3305 114.2228)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65564,7 +65564,7 @@
 	(via
 		(at 111.325 98.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65575,7 +65575,7 @@
 	(via
 		(at 98.55 104.425)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -65586,7 +65586,7 @@
 	(via
 		(at 103.55 108.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66061,7 +66061,7 @@
 	(via
 		(at 100.575 108.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66072,7 +66072,7 @@
 	(via
 		(at 104.025 105.475)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66083,7 +66083,7 @@
 	(via
 		(at 102.775 93.375)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66094,7 +66094,7 @@
 	(via
 		(at 101.3 114.2533)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66105,7 +66105,7 @@
 	(via
 		(at 102.675 88.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66524,7 +66524,7 @@
 	(via
 		(at 103.875 99.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66535,7 +66535,7 @@
 	(via
 		(at 92.125 98.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -66546,7 +66546,7 @@
 	(via
 		(at 92.175 97.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67133,7 +67133,7 @@
 	(via
 		(at 103.425 99.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67144,7 +67144,7 @@
 	(via
 		(at 100.95 99.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67155,7 +67155,7 @@
 	(via
 		(at 93 99.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67598,7 +67598,7 @@
 	(via
 		(at 93.6 105.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67609,7 +67609,7 @@
 	(via
 		(at 93.6 109)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67620,7 +67620,7 @@
 	(via
 		(at 90.5 97.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67687,7 +67687,7 @@
 	(via
 		(at 95.6 109)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67698,7 +67698,7 @@
 	(via
 		(at 90.15 98.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67813,7 +67813,7 @@
 	(via
 		(at 110.525 88.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -67824,7 +67824,7 @@
 	(via
 		(at 105.1 87.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68043,7 +68043,7 @@
 	(via
 		(at 115.3 93.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68054,7 +68054,7 @@
 	(via
 		(at 106.2 107.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68305,7 +68305,7 @@
 	(via
 		(at 94.2 100.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68316,7 +68316,7 @@
 	(via
 		(at 105.55 83.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68327,7 +68327,7 @@
 	(via
 		(at 106.875 108.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68338,7 +68338,7 @@
 	(via
 		(at 111.5 101.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68349,7 +68349,7 @@
 	(via
 		(at 111.3 94.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68360,7 +68360,7 @@
 	(via
 		(at 109.55 90.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -68371,7 +68371,7 @@
 	(via
 		(at 104.05 104.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69518,7 +69518,7 @@
 	(via
 		(at 107.25 103.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69529,7 +69529,7 @@
 	(via
 		(at 103.4 102.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69540,7 +69540,7 @@
 	(via
 		(at 94.225 101.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69551,7 +69551,7 @@
 	(via
 		(at 98.025 102.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69562,7 +69562,7 @@
 	(via
 		(at 105.95 101.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69573,7 +69573,7 @@
 	(via
 		(at 114.75 106.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69736,7 +69736,7 @@
 	(via
 		(at 94.2 103.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69747,7 +69747,7 @@
 	(via
 		(at 111.85 99.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -69758,7 +69758,7 @@
 	(via
 		(at 106.5 103.125)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70225,7 +70225,7 @@
 	(via
 		(at 107.45 107.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70236,7 +70236,7 @@
 	(via
 		(at 106.45 101.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70247,7 +70247,7 @@
 	(via
 		(at 106.825 90.225)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70258,7 +70258,7 @@
 	(via
 		(at 99.75 86.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70901,7 +70901,7 @@
 	(via
 		(at 101.45 89.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70912,7 +70912,7 @@
 	(via
 		(at 100.85 91.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70923,7 +70923,7 @@
 	(via
 		(at 97.65 96.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70934,7 +70934,7 @@
 	(via
 		(at 97.9 98.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70945,7 +70945,7 @@
 	(via
 		(at 107.875 85.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -70956,7 +70956,7 @@
 	(via
 		(at 97.5 100)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -71503,7 +71503,7 @@
 	(via
 		(at 96.075 91.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -71514,7 +71514,7 @@
 	(via
 		(at 95.725 100.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -71877,7 +71877,7 @@
 	(via
 		(at 98.2 95.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -71888,7 +71888,7 @@
 	(via
 		(at 97.85 99.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72059,7 +72059,7 @@
 	(via
 		(at 97.2 99.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72070,7 +72070,7 @@
 	(via
 		(at 100.8 93.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72081,7 +72081,7 @@
 	(via
 		(at 100.125 90.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72372,7 +72372,7 @@
 	(via
 		(at 97.075 89.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72383,7 +72383,7 @@
 	(via
 		(at 98 90.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72394,7 +72394,7 @@
 	(via
 		(at 97.9 99.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72813,7 +72813,7 @@
 	(via
 		(at 98.075 89.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72824,7 +72824,7 @@
 	(via
 		(at 99.375 90.175)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72875,7 +72875,7 @@
 	(via
 		(at 98.075 88.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72886,7 +72886,7 @@
 	(via
 		(at 100.35 92.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -72897,7 +72897,7 @@
 	(via
 		(at 97.35 102.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73308,7 +73308,7 @@
 	(via
 		(at 100.15 91.875)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73319,7 +73319,7 @@
 	(via
 		(at 98.95 95.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73330,7 +73330,7 @@
 	(via
 		(at 97 101)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73341,7 +73341,7 @@
 	(via
 		(at 99.075 90.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73536,7 +73536,7 @@
 	(via
 		(at 99.05 91.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73547,7 +73547,7 @@
 	(via
 		(at 94.225 102.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73558,7 +73558,7 @@
 	(via
 		(at 92.05 95.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73569,7 +73569,7 @@
 	(via
 		(at 95.575 92.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -73580,7 +73580,7 @@
 	(via
 		(at 97.375 92.775)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74015,7 +74015,7 @@
 	(via
 		(at 99.4 92.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74026,7 +74026,7 @@
 	(via
 		(at 96.425 102)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74037,7 +74037,7 @@
 	(via
 		(at 100.125 93.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74568,7 +74568,7 @@
 	(via
 		(at 99.675 90.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74579,7 +74579,7 @@
 	(via
 		(at 95.25 101.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74822,7 +74822,7 @@
 	(via
 		(at 83.8 105.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74833,7 +74833,7 @@
 	(via
 		(at 89.4 110.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74844,7 +74844,7 @@
 	(via
 		(at 92.9 106)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74855,7 +74855,7 @@
 	(via
 		(at 97.55 106.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74866,7 +74866,7 @@
 	(via
 		(at 90.7 105.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74877,7 +74877,7 @@
 	(via
 		(at 85.35 104.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74888,7 +74888,7 @@
 	(via
 		(at 90.2 112.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74899,7 +74899,7 @@
 	(via
 		(at 86.75 103.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74910,7 +74910,7 @@
 	(via
 		(at 90.15 109.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -74921,7 +74921,7 @@
 	(via
 		(at 87.35 112.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75188,7 +75188,7 @@
 	(via
 		(at 93 110.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75199,7 +75199,7 @@
 	(via
 		(at 88.75 112.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75210,7 +75210,7 @@
 	(via
 		(at 87.45 105.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75221,7 +75221,7 @@
 	(via
 		(at 92.6 114.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75232,7 +75232,7 @@
 	(via
 		(at 95.05 107.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75243,7 +75243,7 @@
 	(via
 		(at 91.45 109.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75390,7 +75390,7 @@
 	(via
 		(at 89.05 109.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75401,7 +75401,7 @@
 	(via
 		(at 88.975 111.675)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75492,7 +75492,7 @@
 	(via
 		(at 89.375 106.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75503,7 +75503,7 @@
 	(via
 		(at 90.15 108.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75562,7 +75562,7 @@
 	(via
 		(at 90.75 106.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75573,7 +75573,7 @@
 	(via
 		(at 90.55 108.65)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75712,7 +75712,7 @@
 	(via
 		(at 92.625 107.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75723,7 +75723,7 @@
 	(via
 		(at 90.725 107.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75862,7 +75862,7 @@
 	(via
 		(at 90.55 108.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75873,7 +75873,7 @@
 	(via
 		(at 92.35 106.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -75884,7 +75884,7 @@
 	(via
 		(at 90.85 112.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76127,7 +76127,7 @@
 	(via
 		(at 90.65 114.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76138,7 +76138,7 @@
 	(via
 		(at 83.8 107.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76149,7 +76149,7 @@
 	(via
 		(at 97.1 108.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76160,7 +76160,7 @@
 	(via
 		(at 85.35 103.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76355,7 +76355,7 @@
 	(via
 		(at 91.3 109.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76366,7 +76366,7 @@
 	(via
 		(at 91.85 116.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76377,7 +76377,7 @@
 	(via
 		(at 84.85 101.85)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76388,7 +76388,7 @@
 	(via
 		(at 85.6 106.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76535,7 +76535,7 @@
 	(via
 		(at 90.35 109.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76546,7 +76546,7 @@
 	(via
 		(at 91.15 104.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76557,7 +76557,7 @@
 	(via
 		(at 88.35 103.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76568,7 +76568,7 @@
 	(via
 		(at 89.3 109.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76579,7 +76579,7 @@
 	(via
 		(at 88.05 101.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76694,7 +76694,7 @@
 	(via
 		(at 87.45 110.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -76705,7 +76705,7 @@
 	(via
 		(at 91.2 108.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77180,7 +77180,7 @@
 	(via
 		(at 100.475 93.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77191,7 +77191,7 @@
 	(via
 		(at 94 91.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77202,7 +77202,7 @@
 	(via
 		(at 108.95 106.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77213,7 +77213,7 @@
 	(via
 		(at 105.825 102.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77224,7 +77224,7 @@
 	(via
 		(at 97.375 93.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77235,7 +77235,7 @@
 	(via
 		(at 103.725 100.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77246,7 +77246,7 @@
 	(via
 		(at 105.975 108.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77257,7 +77257,7 @@
 	(via
 		(at 114.825 104.55)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -77268,7 +77268,7 @@
 	(via
 		(at 84.575 92.525)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78279,7 +78279,7 @@
 	(via
 		(at 111.7 112.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78290,7 +78290,7 @@
 	(via
 		(at 99.925 96.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78301,7 +78301,7 @@
 	(via
 		(at 93.625 95.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78312,7 +78312,7 @@
 	(via
 		(at 107.2 100.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78323,7 +78323,7 @@
 	(via
 		(at 109.275 105.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78334,7 +78334,7 @@
 	(via
 		(at 82.55 97.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78345,7 +78345,7 @@
 	(via
 		(at 95.925 94.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78356,7 +78356,7 @@
 	(via
 		(at 96.825 94.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78951,7 +78951,7 @@
 	(via
 		(at 83.925 95.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78962,7 +78962,7 @@
 	(via
 		(at 106.775 101.275)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78973,7 +78973,7 @@
 	(via
 		(at 100.225 99.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78984,7 +78984,7 @@
 	(via
 		(at 92.75 97.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -78995,7 +78995,7 @@
 	(via
 		(at 105.975 83.975)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79006,7 +79006,7 @@
 	(via
 		(at 115.4 93.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79017,7 +79017,7 @@
 	(via
 		(at 100.1 97.9)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79028,7 +79028,7 @@
 	(via
 		(at 109.8 100.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79039,7 +79039,7 @@
 	(via
 		(at 86.45 96.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79882,7 +79882,7 @@
 	(via
 		(at 100.6 95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79893,7 +79893,7 @@
 	(via
 		(at 91.8 93.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -79992,7 +79992,7 @@
 	(via
 		(at 100.6 97)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80003,7 +80003,7 @@
 	(via
 		(at 91.65 94.6)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80134,7 +80134,7 @@
 	(via
 		(at 84.125 93.25)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80145,7 +80145,7 @@
 	(via
 		(at 99.8 85.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80156,7 +80156,7 @@
 	(via
 		(at 103.725 87.575)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80599,7 +80599,7 @@
 	(via
 		(at 104 112.075)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80610,7 +80610,7 @@
 	(via
 		(at 103.1877 108.9191)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80621,7 +80621,7 @@
 	(via
 		(at 104.7 99.05)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80960,7 +80960,7 @@
 	(via
 		(at 104.925 107.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80971,7 +80971,7 @@
 	(via
 		(at 104.1229 114.1773)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80982,7 +80982,7 @@
 	(via
 		(at 106.85 90.625)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -80993,7 +80993,7 @@
 	(via
 		(at 109.525 91.025)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81004,7 +81004,7 @@
 	(via
 		(at 111.4 98.75)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81151,7 +81151,7 @@
 	(via
 		(at 107.275 93.3)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81202,7 +81202,7 @@
 	(via
 		(at 107.075 94.725)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81213,7 +81213,7 @@
 	(via
 		(at 105.05 97.325)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81376,7 +81376,7 @@
 	(via
 		(at 109.75 98.1)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81427,7 +81427,7 @@
 	(via
 		(at 108.925 100.825)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81550,7 +81550,7 @@
 	(via
 		(at 107.8 111.4)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81561,7 +81561,7 @@
 	(via
 		(at 87.95 86.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81572,7 +81572,7 @@
 	(via
 		(at 83 102.15)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81583,7 +81583,7 @@
 	(via
 		(at 101.65 101.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81594,7 +81594,7 @@
 	(via
 		(at 102.45 109.45)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81605,7 +81605,7 @@
 	(via
 		(at 88.9 96.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81616,7 +81616,7 @@
 	(via
 		(at 89.7 102.7)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81627,7 +81627,7 @@
 	(via
 		(at 100.8 102.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81638,7 +81638,7 @@
 	(via
 		(at 112.4 96.95)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81649,7 +81649,7 @@
 	(via
 		(at 102.75 100.35)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81660,7 +81660,7 @@
 	(via
 		(at 96.25 104.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81671,7 +81671,7 @@
 	(via
 		(at 93.5 93.5)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -81682,7 +81682,7 @@
 	(via
 		(at 106.3 111.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -82221,7 +82221,7 @@
 	(via
 		(at 86.4 101.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -82232,7 +82232,7 @@
 	(via
 		(at 96.3 104.2)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
@@ -82243,7 +82243,7 @@
 	(via
 		(at 95.4 102.8)
 		(size 0.25)
-		(drill 0.15)
+		(drill 0.1)
 		(layers "F.Cu" "B.Cu")
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
